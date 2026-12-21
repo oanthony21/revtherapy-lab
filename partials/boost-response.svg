@@ -1,0 +1,16 @@
+<svg class="dia fig" viewBox="0 0 900 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conceptual chart: after the throttle opens, a positive-displacement supercharger's boost rises almost at once with engine speed, while a turbocharger's boost rises after a delay as exhaust flow spins it up. No real values.">
+ <defs><pattern id="gridR" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern></defs>
+ <rect width="900" height="460" fill="url(#gridR)"/>
+ <line x1="90" y1="380" x2="870" y2="380" stroke="#555" stroke-width="3"/>
+ <line x1="90" y1="380" x2="90" y2="50" stroke="#555" stroke-width="3"/>
+ <text x="72" y="215" class="lbl xs" text-anchor="middle" transform="rotate(-90 72 215)" style="fill:#bdbdbd">BOOST</text>
+ <text x="870" y="420" class="lbl xs" text-anchor="end" style="fill:#bdbdbd">TIME →</text>
+ <line x1="230" y1="380" x2="230" y2="60" stroke="#E03E2D" stroke-width="3" stroke-dasharray="10 8"/>
+ <text x="244" y="84" class="lbl xs" style="fill:#E03E2D">THROTTLE OPENED</text>
+ <path d="M90,350 H230 C262,350 268,150 320,140 C420,122 600,118 860,116" fill="none" stroke="#f2f2f2" stroke-width="7" stroke-linecap="round"/>
+ <path d="M90,358 H230 C330,358 380,346 430,300 C490,240 520,140 600,118 C680,100 760,106 860,108" fill="none" stroke="#ff7a1a" stroke-width="7" stroke-linecap="round"/>
+ <text x="330" y="120" class="lbl" style="fill:#f2f2f2">SUPERCHARGER</text>
+ <text x="490" y="330" class="lbl" style="fill:#ff7a1a">TURBO</text>
+ <path d="M240,318 H420" stroke="#ff7a1a" stroke-width="3" stroke-dasharray="4 6"/>
+ <text x="330" y="304" class="lbl xs" text-anchor="middle" style="fill:#ff7a1a">LAG</text>
+</svg>

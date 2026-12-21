@@ -1,0 +1,119 @@
+{
+  "slug": "turbo-vs-supercharger",
+  "order": 2,
+  "category": "how-it-works",
+  "title": "Turbo vs Supercharger: What's the Difference?",
+  "seo_title": "Turbo vs Supercharger: What's the Difference? (Explained)",
+  "description": "Turbo vs supercharger: how each forced-induction system works, how they differ in response, efficiency and feel, and what the trade-offs mean for performance. With an animated side-by-side diagram.",
+  "kicker": "Two systems. Same goal. Different power source.",
+  "standfirst": "Two ways to force more air into an engine. One is powered by exhaust gases. The other is driven directly by the engine. Here's how they work, and what that means behind the wheel.",
+  "card_pitch": "One runs on exhaust, the other on a belt from the crank. Side by side, animated, with the lag explained.",
+  "reviewed": "2026-12-21",
+  "visual": "turbo-vs-super-anim",
+  "layout": "body",
+
+  "quick_answer": "A turbocharger uses exhaust gases to spin a turbine connected to an intake compressor. A supercharger uses the engine's crankshaft to drive its compressor directly. Both force more air into the engine, but their power source, response and efficiency trade-offs are different. **Turbo = exhaust-driven. Supercharger = engine-driven.**",
+
+  "throttle": true,
+  "floor_label": "Hold to floor it",
+  "floor_text": "Throttle wide open: the supercharger's boost follows at once, while the turbo has to spool up first.",
+  "chips": [["t-turbine", "c-ex"], ["t-shaft", "c-sh"], ["t-compressor", "c-in"], ["s-belt", "c-sh"], ["s-sc", "c-in"], ["boost", "c-en"]],
+  "legend": [["c-ex", "Exhaust gas"], ["c-in", "Intake air"], ["c-sh", "Shaft / belt drive"]],
+  "animation_steps": [
+    {"text": "Two ways to force more air into an engine.", "parts": [], "throttle": 0.25, "ms": 3200},
+    {"text": "<b>Turbo:</b> hot exhaust spins a turbine, and a shaft turns the compressor.", "parts": ["t-exhaust", "t-turbine", "t-shaft", "t-compressor", "t-air"], "throttle": 0.5, "ms": 4000},
+    {"text": "<i>Supercharger:</i> a belt from the crankshaft turns the compressor directly.", "parts": ["s-belt", "s-sc", "s-air"], "throttle": 0.2, "ms": 4000},
+    {"text": "Floor it: the supercharger's boost follows engine speed at once. The turbo waits for exhaust flow to spool it up.", "parts": ["boost", "engine"], "throttle": 1, "ms": 5200},
+    {"text": "<b>Turbo = exhaust-driven.</b> <i>Supercharger = engine-driven.</i>", "parts": [], "throttle": 0.4, "ms": 3800}
+  ],
+  "parts": {
+    "t-air": ["Turbo: air intake", "Fresh air is drawn in and fed to the compressor, which pushes it on toward the engine."],
+    "t-exhaust": ["Turbo: exhaust flow", "Exhaust leaving the cylinders flows through the turbine housing. This is the energy that drives the turbo."],
+    "t-turbine": ["Turbine", "Exhaust gas spins the turbine wheel. The faster the exhaust flow, the faster it can spin, which is why boost can take a moment to build."],
+    "t-shaft": ["Turbo shaft", "One shaft connects the turbine wheel to the compressor wheel, so both spin together."],
+    "t-compressor": ["Turbo compressor", "Draws in fresh air, squeezes it and sends it toward the engine. Many turbo engines also cool it in an intercooler first."],
+    "s-air": ["Supercharger: air intake", "Air enters the supercharger, is pushed through by the rotors and delivered to the engine under pressure."],
+    "s-exhaust": ["Supercharger: exhaust", "On a supercharged engine the exhaust doesn't drive the compressor; it simply leaves through the exhaust system."],
+    "s-belt": ["Belt drive", "A belt (or gears) links the supercharger to the crankshaft. As the engine turns, the supercharger turns, but driving it takes some of the engine's power."],
+    "s-sc": ["Supercharger rotors", "Shown here as a Roots-style pair of lobed rotors. Twin-screw and centrifugal designs work differently, but all are driven by the engine."],
+    "engine": ["Engine", "More air in the cylinders lets the engine burn more fuel, as long as fuel, ignition and cooling are matched to it."],
+    "boost": ["Boost gauges", "Simplified: boost from a positive-displacement supercharger tracks engine speed directly; a turbo's builds as exhaust flow spins it up. Real response depends on the specific engine and setup."]
+  },
+
+  "toc": [["forced", "What is forced induction?"], ["turbo", "How a turbo works"], ["supercharger", "How a supercharger works"], ["difference", "Key differences"], ["proscons", "Advantages & trade-offs"], ["examples", "Real-world examples"], ["choose", "Which one is better?"], ["myths", "Common misconceptions"]],
+
+  "body": [
+    {"id": "forced", "title": "First, what is forced induction?", "content": [
+      {"lead": "If you want more power from an engine without increasing its displacement, you need to get more air into the cylinders. That's the basic idea behind **forced induction**. A turbocharger and a supercharger both compress incoming air, allowing the engine to burn more fuel and produce more power. The big difference is where the compressor gets its energy."},
+      {"p": "An engine needs air, fuel and a spark (in a petrol engine) to make power. The amount of air an engine can draw in naturally is limited by its displacement, engine speed, intake design and atmospheric conditions."},
+      {"p": "Forced induction uses a compressor to push denser air into the intake. More oxygen enters the cylinders, so the engine can burn more fuel in the same cycle. When the fuel, ignition and cooling systems are properly matched to the extra air, the result is greater torque and power."},
+      {"callout": ["Important", "Boost pressure alone does not tell you how much power an engine will make. Air temperature, airflow, engine efficiency, fuel delivery, ignition timing and calibration all matter."]}
+    ]},
+    {"id": "turbo", "title": "How a turbocharger works", "content": [
+      {"p": "A turbocharger is powered by energy in the engine's exhaust gases. Exhaust leaving the cylinders flows through a turbine housing and spins a turbine wheel. That wheel is connected by a shaft to a compressor wheel on the intake side."},
+      {"p": "The compressor draws in fresh air, squeezes it and sends it toward the engine. Compression heats the air, so many turbocharged engines use an intercooler to reduce intake temperature and increase air density before the air reaches the cylinders."},
+      {"link": ["/how-does-a-turbocharger-work/", "Every turbo part, animated", "How Does a Turbocharger Actually Work?"]},
+      {"h3": "Why can a turbo have lag?"},
+      {"p": "The turbine needs exhaust energy to accelerate. When the driver suddenly asks for more power at low engine speed, exhaust flow may initially be insufficient to spin the turbo quickly. The delay between requesting power and building substantial boost is commonly called **turbo lag**."},
+      {"figure": ["boost-response", "Conceptual only, not measured data. How quickly each builds boost depends on turbo size and design, supercharger type, engine speed, gear and calibration."]},
+      {"p": "Modern systems reduce lag through smaller or variable-geometry turbines, twin-scroll housings, electric assistance in some applications, improved engine controls and carefully designed intake and exhaust systems. They can reduce the delay, but the behaviour depends on the specific engine and setup."}
+    ]},
+    {"id": "supercharger", "title": "How a supercharger works", "content": [
+      {"p": "A supercharger also compresses intake air, but it is driven mechanically by the engine, commonly by a belt connected to the crankshaft, or by gears. As the engine turns, the drive spins the supercharger's compressor mechanism."},
+      {"p": "Because the supercharger is linked to the crankshaft, it can build boost quickly as engine speed rises. There is no exhaust-driven turbine that needs to spool up. This often gives a direct, predictable response when the throttle is opened."},
+      {"p": "But the compressor takes power to turn. That power comes from the engine itself, so a supercharger creates a mechanical load, often called **parasitic loss**. The net power gain is the extra power the engine makes minus the power needed to drive the supercharger and its supporting systems."},
+      {"h3": "Not all superchargers are the same"},
+      {"figure": ["sc-types", "Three common supercharger designs, simplified. All three are driven by the engine."]},
+      {"cards": [
+        ["Roots / twin-screw", "Positive displacement", "These designs move a relatively fixed volume of air per revolution. They can deliver strong low-speed boost and a substantial torque response. Roots and twin-screw units move air differently internally."],
+        ["Centrifugal", "Centrifugal supercharger", "It uses an impeller to accelerate air outward, much like a turbo compressor. Boost generally builds with engine speed, so its delivery can feel more progressive at lower rpm."]
+      ]}
+    ]},
+    {"id": "difference", "title": "The key differences", "content": [
+      {"table": {"cols": ["Turbocharger", "Supercharger"], "rows": [
+        ["Power source", "Exhaust-gas energy", "Mechanical drive from the engine"],
+        ["Throttle response", "Can have lag; modern systems reduce it", "Usually very direct, depending on type"],
+        ["Engine load", "Uses exhaust energy, but adds exhaust backpressure and thermal demands", "Consumes crankshaft power to drive the compressor"],
+        ["Low-rpm boost", "Depends on turbo sizing and system design", "Often strong with positive-displacement types"],
+        ["Heat management", "High exhaust-side temperatures; charge-air cooling is important", "Compressor and intake air also heat up; cooling still matters"],
+        ["Packaging", "Needs exhaust routing, oil/coolant plumbing and heat shielding", "Needs drive space, belt/gear arrangement and intake plumbing"],
+        ["Efficiency", "Can recover some exhaust energy, but it is not free energy", "Draws power directly from the crankshaft"],
+        ["Sound / feel", "May produce spool, whistle and wastegate sounds", "Can produce a distinctive whine, depending on design"]
+      ]}}
+    ]},
+    {"id": "proscons", "title": "Advantages and trade-offs", "content": [
+      {"proscons": [
+        ["Turbocharger", ["Uses exhaust energy that would otherwise leave the engine.", "Can provide substantial power from a relatively compact package.", "Well suited to modern downsized engines and high-specific-output builds."], ["Heat, exhaust backpressure and lubrication demands.", "Boost response depends on airflow and turbo sizing.", "More complex hot-side plumbing and heat protection."]],
+        ["Supercharger", ["Immediate, linear-feeling response with many positive-displacement setups.", "Mechanically straightforward relationship between boost and engine speed.", "Can deliver strong low-rpm torque."], ["Uses engine power to drive the compressor.", "The drive system adds load and needs space.", "Intake air still heats up during compression and needs managing."]]
+      ]}
+    ]},
+    {"id": "examples", "title": "Where do you find them?", "content": [
+      {"p": "Turbochargers are widespread in modern production cars, from small petrol engines to diesel engines and high-performance sports cars. Examples include the Volkswagen Golf GTI and R, many BMW M models, Porsche 911 Turbo models and numerous Mercedes-AMG applications. The exact turbo arrangement varies by generation and engine."},
+      {"p": "Superchargers have a long history in performance cars and are particularly associated with some American V8s and certain high-performance European models. Examples include the Jaguar F-Type R with its supercharged V8 and the Chevrolet Corvette ZR1 (C7 generation). Some vehicles use twin-screw, Roots-type or centrifugal systems; the word \"supercharged\" does not describe one single compressor design."},
+      {"callout": ["One important detail", "Some engines combine both systems. A twincharged setup uses a supercharger to help at lower engine speeds and a turbocharger for higher-flow operation. It can broaden the powerband, but adds complexity, cost and control challenges."]}
+    ]},
+    {"id": "choose", "title": "Which one is better?", "content": [
+      {"p": "Neither system is automatically better. The right choice depends on the target power, response, packaging, cost, emissions requirements, fuel economy and the engine's intended use."},
+      {"steps": [
+        ["Turbo-oriented setup when efficiency and high output are priorities", "A well-matched turbo can make strong power while using exhaust energy to drive the compressor. The trade-off is managing heat, exhaust flow and boost response."],
+        ["Supercharger-oriented setup when immediate response is the priority", "A mechanically driven unit can deliver boost in a very direct way, especially with a positive-displacement design. The trade-off is the power required to drive it."],
+        ["Look at the complete engine package, not just the label", "Cooling, fuel system, engine internals, calibration, transmission and traction can matter as much as the compressor itself."]
+      ]}
+    ]},
+    {"id": "myths", "title": "Common misconceptions", "content": [
+      {"myths": [
+        ["\"A turbo is free horsepower.\"", "Not quite. It uses energy from the exhaust, but the turbine creates backpressure and the system adds heat and pumping losses. It is not a free power source."],
+        ["\"A supercharger always makes more power down low.\"", "Many positive-displacement superchargers provide strong low-rpm boost, but centrifugal designs behave differently. Engine setup and pulley ratio also matter."],
+        ["\"Turbo lag and throttle response are the same thing.\"", "They are related but not identical. Turbo lag is the delay in building boost; throttle response also depends on engine calibration, throttle control, gearing and other factors."],
+        ["\"More boost always means more power.\"", "Only if the engine can safely use the extra air. Excessive temperature, knock, fuel limitations or mechanical stress can reduce performance or cause damage."]
+      ]}
+    ]}
+  ],
+  "note": "This article explains common operating principles. Actual systems vary by manufacturer, engine generation and compressor design. It is an educational overview, not a modification or repair procedure: anything you do on your own car must be checked against service information for its make, model, engine and year.",
+
+  "sources": [
+    ["Garrett Motion: How a Turbo Works (Basic)", "https://www.garrettmotion.com/turbocharger-technology/how-a-turbo-works/basic/"],
+    ["Cars.com: How Does a Supercharger Work?", "https://www.cars.com/articles/how-does-a-supercharger-work-450143"],
+    ["Eaton: TVS superchargers", "https://www.eaton.com/us/en-us/products/engine-solutions/superchargers.html"]
+  ]
+}

@@ -58,9 +58,9 @@
  <rect x="15" y="28" width="980" height="560" fill="url(#grid)"/>
 
  <!-- hidden motion guides -->
- <path id="gIn" class="guide" data-anchors="520,150 100,285" d="M30,140 H452 C482,140 505,146 520,150 C562,152 578,112 548,88 C514,62 452,92 455,150 C457,190 476,208 490,226 V285 H50 V470 H335"/>
- <path id="gEx" class="guide" data-anchors="760,150" d="M560,452 H790 V222 C836,196 840,112 792,90 C752,74 728,128 760,150 H985"/>
- <path id="gWg" class="guide" d="M790,330 H900 V150 H985"/>
+ <path id="gIn" class="guide" data-stream='{"n":46,"speed":0.085,"r":4.2,"colors":["#8fbff5","#3d9bff","#62b4ff"],"ops":[0.55,1,0.95],"sizes":[0.8,1.15,1.05]}' data-anchors="520,150 100,285" d="M30,140 H452 C482,140 505,146 520,150 C562,152 578,112 548,88 C514,62 452,92 455,150 C457,190 476,208 490,226 V285 H50 V470 H335"/>
+ <path id="gEx" class="guide" data-stream='{"n":34,"speed":0.11,"r":4.6,"colors":["#ff7a1a","#9a5a32"],"ops":[1,0.6],"sizes":[1.15,0.85]}' data-anchors="760,150" d="M560,452 H790 V222 C836,196 840,112 792,90 C752,74 728,128 760,150 H985"/>
+ <path id="gWg" class="guide" data-stream='{"n":5,"speed":0.12,"r":3.6,"colors":["#ff7a1a"],"ops":[0.7],"sizes":[0.9]}' d="M790,330 H900 V150 H985"/>
 
  <!-- PIPES -->
  <g class="part" data-part="filter" tabindex="0" role="button" aria-label="Air intake">
@@ -95,7 +95,7 @@
  <!-- ENGINE -->
  <g class="part" data-part="engine" tabindex="0" role="button" aria-label="Engine">
   <rect x="280" y="378" width="360" height="166" rx="8" class="box eng"/>
-  <g id="cyls">
+  <g id="cyls" data-engine="1.1" data-order="0 2 3 1">
    <g><rect x="312" y="394" width="64" height="104" class="bore"/><rect class="burn" x="312" y="394" width="64" height="26"/><rect class="piston" x="316" y="440" width="56" height="30" rx="3"/></g>
    <g><rect x="394" y="394" width="64" height="104" class="bore"/><rect class="burn" x="394" y="394" width="64" height="26"/><rect class="piston" x="398" y="440" width="56" height="30" rx="3"/></g>
    <g><rect x="476" y="394" width="64" height="104" class="bore"/><rect class="burn" x="476" y="394" width="64" height="26"/><rect class="piston" x="480" y="440" width="56" height="30" rx="3"/></g>
@@ -109,7 +109,7 @@
   <circle cx="520" cy="150" r="96" fill="url(#glowB)" class="glow"/>
   <rect x="476" y="180" width="30" height="40" class="box"/>
   <circle cx="520" cy="150" r="72" fill="url(#gBlue)" stroke="#3d9bff" stroke-width="3"/>
-  <g class="wheel" id="wC" transform="translate(520 150)" fill="#9cc8ff">
+  <g class="wheel" id="wC" data-spin="520 150 540" transform="translate(520 150)" fill="#9cc8ff">
    <use href="#blade"/><use href="#blade" transform="rotate(51.4)"/><use href="#blade" transform="rotate(102.8)"/><use href="#blade" transform="rotate(154.3)"/><use href="#blade" transform="rotate(205.7)"/><use href="#blade" transform="rotate(257.1)"/><use href="#blade" transform="rotate(308.6)"/>
    <circle r="15" fill="#d9e9ff"/>
   </g>
@@ -119,7 +119,7 @@
   <circle cx="760" cy="150" r="96" fill="url(#glowO)" class="glow"/>
   <rect x="775" y="180" width="30" height="40" class="box"/>
   <circle cx="760" cy="150" r="72" fill="url(#gOrange)" stroke="#ff7a1a" stroke-width="3"/>
-  <g class="wheel" id="wT" transform="translate(760 150)" fill="#ffb27a">
+  <g class="wheel" id="wT" data-spin="760 150 540" transform="translate(760 150)" fill="#ffb27a">
    <use href="#blade" transform="scale(-1 1)"/><use href="#blade" transform="rotate(51.4) scale(-1 1)"/><use href="#blade" transform="rotate(102.8) scale(-1 1)"/><use href="#blade" transform="rotate(154.3) scale(-1 1)"/><use href="#blade" transform="rotate(205.7) scale(-1 1)"/><use href="#blade" transform="rotate(257.1) scale(-1 1)"/><use href="#blade" transform="rotate(308.6) scale(-1 1)"/>
    <circle r="15" fill="#ffe0c7"/>
   </g>
@@ -128,7 +128,7 @@
  <g class="part" data-part="shaft" tabindex="0" role="button" aria-label="Shaft and bearings">
   <rect x="590" y="130" width="100" height="40" rx="4" class="box"/>
   <line x1="536" y1="150" x2="744" y2="150" stroke="#cfcfcf" stroke-width="7"/>
-  <line id="shaftSpin" x1="536" y1="150" x2="744" y2="150" stroke="#0d0d0d" stroke-width="7" stroke-dasharray="5 13"/>
+  <line id="shaftSpin" data-dash="60 18" x1="536" y1="150" x2="744" y2="150" stroke="#0d0d0d" stroke-width="7" stroke-dasharray="5 13"/>
   <text x="640" y="114" class="lbl sm" text-anchor="middle">SHAFT</text>
  </g>
 
@@ -140,6 +140,7 @@
 <div class="ctrl">
  <button class="play" aria-label="Pause animation"></button>
  <div class="cap" aria-live="polite"><span class="cap-num"></span><span class="cap-text"></span></div>
+ 
  <div class="dots" role="group" aria-label="Animation steps"><button class="dot" aria-label="Step 1">1</button><button class="dot" aria-label="Step 2">2</button><button class="dot" aria-label="Step 3">3</button><button class="dot" aria-label="Step 4">4</button><button class="dot" aria-label="Step 5">5</button></div>
 </div>
 <div class="legend"><span><i class="c-ex"></i>Exhaust gas</span><span><i class="c-in"></i>Intake / charge air</span><span><i class="c-sh"></i>Shaft</span><span class="lg-note">Simplified schematic &middot; layouts vary</span></div>
@@ -147,6 +148,7 @@
 <div class="part-info" hidden><b></b><p></p></div>
 </figure>
  </div>
+ 
  <div class="art">
   <div class="qa"><h2 class="it">Quick answer</h2><p>A turbocharger has two main wheels connected by a common shaft. Exhaust gas spins the turbine wheel. The shaft drives the compressor wheel on the intake side, which draws in and compresses fresh air. The denser air can contain more oxygen per cylinder-filling event. The engine can then add an appropriate amount of fuel to make more power. The exhaust gas and intake air normally pass through separate housings; they do not mix inside the turbocharger.</p></div>
 
@@ -287,9 +289,10 @@
 
   <section class="sec">
    <h2 class="it">Next in the Garage Lab</h2>
-   <div class="next"><div><small>How It Works &middot; Coming soon</small>Turbo vs Supercharger: What&#x27;s the Difference?</div><div><small>How It Works &middot; Coming soon</small>What Does an Intercooler Do?</div><div><small>How It Works &middot; Coming soon</small>How Does ABS Work?</div></div>
+   <div class="next"><a class="box" href="/turbo-vs-supercharger/" style="padding:14px;display:block"><small style="color:var(--red);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">How It Works</small><br>Turbo vs Supercharger: What&#x27;s the Difference?</a></div>
   </section>
  </div>
+
 </main>
 <div class="wrap"><div class="sub">
  <div><h3 class="it">Join the garage</h3><p>New Garage Lab explainers and car stories, straight to your inbox.</p></div>

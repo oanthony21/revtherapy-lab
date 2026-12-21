@@ -1,18 +1,44 @@
 /* Rev.Therapy Garage Lab: animated schematic diagrams.
-   One <figure class="lab-anim"> per page holds the SVG, a JSON block with
-   steps + part info, the caption and the controls. */
+   One <figure class="lab-anim"> per page holds one or more SVGs, a JSON block
+   (steps + part info), the caption and the controls. Everything that moves is
+   declared on the SVG itself:
+     path.guide[data-stream]   particles flowing along the path (JSON options)
+     [data-spin="cx cy deg/s"] rotating part
+     [data-dash="px/s period"] moving dashes (shafts, belts)
+     [data-engine="cycles/s"]  group of .piston + .burn (optional data-order)
+     [data-gauge="cx cy a0 a1"] needle swept from angle a0 to a1
+   Any of them can carry data-drive="engine|turbo|super". Without a throttle
+   (data.throttle absent) every drive is 1 and things run at constant speed. */
 (function () {
   var fig = document.querySelector('.lab-anim');
   if (!fig) return;
-  var svg = fig.querySelector('svg');
+  var svgs = [].slice.call(fig.querySelectorAll('svg'));
   var data = JSON.parse(fig.querySelector('script[type="application/json"]').textContent);
-  var steps = data.steps, info = data.parts;
+  var steps = data.steps, info = data.parts, useThr = !!data.throttle;
   var NS = 'http://www.w3.org/2000/svg';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var cap = fig.querySelector('.cap-text'), num = fig.querySelector('.cap-num');
   var playBtn = fig.querySelector('.play'), dots = fig.querySelectorAll('.dot');
   var panel = fig.querySelector('.part-info'), chips = fig.querySelectorAll('.chip');
-  var STEP_MS = 3000;
+  var floor = fig.querySelector('.floor');
+  function all(sel) { var r = []; svgs.forEach(function (s) { r = r.concat([].slice.call(s.querySelectorAll(sel))); }); return r; }
+
+  /* ---------- drives (throttle model) ---------- */
+  var D = { engine: 1, turbo: 1, super: 1, thr: 1 }, tA = 0.2, tB = 0.2;
+  if (useThr) { D.thr = D.engine = D.super = D.turbo = 0.2; }
+  var target = 0.2, manual = false;
+  function stepDrives(dt) {
+    if (!useThr) return;
+    var thr = manual ? 1 : target;
+    D.thr = thr;
+    D.engine += (0.25 + 0.75 * thr - D.engine) * Math.min(1, dt / 0.25);
+    D.super += (thr - D.super) * Math.min(1, dt / 0.15);          // tied to the crank: near-instant
+    var k = thr > tB ? 0.75 : 0.45;                                  // turbo: two lags = slow S-shaped spool
+    tA += (thr - tA) * Math.min(1, dt / k);
+    tB += (tA - tB) * Math.min(1, dt / k);
+    D.turbo = tB;
+  }
+  function mult(el) { if (!useThr) return 1; var d = D[el.getAttribute('data-drive') || 'engine']; return 0.2 + 0.8 * d; }
 
   /* ---------- particles ---------- */
   function sample(path, n) {
@@ -20,7 +46,7 @@
     for (var i = 0; i <= n; i++) { var p = path.getPointAtLength(L * i / n); pts.push([p.x, p.y]); }
     return pts;
   }
-  function anchorFractions(path, pts) {
+  function anchors(path, pts) {
     var a = (path.getAttribute('data-anchors') || '').trim();
     if (!a) return [];
     return a.split(' ').map(function (xy) {
@@ -29,60 +55,74 @@
       return best / (pts.length - 1);
     });
   }
-  var layer = svg.querySelector('#particles');
-  var streams = [
-    // id, count, speed (fraction/s), colour by segment
-    { id: 'gIn', n: 46, speed: 0.085, r: 4.2, colors: ['#8fbff5', '#3d9bff', '#62b4ff'], ops: [0.55, 1, 0.95], sizes: [0.8, 1.15, 1.05] },
-    { id: 'gEx', n: 34, speed: 0.11, r: 4.6, colors: ['#ff7a1a', '#9a5a32'], ops: [1, 0.6], sizes: [1.15, 0.85] },
-    { id: 'gWg', n: 5, speed: 0.12, r: 3.6, colors: ['#ff7a1a'], ops: [0.7], sizes: [0.9] }
-  ];
-  streams.forEach(function (s) {
-    var path = svg.getElementById ? svg.getElementById(s.id) : svg.querySelector('#' + s.id);
-    s.pts = sample(path, 500);
-    s.marks = anchorFractions(path, s.pts);
-    s.dots = [];
-    for (var i = 0; i < s.n; i++) {
-      var c = document.createElementNS(NS, 'circle');
-      c.setAttribute('r', s.r);
-      layer.appendChild(c);
-      s.dots.push({ el: c, off: i / s.n + (Math.random() - 0.5) * 0.6 / s.n });
-    }
+  var streams = [];
+  svgs.forEach(function (svg) {
+    var layer = svg.querySelector('.particles, #particles');
+    [].forEach.call(svg.querySelectorAll('path.guide[data-stream]'), function (path) {
+      var s = JSON.parse(path.getAttribute('data-stream'));
+      s.el = path; s.pts = sample(path, 500); s.marks = anchors(path, s.pts); s.dots = []; s.phase = 0;
+      for (var i = 0; i < s.n; i++) {
+        var c = document.createElementNS(NS, 'circle');
+        layer.appendChild(c);
+        s.dots.push({ el: c, off: i / s.n + (Math.sin(i * 12.9898) * 0.5) * 0.6 / s.n });
+      }
+      streams.push(s);
+    });
   });
-  function seg(s, f) { var k = 0; while (k < s.marks.length && f > s.marks[k]) k++; return k; }
-  function place(s, t) {
+  function place(s) {
     var last = s.pts.length - 1;
     s.dots.forEach(function (d) {
-      var f = ((d.off + t * s.speed) % 1 + 1) % 1;
-      var p = s.pts[Math.round(f * last)], k = seg(s, f);
+      var f = ((d.off + s.phase) % 1 + 1) % 1;
+      var p = s.pts[Math.round(f * last)], k = 0;
+      while (k < s.marks.length && f > s.marks[k]) k++;
       d.el.setAttribute('cx', p[0].toFixed(1));
       d.el.setAttribute('cy', p[1].toFixed(1));
-      d.el.setAttribute('fill', s.colors[k]);
-      d.el.setAttribute('opacity', s.ops[k]);
-      d.el.setAttribute('r', (s.r * s.sizes[k]).toFixed(2));
+      d.el.setAttribute('fill', s.colors[Math.min(k, s.colors.length - 1)]);
+      d.el.setAttribute('opacity', s.ops[Math.min(k, s.ops.length - 1)]);
+      d.el.setAttribute('r', (s.r * s.sizes[Math.min(k, s.sizes.length - 1)]).toFixed(2));
     });
   }
 
-  /* ---------- rotating parts ---------- */
-  var wC = svg.querySelector('#wC'), wT = svg.querySelector('#wT'), shaft = svg.querySelector('#shaftSpin');
-  var pistons = svg.querySelectorAll('.piston'), burns = svg.querySelectorAll('.burn');
-  function mech(t) {
-    var a = (t * 540) % 360;
-    wT.setAttribute('transform', 'translate(760 150) rotate(' + a.toFixed(1) + ')');
-    wC.setAttribute('transform', 'translate(520 150) rotate(' + a.toFixed(1) + ')');
-    shaft.setAttribute('stroke-dashoffset', (-t * 60 % 18).toFixed(1));
-    var order = [0, 2, 3, 1];
-    pistons.forEach(function (p, i) {
-      var ph = t * 2.2 * Math.PI + order.indexOf(i) * Math.PI / 2;
-      p.setAttribute('transform', 'translate(0 ' + (Math.cos(ph) * 18 + 4).toFixed(1) + ')');
-      var fire = Math.max(0, -Math.cos(ph)); // near top
-      burns[i].setAttribute('opacity', (Math.pow(fire, 6) * 0.9).toFixed(2));
+  /* ---------- moving parts ---------- */
+  var spins = all('[data-spin]').map(function (el) { var v = el.getAttribute('data-spin').split(' ').map(Number); return { el: el, cx: v[0], cy: v[1], rate: v[2], a: 0 }; });
+  var dashes = all('[data-dash]').map(function (el) { var v = el.getAttribute('data-dash').split(' ').map(Number); return { el: el, rate: v[0], period: v[1], o: 0 }; });
+  var engines = all('[data-engine]').map(function (g) {
+    var order = (g.getAttribute('data-order') || '').split(' ').filter(Boolean).map(Number);
+    var ps = [].slice.call(g.querySelectorAll('.piston')), bs = [].slice.call(g.querySelectorAll('.burn'));
+    if (!order.length) order = ps.map(function (_, i) { return i; });
+    return { el: g, rate: +g.getAttribute('data-engine'), ps: ps, bs: bs, order: order, ph: 0 };
+  });
+  var gauges = all('[data-gauge]').map(function (el) { var v = el.getAttribute('data-gauge').split(' ').map(Number); return { el: el, cx: v[0], cy: v[1], a0: v[2], a1: v[3] }; });
+
+  function advance(dt) {
+    streams.forEach(function (s) { s.phase += dt * s.speed * mult(s.el); });
+    spins.forEach(function (s) { s.a = (s.a + dt * s.rate * mult(s.el)) % 360; });
+    dashes.forEach(function (d) { d.o = (d.o - dt * d.rate * mult(d.el)) % d.period; });
+    engines.forEach(function (e) { e.ph += dt * e.rate * 2 * Math.PI * mult(e.el); });
+  }
+  function draw() {
+    streams.forEach(place);
+    spins.forEach(function (s) { s.el.setAttribute('transform', 'translate(' + s.cx + ' ' + s.cy + ') rotate(' + s.a.toFixed(1) + ')'); });
+    dashes.forEach(function (d) { d.el.setAttribute('stroke-dashoffset', d.o.toFixed(1)); });
+    engines.forEach(function (e) {
+      var n = e.ps.length;
+      e.ps.forEach(function (p, i) {
+        var ph = e.ph + e.order.indexOf(i) * 2 * Math.PI / n;
+        p.setAttribute('transform', 'translate(0 ' + (Math.cos(ph) * 18 + 4).toFixed(1) + ')');
+        if (e.bs[i]) e.bs[i].setAttribute('opacity', (Math.pow(Math.max(0, -Math.cos(ph)), 6) * 0.9).toFixed(2));
+      });
+    });
+    gauges.forEach(function (g) {
+      var d = useThr ? D[g.el.getAttribute('data-drive') || 'engine'] : 1;
+      g.el.setAttribute('transform', 'rotate(' + (g.a0 + (g.a1 - g.a0) * d).toFixed(1) + ' ' + g.cx + ' ' + g.cy + ')');
     });
   }
 
   /* ---------- steps + parts ---------- */
-  var step = 0, playing = !reduce.matches, last = performance.now(), stepT = 0, t = 0, visible = true, selected = null;
+  var step = 0, playing = !reduce.matches, last = performance.now(), stepT = 0, visible = true, selected = null;
+  function stepMs() { return steps[step].ms || 3000; }
   function highlight(list) {
-    svg.querySelectorAll('.part').forEach(function (g) {
+    all('.part').forEach(function (g) {
       var on = !list.length || list.indexOf(g.getAttribute('data-part')) > -1;
       g.classList.toggle('dim', !on);
       g.classList.toggle('hl', !!list.length && on);
@@ -90,11 +130,12 @@
   }
   function showStep(i) {
     step = (i + steps.length) % steps.length; stepT = 0; selected = null;
-    cap.textContent = steps[step].text;
+    cap.innerHTML = steps[step].text;
     num.textContent = (step + 1) + ' / ' + steps.length;
     dots.forEach(function (d, k) { d.setAttribute('aria-current', k === step ? 'step' : 'false'); });
     chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
     panel.hidden = true;
+    if (steps[step].throttle != null) target = steps[step].throttle;
     highlight(steps[step].parts);
   }
   function setPlaying(p) {
@@ -115,40 +156,52 @@
     panel.hidden = false;
   }
 
+  var running = false;
   function loop(now) {
-    if (!playing || !visible) return;
+    if (!(playing || manual) || !visible) { running = false; return; }
+    running = true;
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
-    t += dt; stepT += dt * 1000;
-    if (stepT > STEP_MS) showStep(step + 1);
-    streams.forEach(function (s) { place(s, t); });
-    mech(t);
+    if (playing) { stepT += dt * 1000; if (stepT > stepMs()) showStep(step + 1); }
+    stepDrives(dt); advance(dt); draw();
     requestAnimationFrame(loop);
   }
+  function kick() { if (!running) { last = performance.now(); requestAnimationFrame(loop); } }
 
   playBtn.addEventListener('click', function () { if (!playing && selected) showStep(step); setPlaying(!playing); });
-  dots.forEach(function (d, k) { d.addEventListener('click', function () { showStep(k); }); });
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { showStep(k); if (!playing) { stepDrives(0); draw(); } }); });
   chips.forEach(function (c) { c.addEventListener('click', function () { selectPart(c.dataset.part); }); });
-  svg.querySelectorAll('.part').forEach(function (g) {
+  all('.part').forEach(function (g) {
     g.addEventListener('click', function () { selectPart(g.getAttribute('data-part')); });
     g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPart(g.getAttribute('data-part')); } });
   });
   fig.addEventListener('keydown', function (e) {
-    if (e.target.closest && e.target.closest('.part')) return;
+    if (e.target.closest && (e.target.closest('.part') || e.target.closest('.floor'))) return;
     if (e.key === 'ArrowRight') showStep(step + 1);
     if (e.key === 'ArrowLeft') showStep(step - 1);
   });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) {
-      visible = es[0].isIntersecting; last = performance.now();
-      if (visible && playing) requestAnimationFrame(loop);
-    }).observe(fig);
-  }
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && playing) { last = performance.now(); requestAnimationFrame(loop); } });
-  reduce.addEventListener && reduce.addEventListener('change', function () { setPlaying(!reduce.matches); });
 
-  // initial frame: particles spread along the paths even when motion is off
-  streams.forEach(function (s) { place(s, 0); });
-  mech(0);
+  /* "Hold to floor it": throttle to 100 % while held, then back. */
+  if (floor) {
+    var on = function (e) { if (e) e.preventDefault(); if (manual) return; manual = true; floor.classList.add('on'); setPlaying(false); highlight([]); panel.hidden = true; cap.innerHTML = data.floor_text || ''; kick(); };
+    var off = function () { if (!manual) return; manual = false; floor.classList.remove('on'); target = 0.2; manual = false;
+      // let the drives settle for a moment so the turbo can be seen spinning down
+      var t0 = performance.now(); (function settle(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; stepDrives(dt); advance(dt); draw(); if (!playing && !manual && now - t0 < 2500) requestAnimationFrame(settle); })(performance.now()); };
+    floor.addEventListener('pointerdown', on);
+    floor.addEventListener('pointerup', off); floor.addEventListener('pointerleave', off); floor.addEventListener('pointercancel', off);
+    floor.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) on(e); });
+    floor.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') off(); });
+    floor.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && playing) kick(); }).observe(fig);
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && playing) kick(); });
+  if (reduce.addEventListener) reduce.addEventListener('change', function () { setPlaying(!reduce.matches); });
+
+  // first frame: particles spread along their paths even with motion off
   showStep(0);
+  if (useThr) { D.engine = 0.4; D.super = D.turbo = tA = tB = target; }
+  advance(0); draw();
   setPlaying(playing);
 })();

@@ -1,0 +1,31 @@
+<div class="trio">
+<svg class="dia" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Roots supercharger: two lobed rotors carry air around the outside of the case, from the inlet to the outlet.">
+ <defs><g id="lb2"><circle r="15" cy="-22"/><circle r="15" cx="19" cy="11"/><circle r="15" cx="-19" cy="11"/><circle r="14"/></g></defs>
+ <text x="20" y="40" class="lbl">ROOTS</text><text x="20" y="66" class="lbl xs">Positive displacement</text>
+ <rect x="50" y="95" width="200" height="130" rx="22" fill="#0c1e36" stroke="#3d9bff" stroke-width="3"/>
+ <g transform="translate(112 160)" fill="#9cc8ff"><use href="#lb2"/></g>
+ <g transform="translate(188 160) rotate(60)" fill="#5a8fd0"><use href="#lb2"/></g>
+ <path d="M150,76 V104" stroke="#3d9bff" stroke-width="5"/><path d="M140,92 L150,106 L160,92" fill="none" stroke="#3d9bff" stroke-width="5"/>
+ <path d="M64,130 C52,170 60,210 100,224" fill="none" stroke="#8fbff5" stroke-width="3" stroke-dasharray="6 6"/>
+ <path d="M236,130 C248,170 240,210 200,224" fill="none" stroke="#8fbff5" stroke-width="3" stroke-dasharray="6 6"/>
+ <path d="M150,226 V262" stroke="#3d9bff" stroke-width="5"/><path d="M140,252 L150,266 L160,252" fill="none" stroke="#3d9bff" stroke-width="5"/>
+ <text x="150" y="292" class="lbl xs" text-anchor="middle">Air carried round the outside</text>
+</svg>
+<svg class="dia" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Twin-screw supercharger: two meshing helical rotors squeeze air along their length.">
+ <text x="20" y="40" class="lbl">TWIN-SCREW</text><text x="20" y="66" class="lbl xs">Positive displacement</text>
+ <rect x="40" y="100" width="220" height="120" rx="22" fill="#0c1e36" stroke="#3d9bff" stroke-width="3"/>
+ <rect x="58" y="114" width="184" height="42" rx="20" fill="#1d4f8f"/><rect x="58" y="164" width="184" height="42" rx="20" fill="#163e70"/>
+ <path d="M70,114 l24,42 M100,114 l24,42 M130,114 l24,42 M160,114 l24,42 M190,114 l24,42 M220,114 l18,32" stroke="#9cc8ff" stroke-width="6"/>
+ <path d="M70,206 l24,-42 M100,206 l24,-42 M130,206 l24,-42 M160,206 l24,-42 M190,206 l24,-42 M220,206 l18,-32" stroke="#5a8fd0" stroke-width="6"/>
+ <path d="M10,160 H36" stroke="#8fbff5" stroke-width="5"/><path d="M26,150 L38,160 L26,170" fill="none" stroke="#8fbff5" stroke-width="5"/>
+ <path d="M262,160 H292" stroke="#3d9bff" stroke-width="6"/><path d="M280,149 L294,160 L280,171" fill="none" stroke="#3d9bff" stroke-width="6"/>
+ <text x="150" y="292" class="lbl xs" text-anchor="middle">Air squeezed along the screws</text>
+</svg>
+<svg class="dia" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Centrifugal supercharger: an impeller flings air outward into a scroll housing, like a turbo's compressor, but driven by the engine.">
+ <text x="20" y="40" class="lbl">CENTRIFUGAL</text><text x="20" y="66" class="lbl xs">Like a turbo compressor</text>
+ <path d="M150,96 C214,96 238,140 238,170 C238,214 200,244 150,244 C100,244 70,210 70,170 C70,128 104,104 150,104 L274,104 L274,82 L150,82 C92,82 50,120 50,170" fill="#0c1e36" stroke="#3d9bff" stroke-width="3"/>
+ <g transform="translate(150 170)" fill="#9cc8ff"><path d="M0-12C14-24 16-46 4-58L-4-56C6-44 4-26-8-14Z"/><path transform="rotate(60)" d="M0-12C14-24 16-46 4-58L-4-56C6-44 4-26-8-14Z"/><path transform="rotate(120)" d="M0-12C14-24 16-46 4-58L-4-56C6-44 4-26-8-14Z"/><path transform="rotate(180)" d="M0-12C14-24 16-46 4-58L-4-56C6-44 4-26-8-14Z"/><path transform="rotate(240)" d="M0-12C14-24 16-46 4-58L-4-56C6-44 4-26-8-14Z"/><path transform="rotate(300)" d="M0-12C14-24 16-46 4-58L-4-56C6-44 4-26-8-14Z"/><circle r="12" fill="#d9e9ff"/></g>
+ <path d="M240,93 H292" stroke="#3d9bff" stroke-width="6"/><path d="M280,82 L294,93 L280,104" fill="none" stroke="#3d9bff" stroke-width="6"/>
+ <text x="150" y="292" class="lbl xs" text-anchor="middle">Air flung outward, then out</text>
+</svg>
+</div>

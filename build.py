@@ -28,7 +28,7 @@ def words(o):
     if isinstance(o, str):
         return len(o.split())
     if isinstance(o, dict):
-        return sum(words(v) for k, v in o.items() if k not in ("slug", "parts", "animation_steps", "visual"))
+        return sum(words(v) for k, v in o.items() if k not in ("slug", "parts", "animation_steps", "visual", "chips", "legend", "toc", "floor_text", "floor_label"))
     if isinstance(o, list):
         return sum(words(v) for v in o)
     return 0
@@ -95,22 +95,30 @@ def footer():
 def figure(a):
     svg = open(os.path.join(ROOT, "partials", a["visual"] + ".svg"), encoding="utf-8").read()
     data = {"steps": a["animation_steps"], "parts": a["parts"]}
+    if a.get("throttle"):
+        data["throttle"] = True
+        data["floor_text"] = a.get("floor_text", "")
     n = len(a["animation_steps"])
     dots = "".join(f'<button class="dot" aria-label="Step {i+1}">{i+1}</button>' for i in range(n))
-    colour = {"filter": "c-in", "compressor": "c-in", "charge": "c-in", "intercooler": "c-in",
-              "turbine": "c-ex", "exhaust": "c-ex", "wastegate": "c-ex", "shaft": "c-sh", "engine": "c-en"}
-    order = ["turbine", "shaft", "compressor", "wastegate", "intercooler", "engine"]
-    chips = "".join(f'<button class="chip" data-part="{p}" aria-pressed="false"><i class="{colour[p]}"></i>{E(a["parts"][p][0])}</button>'
-                    for p in order if p in a["parts"])
+    if a.get("chips"):
+        chiplist = a["chips"]
+    else:  # turbo flagship (original layout)
+        colour = {"turbine": "c-ex", "wastegate": "c-ex", "shaft": "c-sh", "compressor": "c-in", "intercooler": "c-in", "engine": "c-en"}
+        chiplist = [[p, colour[p]] for p in ["turbine", "shaft", "compressor", "wastegate", "intercooler", "engine"] if p in a["parts"]]
+    chips = "".join(f'<button class="chip" data-part="{p}" aria-pressed="false"><i class="{c}"></i>{E(a["parts"][p][0])}</button>' for p, c in chiplist)
+    legend = a.get("legend") or [["c-ex", "Exhaust gas"], ["c-in", "Intake / charge air"], ["c-sh", "Shaft"]]
+    legend = "".join(f'<span><i class="{c}"></i>{E(t)}</span>' for c, t in legend)
+    floor = f'<button class="floor" type="button">{E(a.get("floor_label", "Hold to floor it"))}</button>' if a.get("throttle") else ""
     return f"""<figure class="lab-anim" aria-label="Animated diagram">
 {svg}
 <script type="application/json">{json.dumps(data)}</script>
 <div class="ctrl">
  <button class="play" aria-label="Pause animation"></button>
  <div class="cap" aria-live="polite"><span class="cap-num"></span><span class="cap-text"></span></div>
+ {floor}
  <div class="dots" role="group" aria-label="Animation steps">{dots}</div>
 </div>
-<div class="legend"><span><i class="c-ex"></i>Exhaust gas</span><span><i class="c-in"></i>Intake / charge air</span><span><i class="c-sh"></i>Shaft</span><span class="lg-note">Simplified schematic &middot; layouts vary</span></div>
+<div class="legend">{legend}<span class="lg-note">Simplified schematic &middot; layouts vary</span></div>
 <div class="chips"><span>Tap a part</span>{chips}</div>
 <div class="part-info" hidden><b></b><p></p></div>
 </figure>"""
@@ -124,27 +132,88 @@ def fig(a, key):
     return f'<figure class="sfig">{svg}<figcaption>{E(f[1])}</figcaption></figure>'
 
 
-def article_page(a, arts):
-    url = f"{SITE['base_url']}/{a['slug']}/"
-    title = f"{a['seo_title']} | Rev.Therapy Garage Lab"
-    share = f"{SITE['base_url']}/img/{a['slug']}/share.png"
-    cat = CATS[a["category"]]
-    rt = reading_time(a)
+def md(t):
+    """Escape, then **bold** and [text](url)."""
+    t = E(t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    t = re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', t)
+    return t
+
+
+def render_item(a, it):
+    k, v = next(iter(it.items()))
+    if k == "lead":
+        return f'<p class="lede">{md(v)}</p>'
+    if k == "p":
+        return f"<p>{md(v)}</p>"
+    if k == "h3":
+        return f'<h3 class="it sub3">{E(v)}</h3>'
+    if k == "callout":
+        return f'<p class="note"><b>{E(v[0])}:</b> {md(v[1])}</p>'
+    if k == "link":
+        return f'<a class="xlink box" href="{E(v[0])}"><small>{E(v[1])}</small><span class="it">{E(v[2])}</span><em>&rarr;</em></a>'
+    if k == "figure":
+        a.setdefault("figures", {})["_" + v[0]] = v
+        return fig(a, "_" + v[0])
+    if k == "cards":
+        return '<div class="comps">' + "".join(f'<div class="box comp in"><small class="ctag">{E(t)}</small><h3>{E(h)}</h3><p>{md(x)}</p></div>' for t, h, x in v) + "</div>"
+    if k == "table":
+        head = "".join(f'<th scope="col" class="{"th-ex" if i == 0 else "th-in"}">{E(c)}</th>' for i, c in enumerate(v["cols"]))
+        rows = "".join(f'<tr><th scope="row">{E(r[0])}</th>' + "".join(f'<td data-l="{E(v["cols"][j])}">{md(x)}</td>' for j, x in enumerate(r[1:])) + "</tr>" for r in v["rows"])
+        return f'<div class="tblw"><table class="tbl cmp"><thead><tr><th></th>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+    if k == "proscons":
+        out = ""
+        for name, good, manage in v:
+            g = "".join(f"<li>{md(x)}</li>" for x in good)
+            m = "".join(f"<li>{md(x)}</li>" for x in manage)
+            out += f'<div class="box pc"><h3 class="it">{E(name)}</h3><h4 class="plus">What it does well</h4><ul>{g}</ul><h4 class="minus">What to manage</h4><ul>{m}</ul></div>'
+        return f'<div class="two pcs">{out}</div>'
+    if k == "steps":
+        return '<ol class="steps">' + "".join(f"<li><b>{E(t)}</b>{md(x)}</li>" for t, x in v) + "</ol>"
+    if k == "myths":
+        return '<div class="myths">' + "".join(f'<div class="box myth"><small>Myth {i+1:02d}</small><b>{E(t)}</b><p>{md(x)}</p></div>' for i, (t, x) in enumerate(v)) + "</div>"
+    raise ValueError("unknown block " + k)
+
+
+def body_main(a, arts):
     rev = fmt_date(a["reviewed"])
+    toc = ""
+    if a.get("toc"):
+        toc = '<nav class="toc" aria-label="In this article"><span>In this article</span>' + "".join(f'<a href="#{i}">{E(t)}</a>' for i, t in a["toc"]) + "</nav>"
+    secs = ""
+    for b in a["body"]:
+        secs += f'<section class="sec" id="{b["id"]}"><h2 class="it">{E(b["title"])}</h2>' + "".join(render_item(a, it) for it in b["content"]) + "</section>"
+    sources = ""
+    if a.get("sources"):
+        sources = '<div class="srcs"><h3 class="it">Sources &amp; further reading</h3><ul>' + "".join(
+            f'<li><a href="{E(s[1])}" target="_blank" rel="noopener">{E(s[0])}</a></li>' for s in a["sources"]) + "</ul></div>"
+    return f"""
+ <div class="art">
+  <div class="qa"><h2 class="it">Quick answer</h2><p>{md(a['quick_answer'])}</p></div>
+  {toc}
+  {secs}
+  <section class="sec">
+   <p class="vnote">{E(a.get('note', ''))}</p>
+   {sources}
+   <p class="byline">Written by {E(SITE['author'])} &middot; Reviewed {rev}. A general explanation: details vary by make, model, engine and year.</p>
+  </section>
+  <section class="sec">
+   <h2 class="it">Next in the Garage Lab</h2>
+   <div class="next">{next_cards(a, arts)}</div>
+  </section>
+ </div>"""
 
-    ld = {"@context": "https://schema.org", "@type": "TechArticle", "headline": a["title"],
-          "description": a["description"], "image": share, "url": url,
-          "datePublished": a["reviewed"], "dateModified": a["reviewed"],
-          "author": {"@type": "Organization", "name": SITE["author"], "url": SITE["home_url"]},
-          "publisher": {"@type": "Organization", "name": "Rev.Therapy", "url": SITE["home_url"]},
-          "articleSection": cat, "timeRequired": f"PT{rt}M"}
-    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Garage Lab", "item": SITE["base_url"] + "/"},
-        {"@type": "ListItem", "position": 2, "name": cat, "item": SITE["base_url"] + "/#" + a["category"]},
-        {"@type": "ListItem", "position": 3, "name": a["title"], "item": url}]}
-    extra = (f'<script type="application/ld+json">{json.dumps(ld)}</script>\n'
-             f'<script type="application/ld+json">{json.dumps(crumbs)}</script>')
 
+def next_cards(a, arts):
+    others = [o for o in arts if o["slug"] != a["slug"]][:3]
+    if others:
+        return "".join(f'<a class="box" href="/{o["slug"]}/" style="padding:14px;display:block"><small style="color:var(--red);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">{E(CATS[o["category"]])}</small><br>{E(o["title"])}</a>' for o in others)
+    return "".join(f'<div><small>{E(CATS[c])} &middot; Coming soon</small>{E(t)}</div>' for t, c in SITE["planned"][:3])
+
+
+def legacy_main(a, arts):
+    """The turbo flagship's original hand-laid sections."""
+    rev = fmt_date(a["reviewed"])
     flow = "".join(f'<li class="{c}"><b>{E(n)}</b>{E(t)}</li>' for n, t, c in a["flow"])
     comps = "".join(f'<div class="box comp {c}"><h3>{E(n)}</h3><p>{E(t)}</p></div>' for n, t, c in a["components"])
     steps = "".join(f"<li><b>{E(n)}</b>{E(t)}</li>" for n, t in a["steps"])
@@ -175,22 +244,7 @@ def article_page(a, arts):
     if others:
         nxt = "".join(f'<a class="box" href="/{o["slug"]}/" style="padding:14px;display:block"><small style="color:var(--red);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">{E(CATS[o["category"]])}</small><br>{E(o["title"])}</a>' for o in others)
 
-    return head(title, a["description"], url, share, extra) + f"""
-{nav()}
-<header class="lhero">
- <div class="wrap">
-  <div class="crumb"><a href="/">Garage Lab</a> &nbsp;&rsaquo;&nbsp; <a href="/#{a['category']}">{E(cat)}</a></div>
-  <div class="kicker">{E(a['kicker'])}</div>
-  <h1 class="it">{E(a['title'])}</h1>
-  <p class="stand">{E(a['standfirst'])}</p>
-  <div class="meta"><span class="pill"><span class="it">{E(cat)}</span></span><span>{rt} min read</span><span>Reviewed {rev}</span></div>
- </div>
-</header>
-
-<main>
- <div class="wide">
-{figure(a)}
- </div>
+    return f"""
  <div class="art">
   <div class="qa"><h2 class="it">Quick answer</h2><p>{E(a['quick_answer'])}</p></div>
 
@@ -256,6 +310,49 @@ def article_page(a, arts):
    <div class="next">{nxt}</div>
   </section>
  </div>
+"""
+
+
+def article_page(a, arts):
+    url = f"{SITE['base_url']}/{a['slug']}/"
+    title = f"{a['seo_title']} | Rev.Therapy Garage Lab"
+    share = f"{SITE['base_url']}/img/{a['slug']}/share.png"
+    cat = CATS[a["category"]]
+    rt = reading_time(a)
+    rev = fmt_date(a["reviewed"])
+
+    ld = {"@context": "https://schema.org", "@type": "TechArticle", "headline": a["title"],
+          "description": a["description"], "image": share, "url": url,
+          "datePublished": a["reviewed"], "dateModified": a["reviewed"],
+          "author": {"@type": "Organization", "name": SITE["author"], "url": SITE["home_url"]},
+          "publisher": {"@type": "Organization", "name": "Rev.Therapy", "url": SITE["home_url"]},
+          "articleSection": cat, "timeRequired": f"PT{rt}M"}
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Garage Lab", "item": SITE["base_url"] + "/"},
+        {"@type": "ListItem", "position": 2, "name": cat, "item": SITE["base_url"] + "/#" + a["category"]},
+        {"@type": "ListItem", "position": 3, "name": a["title"], "item": url}]}
+    extra = (f'<script type="application/ld+json">{json.dumps(ld)}</script>\n'
+             f'<script type="application/ld+json">{json.dumps(crumbs)}</script>')
+
+    main_html = body_main(a, arts) if a.get("layout") == "body" else legacy_main(a, arts)
+
+    return head(title, a["description"], url, share, extra) + f"""
+{nav()}
+<header class="lhero">
+ <div class="wrap">
+  <div class="crumb"><a href="/">Garage Lab</a> &nbsp;&rsaquo;&nbsp; <a href="/#{a['category']}">{E(cat)}</a></div>
+  <div class="kicker">{E(a['kicker'])}</div>
+  <h1 class="it">{E(a['title'])}</h1>
+  <p class="stand">{E(a['standfirst'])}</p>
+  <div class="meta"><span class="pill"><span class="it">{E(cat)}</span></span><span>{rt} min read</span><span>Reviewed {rev}</span></div>
+ </div>
+</header>
+
+<main>
+ <div class="wide">
+{figure(a)}
+ </div>
+ {main_html}
 </main>
 {footer()}
 <script src="/assets/lab.js" defer></script>
