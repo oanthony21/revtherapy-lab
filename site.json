@@ -1,0 +1,28 @@
+{
+  "base_url": "https://lab.revtherapy.co",
+  "home_url": "https://www.revtherapy.co",
+  "cars_url": "https://cars.revtherapy.co",
+  "walls_url": "https://walls.revtherapy.co",
+  "games_url": "https://games.revtherapy.co",
+  "videos_url": "https://www.revtherapy.co/#videos",
+  "blog_url": "https://www.revtherapy.co/blog-index",
+  "subscribe_url": "https://www.revtherapy.co/subscribe",
+  "umami_id": "1e17a963-95de-4431-a020-7de53ec30127",
+  "author": "Rev.Therapy",
+  "categories": {
+    "how-it-works": "How It Works",
+    "how-to-fix-it": "How To Fix It",
+    "car-knowledge": "Car Knowledge"
+  },
+  "planned": [
+    ["Turbo vs Supercharger: What's the Difference?", "how-it-works"],
+    ["What Does an Intercooler Do?", "how-it-works"],
+    ["How Does ABS Work?", "how-it-works"],
+    ["How Does a Differential Work?", "how-it-works"],
+    ["Why Is My Car Battery Flat?", "car-knowledge"],
+    ["How to Check Your Engine Oil Correctly", "how-to-fix-it"],
+    ["Why Is My Engine Overheating?", "car-knowledge"],
+    ["How Does a Dual-Clutch Gearbox Work?", "how-it-works"],
+    ["Dashboard Warning Lights Explained", "car-knowledge"]
+  ]
+}
