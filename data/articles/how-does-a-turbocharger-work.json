@@ -1,0 +1,350 @@
+{
+  "slug": "how-does-a-turbocharger-work",
+  "order": 1,
+  "category": "how-it-works",
+  "title": "How Does a Turbocharger Actually Work?",
+  "seo_title": "How Does a Turbocharger Work? Turbo Explained Simply",
+  "description": "How a turbocharger uses exhaust energy to push more air into an engine: the airflow path, parts, boost, turbo lag, wastegates, symptoms and maintenance, explained with an animated diagram.",
+  "kicker": "Small device. Massive engineering.",
+  "standfirst": "A turbocharger uses energy in the engine's exhaust flow to drive a compressor. That compressor pushes more air into the engine, allowing it to burn more fuel and produce more power when the engine management system is calibrated to do so.",
+  "card_pitch": "Exhaust spins a turbine, the turbine spins a compressor, the engine gets more air. The full path, animated.",
+  "reviewed": "2026-12-21",
+  "visual": "turbo-airflow",
+  "quick_answer": "A turbocharger has two main wheels connected by a common shaft. Exhaust gas spins the turbine wheel. The shaft drives the compressor wheel on the intake side, which draws in and compresses fresh air. The denser air can contain more oxygen per cylinder-filling event. The engine can then add an appropriate amount of fuel to make more power. The exhaust gas and intake air normally pass through separate housings; they do not mix inside the turbocharger.",
+  "flow": [
+    [
+      "Exhaust",
+      "Hot gas leaves the engine",
+      "ex"
+    ],
+    [
+      "Turbine",
+      "Gas spins the turbine wheel",
+      "ex"
+    ],
+    [
+      "Shaft",
+      "Transfers the rotation",
+      "sh"
+    ],
+    [
+      "Compressor",
+      "Compresses fresh air",
+      "in"
+    ],
+    [
+      "Intercooler",
+      "Often cools the charge air",
+      "in"
+    ],
+    [
+      "Engine",
+      "More oxygen available",
+      "en"
+    ]
+  ],
+  "visual_note": "The intercooler is part of the charge-air system, not usually inside the turbocharger itself. This is a simplified overview; vehicle layouts vary.",
+  "animation_steps": [
+    {
+      "text": "A turbo uses exhaust energy to force more air into an engine.",
+      "parts": []
+    },
+    {
+      "text": "Hot exhaust gas spins the turbine…",
+      "parts": [
+        "exhaust",
+        "turbine"
+      ]
+    },
+    {
+      "text": "…which drives a compressor on the other side.",
+      "parts": [
+        "turbine",
+        "shaft",
+        "compressor"
+      ]
+    },
+    {
+      "text": "The air is compressed, often cooled, then sent to the engine.",
+      "parts": [
+        "filter",
+        "compressor",
+        "charge",
+        "intercooler"
+      ]
+    },
+    {
+      "text": "More oxygen lets the engine burn more fuel and make more power.",
+      "parts": [
+        "intercooler",
+        "charge",
+        "engine"
+      ]
+    }
+  ],
+  "parts": {
+    "filter": [
+      "Air intake",
+      "Fresh air is drawn in through the air filter before it reaches the compressor."
+    ],
+    "compressor": [
+      "Compressor housing and wheel",
+      "The compressor draws in filtered air and accelerates it. The housing converts much of that velocity into pressure before the air travels toward the engine."
+    ],
+    "shaft": [
+      "Common shaft and bearings",
+      "The shaft links both wheels. Bearings support very high rotational speeds. Many automotive turbos use engine oil for lubrication and cooling; some designs also use coolant."
+    ],
+    "turbine": [
+      "Turbine housing and wheel",
+      "The housing directs hot exhaust gas onto the turbine wheel. As gas expands through the turbine, it transfers energy to the wheel and makes it rotate."
+    ],
+    "wastegate": [
+      "Wastegate",
+      "On many systems, the wastegate controls boost by allowing some exhaust gas to bypass the turbine."
+    ],
+    "intercooler": [
+      "Intercooler",
+      "Compressing air heats it. An intercooler removes heat from compressed intake air, increasing its density and helping control intake temperatures."
+    ],
+    "engine": [
+      "Engine",
+      "With more oxygen available in the cylinders, engine management can supply additional fuel within safe operating limits. The ECU uses sensor information to manage boost, fuel, ignition and emissions."
+    ],
+    "exhaust": [
+      "Exhaust manifold",
+      "After combustion, hot, high-energy exhaust gas leaves the cylinders and is directed toward the turbine housing."
+    ],
+    "charge": [
+      "Charge-air pipes",
+      "Pressurised intake air travels from the compressor, often through an intercooler, to the intake manifold."
+    ]
+  },
+  "components": [
+    [
+      "Turbine housing and wheel",
+      "The housing directs hot exhaust gas onto the turbine wheel. As gas expands through the turbine, it transfers energy to the wheel and makes it rotate.",
+      "ex"
+    ],
+    [
+      "Compressor housing and wheel",
+      "The compressor draws in filtered air and accelerates it. The housing converts much of that velocity into pressure before the air travels toward the engine.",
+      "in"
+    ],
+    [
+      "Common shaft and bearing system",
+      "The shaft links both wheels. Bearings support very high rotational speeds. Many automotive turbos use engine oil for lubrication and cooling; some designs also use coolant.",
+      "sh"
+    ],
+    [
+      "Wastegate",
+      "On many systems, the wastegate controls boost by allowing some exhaust gas to bypass the turbine.",
+      "ex"
+    ],
+    [
+      "Intercooler",
+      "Compressing air heats it. An intercooler removes heat from compressed intake air, increasing its density and helping control intake temperatures.",
+      "in"
+    ],
+    [
+      "Sensors and engine management",
+      "The ECU uses sensor information and control devices to manage boost, fuel, ignition and emissions.",
+      "sh"
+    ]
+  ],
+  "steps": [
+    [
+      "The engine produces exhaust gas",
+      "After combustion, the engine sends hot, high-energy exhaust gas toward the exhaust manifold and turbine housing."
+    ],
+    [
+      "Exhaust gas drives the turbine",
+      "The exhaust flow expands through the turbine and makes the turbine wheel rotate. The turbo does not need a separate engine belt to spin it."
+    ],
+    [
+      "The shaft drives the compressor",
+      "The turbine wheel and compressor wheel are connected by a shaft, so the compressor rotates as the turbine spins."
+    ],
+    [
+      "The compressor raises intake-air pressure",
+      "The compressor draws filtered air in and increases its pressure. Compression also increases air temperature."
+    ],
+    [
+      "The charge air is cooled",
+      "In many vehicles, compressed air passes through an intercooler before reaching the intake manifold. Cooling helps make the charge air denser."
+    ],
+    [
+      "The engine uses the extra oxygen",
+      "With more oxygen available in the cylinders, engine management can supply additional fuel within safe operating limits. This can produce more torque and power."
+    ]
+  ],
+  "concepts": [
+    {
+      "title": "What is boost pressure?",
+      "items": [
+        [
+          "",
+          "Boost is intake pressure above surrounding atmospheric pressure, usually discussed as gauge pressure. It is not a direct measure of power by itself. Output also depends on engine size, air temperature, fuel delivery, ignition timing, engine speed, efficiency and calibration."
+        ]
+      ]
+    },
+    {
+      "title": "What is turbo lag?",
+      "items": [
+        [
+          "",
+          "Turbo lag is the delay between a driver requesting more torque and the engine delivering the expected boost-related response. It is influenced by turbo size and design, exhaust energy, engine speed, load, gearing and control strategy. Modern systems can reduce lag, but every design involves trade-offs."
+        ]
+      ]
+    },
+    {
+      "title": "Wastegate vs. blow-off valve",
+      "items": [
+        [
+          "Wastegate",
+          "Controls turbine drive and boost by bypassing some exhaust gas around the turbine, on systems that use one."
+        ],
+        [
+          "Blow-off / compressor bypass valve",
+          "Manages pressurised intake air when the throttle closes, helping prevent compressor surge in applicable systems. Some vehicles recirculate this air rather than venting it."
+        ]
+      ]
+    }
+  ],
+  "comparison": {
+    "cols": [
+      "Turbocharger",
+      "Supercharger"
+    ],
+    "rows": [
+      [
+        "Driven by",
+        "Energy in the exhaust flow",
+        "The engine, mechanically (commonly a belt or gears)"
+      ],
+      [
+        "Energy",
+        "Can recover some exhaust energy that would otherwise leave the engine",
+        "Consumes some engine power to drive the compressor"
+      ],
+      [
+        "Response",
+        "Depends on exhaust energy and system design",
+        "Often a more direct link between engine speed and boost, depending on design"
+      ],
+      [
+        "Demands",
+        "Careful thermal, lubrication and boost control",
+        "Adds mechanical drive load; has its own thermal and packaging considerations"
+      ]
+    ]
+  },
+  "benefits": [
+    [
+      "Higher specific output",
+      "A smaller engine can produce the power of a larger naturally aspirated engine, depending on design and calibration."
+    ],
+    [
+      "Better torque delivery",
+      "Stronger torque over a useful range of engine speeds."
+    ],
+    [
+      "Efficiency potential",
+      "Downsizing can help efficiency, but it isn't guaranteed: driving style and vehicle design matter."
+    ],
+    [
+      "Altitude compensation",
+      "A turbo can help make up for thinner air at altitude, within operating limits."
+    ]
+  ],
+  "tradeoffs": [
+    "More components and control systems.",
+    "High exhaust-side temperatures and very high rotating speeds.",
+    "Additional heat management and oil-quality requirements.",
+    "Potential lag and operating-window trade-offs depending on sizing.",
+    "Repairs can be costly, and turbo failure may be a symptom of another lubrication or engine problem."
+  ],
+  "symptoms": [
+    [
+      "Loss of power",
+      "Boost leak, charge-pipe issue, actuator or control fault, sensor issue, restricted intake or exhaust, or another engine fault.",
+      "Read fault codes and inspect the intake and boost system. Don't assume the turbo itself has failed."
+    ],
+    [
+      "Unusual whining or siren noise",
+      "Air leak, damage or contact, bearing wear, or another rotating component.",
+      "Avoid hard acceleration and arrange an inspection, especially if the noise is new or getting worse."
+    ],
+    [
+      "Blue or grey exhaust smoke",
+      "Oil entering the intake or exhaust, engine wear, or another fault.",
+      "Check the oil level and get it diagnosed. Heavy smoke or rapid oil loss: stop safely."
+    ],
+    [
+      "Black smoke (especially diesel)",
+      "Air/fuel imbalance, boost leak, injector or emissions-system fault.",
+      "Have the system diagnosed. Don't replace parts based on smoke colour alone."
+    ],
+    [
+      "High oil consumption",
+      "External leaks, engine wear, crankcase ventilation, or turbo-related oil leakage.",
+      "Monitor the level and investigate promptly: low oil pressure can damage both engine and turbo."
+    ]
+  ],
+  "symptoms_note": "Symptoms overlap. A noise, smoke or loss of power is not proof of turbocharger failure. Diagnosis should include fault codes, intake and boost leaks, oil supply and return, crankcase ventilation, sensors and the engine's condition.",
+  "maintenance": [
+    [
+      "Use the specified oil",
+      "Follow the maker's viscosity and approval."
+    ],
+    [
+      "Maintain oil and filters",
+      "Keep to the service schedule."
+    ],
+    [
+      "Investigate leaks and warning lights",
+      "Don't drive around a problem."
+    ],
+    [
+      "Warm up sensibly",
+      "Avoid heavy load right after a cold start."
+    ],
+    [
+      "Follow the maker's shutdown guidance",
+      "Idling after every journey is not a universal rule."
+    ],
+    [
+      "Don't increase boost casually",
+      "Use a competent specialist and vehicle-specific data."
+    ]
+  ],
+  "safety": [
+    "A turbocharger and exhaust system can become extremely hot. Never inspect or touch hot components.",
+    "Do not loosen pressurised pipes or work beneath an unsupported vehicle. Some checks require specialist tools and knowledge.",
+    "This is a general explanation. Anything you do on your own car must be checked against service information for its make, model, engine and year."
+  ],
+  "sources": [
+    [
+      "Garrett Motion: How a Turbo Works (Basic)",
+      "https://www.garrettmotion.com/turbocharger-technology/how-a-turbo-works/basic/"
+    ],
+    [
+      "Cummins Turbo Technologies: How a Turbocharger Works",
+      "https://www.cummins.com/components/turbochargers/how-a-turbocharger-works"
+    ],
+    [
+      "DieselNet Technology Guide: Turbocharger Fundamentals",
+      "https://dieselnet.com/tech/air_turbocharger.php"
+    ]
+  ],
+  "figures": {
+    "concepts": [
+      "wastegate-bov",
+      "Where each valve sits. The wastegate is on the hot exhaust side: it lets some exhaust skip the turbine to limit boost. The blow-off valve is on the cold charge-air side, between the compressor and the throttle: it vents or recirculates pressure when the throttle closes. Simplified: positions vary by vehicle, and not every engine has both."
+    ],
+    "vs-supercharger": [
+      "turbo-vs-super",
+      "The key difference is what spins the compressor: exhaust gas for a turbo, a belt (or gears) from the crankshaft for a supercharger. Simplified schematics."
+    ]
+  }
+}

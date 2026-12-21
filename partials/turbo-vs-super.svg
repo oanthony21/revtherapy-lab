@@ -1,0 +1,44 @@
+<div class="duo">
+<svg class="dia fig" viewBox="0 0 480 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Turbocharger: exhaust gas from the engine spins a turbine, which drives the compressor through a shaft.">
+ <rect width="480" height="420" fill="url(#grid2)"/>
+ <defs><pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern>
+  <marker id="aO" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff7a1a"/></marker>
+  <marker id="aB" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d9bff"/></marker></defs>
+ <text x="24" y="44" class="lbl">TURBOCHARGER</text>
+ <text x="24" y="74" class="lbl sm">Driven by exhaust gas</text>
+ <path class="pipe" d="M330,250 H400 V176"/><path class="pipe-ex" d="M330,250 H400 V176"/>
+ <path class="pipe" d="M250,170 V205"/><path class="pipe-in hot" d="M250,170 V205"/>
+ <path class="pipe" d="M24,130 H205"/><path class="pipe-in" d="M24,130 H205"/>
+ <rect x="282" y="116" width="76" height="28" rx="3" class="box"/><line x1="250" y1="130" x2="400" y2="130" stroke="#cfcfcf" stroke-width="6"/>
+ <circle cx="250" cy="130" r="44" fill="#0c1e36" stroke="#3d9bff" stroke-width="3"/>
+ <circle cx="400" cy="130" r="44" fill="#3a1404" stroke="#ff7a1a" stroke-width="3"/>
+ <circle cx="250" cy="130" r="10" fill="#d9e9ff"/><circle cx="400" cy="130" r="10" fill="#ffe0c7"/>
+ <rect x="70" y="205" width="260" height="150" rx="8" class="box eng"/>
+ <text x="200" y="290" class="lbl" text-anchor="middle">ENGINE</text>
+ <circle cx="110" cy="372" r="26" class="box"/><circle cx="110" cy="372" r="6" fill="#555"/>
+ <path d="M372,232 V196" stroke="#ff7a1a" stroke-width="5" marker-end="url(#aO)" fill="none"/>
+ <path d="M40,104 H140" stroke="#3d9bff" stroke-width="5" marker-end="url(#aB)" fill="none"/>
+ <text x="40" y="96" class="lbl xs">AIR IN</text>
+ <text x="356" y="300" class="lbl xs">EXHAUST</text>
+ <text x="456" y="406" class="lbl xs" text-anchor="end" style="fill:#ff7a1a">No belt: reuses some exhaust energy</text>
+</svg>
+<svg class="dia fig" viewBox="0 0 480 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Supercharger: a belt from the engine's crankshaft pulley drives the compressor directly.">
+ <rect width="480" height="420" fill="url(#grid2)"/>
+ <text x="24" y="44" class="lbl">SUPERCHARGER</text>
+ <text x="24" y="74" class="lbl sm">Driven by the engine (belt)</text>
+ <path class="pipe" d="M330,250 H470"/><path class="pipe-ex cool" d="M330,250 H470"/>
+ <path class="pipe" d="M24,150 H170"/><path class="pipe-in" d="M24,150 H170"/>
+ <rect x="170" y="112" width="150" height="84" rx="10" fill="#0c1e36" stroke="#3d9bff" stroke-width="3"/>
+ <path d="M200 154c0-22 30-22 30 0s30 22 30 0 30-22 30 0" stroke="#9cc8ff" stroke-width="6" fill="none"/>
+ <path d="M200 154c0 22 30 22 30 0s30-22 30 0 30 22 30 0" stroke="#5a8fd0" stroke-width="4" fill="none"/>
+ <rect x="70" y="205" width="260" height="150" rx="8" class="box eng"/>
+ <text x="200" y="290" class="lbl" text-anchor="middle">ENGINE</text>
+ <circle cx="150" cy="154" r="20" fill="#2a2a2a" stroke="#cfcfcf" stroke-width="3"/>
+ <circle cx="110" cy="372" r="26" fill="#2a2a2a" stroke="#cfcfcf" stroke-width="3"/>
+ <path d="M130,154 L84,372 M170,154 L136,372" stroke="#cfcfcf" stroke-width="5" stroke-dasharray="10 6"/>
+ <text x="350" y="372" class="lbl xs" style="fill:#cfcfcf">BELT FROM</text><text x="350" y="396" class="lbl xs" style="fill:#cfcfcf">CRANKSHAFT</text>
+ <path d="M40,124 H120" stroke="#3d9bff" stroke-width="5" marker-end="url(#aB)" fill="none"/>
+ <text x="40" y="116" class="lbl xs">AIR IN</text>
+ <text x="356" y="300" class="lbl xs" style="fill:#9a5a32">EXHAUST</text>
+</svg>
+</div>

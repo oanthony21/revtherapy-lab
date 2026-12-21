@@ -1,0 +1,34 @@
+<svg class="dia fig" viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Where the wastegate and blow-off valve sit. The wastegate is on the hot exhaust side and lets some exhaust bypass the turbine to limit boost. The blow-off valve is on the cold charge-air side, between the compressor and the throttle, and releases pressure when the throttle closes.">
+ <defs><pattern id="grid3" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern>
+  <marker id="wO" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff7a1a"/></marker>
+  <marker id="wB" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d9bff"/></marker></defs>
+ <rect width="900" height="470" fill="url(#grid3)"/>
+ <text x="300" y="44" class="lbl xs" text-anchor="middle" style="fill:#3d9bff">COLD SIDE · INTAKE</text>
+ <text x="600" y="44" class="lbl xs" text-anchor="middle" style="fill:#ff7a1a">HOT SIDE · EXHAUST</text>
+ <line x1="450" y1="30" x2="450" y2="450" stroke="#262626" stroke-width="2" stroke-dasharray="6 8"/>
+ <!-- exhaust -->
+ <path class="pipe" d="M600,450 V196"/><path class="pipe-ex" d="M600,450 V196"/>
+ <path class="pipe" d="M646,130 H890"/><path class="pipe-ex cool" d="M646,130 H890"/>
+ <path class="pipe thin" d="M600,330 H780 V130"/><path class="pipe-ex thin" d="M600,330 H780 V130"/>
+ <circle cx="700" cy="330" r="18" class="box" stroke="#ff7a1a"/><path d="M688 330h24" stroke="#ff7a1a" stroke-width="5"/>
+ <path d="M640,312 H752" stroke="#ff7a1a" stroke-width="4" marker-end="url(#wO)" fill="none" stroke-dasharray="8 6"/>
+ <!-- intake -->
+ <path class="pipe" d="M10,130 H254"/><path class="pipe-in" d="M10,130 H254"/>
+ <path class="pipe" d="M300,176 V330 H40 V450"/><path class="pipe-in hot" d="M300,176 V330 H40 V450"/>
+ <rect x="18" y="380" width="44" height="40" class="box"/><line x1="24" y1="412" x2="56" y2="388" stroke="#f2f2f2" stroke-width="5"/>
+ <rect x="80" y="315" width="40" height="30" class="box" stroke="#3d9bff"/>
+ <path d="M100,311 V156" stroke="#3d9bff" stroke-width="4" marker-end="url(#wB)" fill="none" stroke-dasharray="8 6"/>
+ <!-- turbo -->
+ <rect x="340" y="114" width="220" height="32" rx="4" class="box"/><line x1="300" y1="130" x2="600" y2="130" stroke="#cfcfcf" stroke-width="6"/>
+ <circle cx="300" cy="130" r="46" fill="#0c1e36" stroke="#3d9bff" stroke-width="3"/><circle cx="300" cy="130" r="10" fill="#d9e9ff"/>
+ <circle cx="600" cy="130" r="46" fill="#3a1404" stroke="#ff7a1a" stroke-width="3"/><circle cx="600" cy="130" r="10" fill="#ffe0c7"/>
+ <!-- labels -->
+ <text x="620" y="384" class="lbl">WASTEGATE</text>
+ <text x="620" y="414" class="lbl xs desc">Lets some exhaust skip the</text>
+ <text x="620" y="438" class="lbl xs desc">turbine to limit boost</text>
+ <text x="122" y="226" class="lbl">BLOW-OFF</text><text x="122" y="256" class="lbl">VALVE</text>
+ <text x="80" y="382" class="lbl xs desc">Vents or recirculates</text>
+ <text x="80" y="406" class="lbl xs desc">pressure when the</text>
+ <text x="80" y="430" class="lbl xs desc">throttle closes</text>
+ <text x="72" y="458" class="lbl xs" style="fill:#f2f2f2">THROTTLE</text>
+</svg>

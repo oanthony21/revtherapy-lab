@@ -1,0 +1,91 @@
+<svg class="dia" viewBox="15 28 980 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dia-t dia-d">
+ <title id="dia-t">Simplified turbocharger airflow diagram</title>
+ <desc id="dia-d">Hot exhaust gas, shown in orange, leaves the engine and spins the turbine wheel. A shaft connects the turbine to the compressor wheel. Fresh air, shown in blue, enters through the air filter, is compressed by the compressor, cooled in the intercooler, and sent into the engine's cylinders. A wastegate lets some exhaust bypass the turbine.</desc>
+ <defs>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b" stroke-width="1"/></pattern>
+  <radialGradient id="gBlue" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#1d4f8f"/><stop offset="1" stop-color="#0c1e36"/></radialGradient>
+  <radialGradient id="gOrange" cx=".55" cy=".4" r=".7"><stop offset="0" stop-color="#9a3d0c"/><stop offset="1" stop-color="#3a1404"/></radialGradient>
+  <radialGradient id="glowO" r=".5"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".45"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowB" r=".5"><stop offset="0" stop-color="#3d9bff" stop-opacity=".35"/><stop offset="1" stop-color="#3d9bff" stop-opacity="0"/></radialGradient>
+  <path id="blade" d="M-4-15C6-28 6-44-4-58L-11-55C-2-43-2-29-10-17Z"/>
+ </defs>
+ <rect x="15" y="28" width="980" height="560" fill="url(#grid)"/>
+
+ <!-- hidden motion guides -->
+ <path id="gIn" class="guide" data-anchors="520,150 100,285" d="M30,140 H452 C482,140 505,146 520,150 C562,152 578,112 548,88 C514,62 452,92 455,150 C457,190 476,208 490,226 V285 H50 V470 H335"/>
+ <path id="gEx" class="guide" data-anchors="760,150" d="M560,452 H790 V222 C836,196 840,112 792,90 C752,74 728,128 760,150 H985"/>
+ <path id="gWg" class="guide" d="M790,330 H900 V150 H985"/>
+
+ <!-- PIPES -->
+ <g class="part" data-part="filter" tabindex="0" role="button" aria-label="Air intake">
+  <path class="pipe" d="M30,140 H452"/><path class="pipe-in" d="M30,140 H452"/>
+  <rect x="62" y="112" width="86" height="56" rx="6" class="box"/>
+  <path d="M74 120v40M86 120v40M98 120v40M110 120v40M122 120v40M134 120v40" stroke="#3a3a3a" stroke-width="3"/>
+  <text x="105" y="96" class="lbl" text-anchor="middle">AIR IN</text>
+ </g>
+ <g class="part" data-part="charge" tabindex="0" role="button" aria-label="Charge-air pipes">
+  <path class="pipe" d="M490,215 V285 H250 M100,285 H50 V470 H285"/><path class="pipe-in hot" d="M490,215 V285 H250"/><path class="pipe-in" d="M100,285 H50 V470 H285"/>
+  <text x="370" y="320" class="lbl sm" text-anchor="middle">CHARGE AIR</text>
+ </g>
+ <g class="part" data-part="exhaust" tabindex="0" role="button" aria-label="Exhaust manifold">
+  <path class="pipe" d="M636,452 H790 V215"/><path class="pipe-ex" d="M636,452 H790 V215"/>
+  <path class="pipe" d="M830,150 H985"/><path class="pipe-ex cool" d="M830,150 H985"/>
+  <text x="988" y="106" class="lbl sm opt" text-anchor="end">EXHAUST OUT</text>
+  <text x="652" y="502" class="lbl sm">HOT EXHAUST</text>
+ </g>
+ <g class="part" data-part="wastegate" tabindex="0" role="button" aria-label="Wastegate">
+  <path class="pipe thin" d="M790,330 H900 V150"/><path class="pipe-ex thin" d="M790,330 H900 V150"/>
+  <circle cx="845" cy="330" r="13" class="box"/><path d="M836 330h18" stroke="#ff7a1a" stroke-width="4"/>
+  <text x="812" y="378" class="lbl sm">WASTEGATE</text>
+ </g>
+
+ <!-- INTERCOOLER -->
+ <g class="part" data-part="intercooler" tabindex="0" role="button" aria-label="Intercooler">
+  <rect x="96" y="242" width="158" height="86" rx="4" class="box"/>
+  <path d="M110 250v70M124 250v70M138 250v70M152 250v70M166 250v70M180 250v70M194 250v70M208 250v70M222 250v70M236 250v70" stroke="#2c4a6b" stroke-width="3"/>
+  <text x="175" y="364" class="lbl" text-anchor="middle">INTERCOOLER</text>
+ </g>
+
+ <!-- ENGINE -->
+ <g class="part" data-part="engine" tabindex="0" role="button" aria-label="Engine">
+  <rect x="280" y="378" width="360" height="166" rx="8" class="box eng"/>
+  <g id="cyls">
+   <g><rect x="312" y="394" width="64" height="104" class="bore"/><rect class="burn" x="312" y="394" width="64" height="26"/><rect class="piston" x="316" y="440" width="56" height="30" rx="3"/></g>
+   <g><rect x="394" y="394" width="64" height="104" class="bore"/><rect class="burn" x="394" y="394" width="64" height="26"/><rect class="piston" x="398" y="440" width="56" height="30" rx="3"/></g>
+   <g><rect x="476" y="394" width="64" height="104" class="bore"/><rect class="burn" x="476" y="394" width="64" height="26"/><rect class="piston" x="480" y="440" width="56" height="30" rx="3"/></g>
+   <g><rect x="558" y="394" width="64" height="104" class="bore"/><rect class="burn" x="558" y="394" width="64" height="26"/><rect class="piston" x="562" y="440" width="56" height="30" rx="3"/></g>
+  </g>
+  <text x="460" y="532" class="lbl" text-anchor="middle">ENGINE</text>
+ </g>
+
+ <!-- TURBO -->
+ <g class="part" data-part="compressor" tabindex="0" role="button" aria-label="Compressor">
+  <circle cx="520" cy="150" r="96" fill="url(#glowB)" class="glow"/>
+  <rect x="476" y="180" width="30" height="40" class="box"/>
+  <circle cx="520" cy="150" r="72" fill="url(#gBlue)" stroke="#3d9bff" stroke-width="3"/>
+  <g class="wheel" id="wC" transform="translate(520 150)" fill="#9cc8ff">
+   <use href="#blade"/><use href="#blade" transform="rotate(51.4)"/><use href="#blade" transform="rotate(102.8)"/><use href="#blade" transform="rotate(154.3)"/><use href="#blade" transform="rotate(205.7)"/><use href="#blade" transform="rotate(257.1)"/><use href="#blade" transform="rotate(308.6)"/>
+   <circle r="15" fill="#d9e9ff"/>
+  </g>
+  <text x="520" y="52" class="lbl" text-anchor="middle">COMPRESSOR</text>
+ </g>
+ <g class="part" data-part="turbine" tabindex="0" role="button" aria-label="Turbine">
+  <circle cx="760" cy="150" r="96" fill="url(#glowO)" class="glow"/>
+  <rect x="775" y="180" width="30" height="40" class="box"/>
+  <circle cx="760" cy="150" r="72" fill="url(#gOrange)" stroke="#ff7a1a" stroke-width="3"/>
+  <g class="wheel" id="wT" transform="translate(760 150)" fill="#ffb27a">
+   <use href="#blade" transform="scale(-1 1)"/><use href="#blade" transform="rotate(51.4) scale(-1 1)"/><use href="#blade" transform="rotate(102.8) scale(-1 1)"/><use href="#blade" transform="rotate(154.3) scale(-1 1)"/><use href="#blade" transform="rotate(205.7) scale(-1 1)"/><use href="#blade" transform="rotate(257.1) scale(-1 1)"/><use href="#blade" transform="rotate(308.6) scale(-1 1)"/>
+   <circle r="15" fill="#ffe0c7"/>
+  </g>
+  <text x="760" y="52" class="lbl" text-anchor="middle">TURBINE</text>
+ </g>
+ <g class="part" data-part="shaft" tabindex="0" role="button" aria-label="Shaft and bearings">
+  <rect x="590" y="130" width="100" height="40" rx="4" class="box"/>
+  <line x1="536" y1="150" x2="744" y2="150" stroke="#cfcfcf" stroke-width="7"/>
+  <line id="shaftSpin" x1="536" y1="150" x2="744" y2="150" stroke="#0d0d0d" stroke-width="7" stroke-dasharray="5 13"/>
+  <text x="640" y="114" class="lbl sm" text-anchor="middle">SHAFT</text>
+ </g>
+
+ <g id="particles"></g>
+ <text x="985" y="578" class="tag" text-anchor="end">SIMPLIFIED SCHEMATIC · LAYOUTS VARY</text>
+</svg>
