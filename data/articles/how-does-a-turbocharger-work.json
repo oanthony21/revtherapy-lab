@@ -346,5 +346,11 @@
       "turbo-vs-super",
       "The key difference is what spins the compressor: exhaust gas for a turbo, a belt (or gears) from the crankshaft for a supercharger. Simplified schematics."
     ]
-  }
+  },
+  "see_also": [
+    ["https://cars.revtherapy.co/toyota/supra-a80/", "Car Vault", "Toyota Supra A80: sequential twin-turbo"],
+    ["https://cars.revtherapy.co/nissan/gt-r-r35/", "Car Vault", "Nissan GT-R R35: twin-turbo V6"],
+    ["https://cars.revtherapy.co/porsche/911-turbo-s/", "Car Vault", "Porsche 911 Turbo S: twin-turbo flat-six"],
+    ["https://www.revtherapy.co/blog/ancel-obd2-scanner", "Gear review", "The $40 scanner that reads your fault codes"]
+  ]
 }

@@ -88,7 +88,7 @@
       ]}
     ]},
     {"id": "examples", "title": "Where do you find them?", "content": [
-      {"p": "Turbochargers are widespread in modern production cars, from small petrol engines to diesel engines and high-performance sports cars. Examples include the Volkswagen Golf GTI and R, many BMW M models, Porsche 911 Turbo models and numerous Mercedes-AMG applications. The exact turbo arrangement varies by generation and engine."},
+      {"p": "Turbochargers are widespread in modern production cars, from small petrol engines to diesel engines and high-performance sports cars. Examples include the Volkswagen [Golf GTI](https://cars.revtherapy.co/volkswagen/golf-gti-mk8/) and [Golf R](https://cars.revtherapy.co/volkswagen/golf-r-mk8/), many BMW M models such as the [M3](https://cars.revtherapy.co/bmw/m3-g80/), [Porsche 911 Turbo](https://cars.revtherapy.co/porsche/911-turbo-s/) models and numerous Mercedes-AMG applications. The exact turbo arrangement varies by generation and engine."},
       {"p": "Superchargers have a long history in performance cars and are particularly associated with some American V8s and certain high-performance European models. Examples include the Jaguar F-Type R with its supercharged V8 and the Chevrolet Corvette ZR1 (C7 generation). Some vehicles use twin-screw, Roots-type or centrifugal systems; the word \"supercharged\" does not describe one single compressor design."},
       {"callout": ["One important detail", "Some engines combine both systems. A twincharged setup uses a supercharger to help at lower engine speeds and a turbocharger for higher-flow operation. It can broaden the powerband, but adds complexity, cost and control challenges."]}
     ]},
@@ -115,5 +115,11 @@
     ["Garrett Motion: How a Turbo Works (Basic)", "https://www.garrettmotion.com/turbocharger-technology/how-a-turbo-works/basic/"],
     ["Cars.com: How Does a Supercharger Work?", "https://www.cars.com/articles/how-does-a-supercharger-work-450143"],
     ["Eaton: TVS superchargers", "https://www.eaton.com/us/en-us/products/engine-solutions/superchargers.html"]
+  ],
+  "see_also": [
+    ["https://cars.revtherapy.co/dodge/challenger-srt-hellcat/", "Car Vault", "Dodge Challenger Hellcat: supercharged V8"],
+    ["https://cars.revtherapy.co/bmw/m3-g80/", "Car Vault", "BMW M3: twin-turbo inline-six"],
+    ["https://cars.revtherapy.co/ferrari/f40/", "Car Vault", "Ferrari F40: twin-turbo V8"],
+    ["https://cars.revtherapy.co/compare/", "Car Vault", "Compare any two cars side by side"]
   ]
 }

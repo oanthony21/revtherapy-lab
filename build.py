@@ -28,7 +28,7 @@ def words(o):
     if isinstance(o, str):
         return len(o.split())
     if isinstance(o, dict):
-        return sum(words(v) for k, v in o.items() if k not in ("slug", "parts", "animation_steps", "visual", "chips", "legend", "toc", "floor_text", "floor_label"))
+        return sum(words(v) for k, v in o.items() if k not in ("slug", "parts", "animation_steps", "visual", "chips", "legend", "see_also", "toc", "floor_text", "floor_label"))
     if isinstance(o, list):
         return sum(words(v) for v in o)
     return 0
@@ -71,12 +71,13 @@ def nav():
  <a class="logo" href="{s['home_url']}"><span class="r">R</span><span class="n it">REV.<b>THERAPY</b></span></a>
  <button class="burger" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">&#9776;</button>
  <div class="links">
-  <a href="{s['home_url']}">Home</a>
-  <a href="{s['cars_url']}">Cars</a>
+  <a href="{s['cars_url']}">Car Vault</a>
   <a class="on" href="/">Garage Lab</a>
-  <a href="{s['walls_url']}">Wallpapers</a>
   <a href="{s['games_url']}">Games</a>
+  <a href="{s['walls_url']}">Wallpapers</a>
+  <a href="{s['videos_url']}">Videos</a>
   <a href="{s['blog_url']}">Blog</a>
+  <a href="{s['gear_url']}">Gear</a>
  </div>
 </div></nav>"""
 
@@ -197,11 +198,20 @@ def body_main(a, arts):
    {sources}
    <p class="byline">Written by {E(SITE['author'])} &middot; Reviewed {rev}. A general explanation: details vary by make, model, engine and year.</p>
   </section>
+  {see_also(a)}
   <section class="sec">
    <h2 class="it">Next in the Garage Lab</h2>
    <div class="next">{next_cards(a, arts)}</div>
   </section>
  </div>"""
+
+
+def see_also(a):
+    """Links to matching Car Vault pages / gear reviews: "see_also": [[url, label, text], ...]"""
+    if not a.get("see_also"):
+        return ""
+    cards = "".join(f'<a class="box" href="{E(u)}" style="padding:14px;display:block"><small>{E(l)}</small>{E(t)}</a>' for u, l, t in a["see_also"])
+    return f'<section class="sec" id="see-it"><h2 class="it">See it on real cars</h2><div class="next">{cards}</div></section>'
 
 
 def next_cards(a, arts):
@@ -305,6 +315,7 @@ def legacy_main(a, arts):
    <p class="byline">Written by {E(SITE['author'])} &middot; Reviewed {rev}. A general explanation: details vary by make, model, engine and year.</p>
   </section>
 
+  {see_also(a)}
   <section class="sec">
    <h2 class="it">Next in the Garage Lab</h2>
    <div class="next">{nxt}</div>
