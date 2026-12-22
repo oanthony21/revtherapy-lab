@@ -1,0 +1,14 @@
+<svg class="dia fig" viewBox="0 0 900 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conceptual chart of intake air temperature during repeated hard runs. Each run raises the temperature; the intercooler recovers less between runs, so each peak is higher than the last. The temperature falls again with steady cruising airflow. No real values.">
+ <defs><pattern id="gH" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern></defs>
+ <rect width="900" height="460" fill="url(#gH)"/>
+ <line x1="90" y1="380" x2="870" y2="380" stroke="#555" stroke-width="3"/><line x1="90" y1="380" x2="90" y2="50" stroke="#555" stroke-width="3"/>
+ <text x="72" y="215" class="lbl xs" text-anchor="middle" transform="rotate(-90 72 215)" style="fill:#bdbdbd">INTAKE AIR TEMP</text>
+ <text x="870" y="420" class="lbl xs" text-anchor="end" style="fill:#bdbdbd">TIME →</text>
+ <rect x="150" y="60" width="60" height="320" fill="#E03E2D" opacity=".09"/><rect x="290" y="60" width="60" height="320" fill="#E03E2D" opacity=".09"/><rect x="430" y="60" width="60" height="320" fill="#E03E2D" opacity=".09"/>
+ <text x="320" y="84" class="lbl xs" text-anchor="middle" style="fill:#E03E2D">HARD RUNS</text>
+ <path d="M90,320 H150 C175,320 185,250 210,250 C235,250 255,290 290,290 C315,290 325,205 350,205 C375,205 395,250 430,250 C455,250 465,160 490,160 C530,160 560,210 620,250 C690,295 760,310 860,312" fill="none" stroke="#ff4d2e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M90,320 H860" stroke="#3d9bff" stroke-width="3" stroke-dasharray="10 8"/>
+ <text x="860" y="346" class="lbl xs" text-anchor="end" style="fill:#62b4ff">WITH A FULLY RECOVERED INTERCOOLER</text>
+ <text x="500" y="146" class="lbl xs" style="fill:#ff6a4a">HEAT SOAK: EACH PEAK HIGHER</text>
+ <text x="860" y="270" class="lbl xs" text-anchor="end" style="fill:#bdbdbd">STEADY CRUISING: COOLS DOWN</text>
+</svg>

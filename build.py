@@ -28,7 +28,7 @@ def words(o):
     if isinstance(o, str):
         return len(o.split())
     if isinstance(o, dict):
-        return sum(words(v) for k, v in o.items() if k not in ("slug", "parts", "animation_steps", "visual", "chips", "legend", "see_also", "toc", "floor_text", "floor_label"))
+        return sum(words(v) for k, v in o.items() if k not in ("slug", "parts", "animation_steps", "init", "visual", "chips", "legend", "see_also", "toc", "floor_text", "floor_label"))
     if isinstance(o, list):
         return sum(words(v) for v in o)
     return 0
@@ -96,6 +96,9 @@ def footer():
 def figure(a):
     svg = open(os.path.join(ROOT, "partials", a["visual"] + ".svg"), encoding="utf-8").read()
     data = {"steps": a["animation_steps"], "parts": a["parts"]}
+    if a.get("init"):
+        data["init"] = a["init"]
+        data["tau"] = a.get("tau", 0.9)
     if a.get("throttle"):
         data["throttle"] = True
         data["floor_text"] = a.get("floor_text", "")
@@ -168,6 +171,12 @@ def render_item(a, it):
             g = "".join(f"<li>{md(x)}</li>" for x in good)
             m = "".join(f"<li>{md(x)}</li>" for x in manage)
             out += f'<div class="box pc"><h3 class="it">{E(name)}</h3><h4 class="plus">What it does well</h4><ul>{g}</ul><h4 class="minus">What to manage</h4><ul>{m}</ul></div>'
+        return f'<div class="two pcs">{out}</div>'
+    if k == "lists":
+        out = ""
+        for tag, title, items in v:
+            li = "".join(f"<li>{md(x)}</li>" for x in items)
+            out += f'<div class="box pc"><small class="ctag">{E(tag)}</small><h3 class="it">{E(title)}</h3><ul>{li}</ul></div>'
         return f'<div class="two pcs">{out}</div>'
     if k == "steps":
         return '<ol class="steps">' + "".join(f"<li><b>{E(t)}</b>{md(x)}</li>" for t, x in v) + "</ol>"

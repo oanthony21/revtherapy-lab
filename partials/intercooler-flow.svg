@@ -1,0 +1,70 @@
+<svg class="dia" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ic-t ic-d">
+ <title id="ic-t">Simplified intercooler diagram</title>
+ <desc id="ic-d">Fresh air enters a turbo or supercharger compressor and leaves hot and pressurised, shown in red. It flows through the intercooler core while outside air crosses the fins and carries the heat away. The air leaves cooler and denser, shown in blue, and enters the engine. Two temperature dials compare the air going in and coming out. In heat soak, less outside air crosses the core, the core heats up and the outlet air gets hotter.</desc>
+ <defs>
+  <pattern id="gridI" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern>
+  <linearGradient id="coreG" x1="0" x2="1"><stop offset="0" stop-color="#3a1410"/><stop offset=".55" stop-color="#1d1d1d"/><stop offset="1" stop-color="#0f2034"/></linearGradient>
+  <radialGradient id="soakG" r=".6"><stop offset="0" stop-color="#ff5a2e" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a2e" stop-opacity=".15"/></radialGradient>
+  <path id="bladeI" d="M-4-15C6-28 6-44-4-58L-11-55C-2-43-2-29-10-17Z"/>
+ </defs>
+ <rect x="0" y="0" width="1000" height="560" fill="url(#gridI)"/>
+
+ <!-- motion guides -->
+ <path class="guide" data-anchors="200,140 330,315 630,315" data-stream='{"n":54,"speed":0.075,"r":4.6,"colors":["#9aa7b4","#ff4d2e","#ff4d2e","#3d9bff"],"hot":["#9aa7b4","#ff4d2e","#ff4d2e","#ff8a3d"],"heat":"soak","ops":[0.6,1,1,1],"sizes":[0.85,1.15,1.1,1.05]}' d="M20,140 H200 C236,140 246,96 214,84 C180,72 150,104 160,140 V315 H630 H690 V240 H855 V350"/>
+ <path class="guide" data-drive="air" data-anchors="380,400" data-stream='{"n":9,"speed":0.32,"r":3.2,"colors":["#bfe9ff","#ffb27a"],"ops":[0.75,0.55],"sizes":[0.9,0.9]}' d="M380,170 V490"/>
+ <path class="guide" data-drive="air" data-anchors="440,400" data-stream='{"n":9,"speed":0.3,"r":3.2,"colors":["#bfe9ff","#ffb27a"],"ops":[0.75,0.55],"sizes":[0.9,0.9]}' d="M440,165 V490"/>
+ <path class="guide" data-drive="air" data-anchors="500,400" data-stream='{"n":9,"speed":0.34,"r":3.2,"colors":["#bfe9ff","#ffb27a"],"ops":[0.75,0.55],"sizes":[0.9,0.9]}' d="M500,172 V490"/>
+ <path class="guide" data-drive="air" data-anchors="560,400" data-stream='{"n":9,"speed":0.31,"r":3.2,"colors":["#bfe9ff","#ffb27a"],"ops":[0.75,0.55],"sizes":[0.9,0.9]}' d="M560,168 V490"/>
+ <path class="guide" data-drive="air" data-anchors="610,400" data-stream='{"n":9,"speed":0.33,"r":3.2,"colors":["#bfe9ff","#ffb27a"],"ops":[0.75,0.55],"sizes":[0.9,0.9]}' d="M610,170 V490"/>
+
+ <g class="part" data-part="hot" tabindex="0" role="button" aria-label="Hot compressed air">
+  <path class="pipe" d="M20,140 H140"/><path class="pipe-in" d="M20,140 H140"/>
+  <path class="pipe" d="M160,200 V315 H335"/><path d="M160,200 V315 H335" fill="none" stroke="#3a1410" stroke-width="16" stroke-linejoin="round"/>
+  <text x="30" y="112" class="lbl sm">AIR IN</text>
+  <text x="182" y="294" class="lbl sm" style="fill:#ff6a4a">HOT AIR</text>
+ </g>
+ <g class="part" data-part="cool" tabindex="0" role="button" aria-label="Cooled charge air">
+  <path class="pipe" d="M625,315 H690 V240 H855 V340"/><path d="M625,315 H690 V240 H855 V340" fill="none" stroke="#0f2034" stroke-width="16" stroke-linejoin="round"/>
+  <text x="708" y="222" class="lbl sm" style="fill:#62b4ff">COOLER, DENSER</text>
+ </g>
+ <g class="part" data-part="outside" tabindex="0" role="button" aria-label="Outside air">
+  <text x="495" y="150" class="lbl sm" text-anchor="middle" style="fill:#bfe9ff">OUTSIDE AIR ↓</text>
+ </g>
+ <g class="part" data-part="core" tabindex="0" role="button" aria-label="Intercooler core">
+  <rect x="330" y="215" width="300" height="190" rx="6" fill="url(#coreG)" stroke="#777" stroke-width="3"/>
+  <rect x="330" y="215" width="300" height="190" rx="6" fill="url(#soakG)" data-opacity="soak 0 0.75" opacity="0"/>
+  <path d="M350 222V398M365 222V398M380 222V398M395 222V398M410 222V398M425 222V398M440 222V398M455 222V398M470 222V398M485 222V398M500 222V398M515 222V398M530 222V398M545 222V398M560 222V398M575 222V398M590 222V398M605 222V398" stroke="#4a4a4a" stroke-width="3"/>
+  <path d="M336 270H624M336 315H624M336 360H624" stroke="#2c2c2c" stroke-width="6"/>
+  <text x="480" y="440" class="lbl" text-anchor="middle">INTERCOOLER</text>
+ </g>
+ <g class="part" data-part="compressor" tabindex="0" role="button" aria-label="Compressor">
+  <circle cx="200" cy="140" r="62" fill="#3a1410" stroke="#ff4d2e" stroke-width="3"/>
+  <g data-spin="200 140 540" transform="translate(200 140)" fill="#ffb3a1"><use href="#bladeI"/><use href="#bladeI" transform="rotate(51.4)"/><use href="#bladeI" transform="rotate(102.8)"/><use href="#bladeI" transform="rotate(154.3)"/><use href="#bladeI" transform="rotate(205.7)"/><use href="#bladeI" transform="rotate(257.1)"/><use href="#bladeI" transform="rotate(308.6)"/><circle r="14" fill="#ffe0d8"/></g>
+  <text x="200" y="56" class="lbl" text-anchor="middle">COMPRESSOR</text>
+ </g>
+ <g class="part" data-part="engine" tabindex="0" role="button" aria-label="Engine">
+  <rect x="740" y="340" width="240" height="160" rx="8" class="box eng"/>
+  <g data-engine="1.1">
+   <g><rect x="758" y="354" width="58" height="96" class="bore"/><rect class="burn" x="758" y="354" width="58" height="22"/><rect class="piston" x="762" y="392" width="50" height="28" rx="3"/></g>
+   <g><rect x="831" y="354" width="58" height="96" class="bore"/><rect class="burn" x="831" y="354" width="58" height="22"/><rect class="piston" x="835" y="392" width="50" height="28" rx="3"/></g>
+   <g><rect x="904" y="354" width="58" height="96" class="bore"/><rect class="burn" x="904" y="354" width="58" height="22"/><rect class="piston" x="908" y="392" width="50" height="28" rx="3"/></g>
+  </g>
+  <text x="860" y="490" class="lbl" text-anchor="middle">ENGINE</text>
+ </g>
+ <g class="part" data-part="temps" tabindex="0" role="button" aria-label="Air temperature dials">
+  <circle cx="270" cy="470" r="42" class="box"/>
+  <path d="M240,500 A42,42 0 1 1 300,500" fill="none" stroke="#333" stroke-width="5"/>
+  <path d="M291,433 A42,42 0 0 1 300,500" fill="none" stroke="#ff4d2e" stroke-width="5"/>
+  <line x1="270" y1="470" x2="270" y2="437" stroke="#ff4d2e" stroke-width="5" stroke-linecap="round" data-gauge="270 470 -135 135" data-drive="tin"/>
+  <circle cx="270" cy="470" r="6" fill="#f2f2f2"/>
+  <text x="270" y="540" class="lbl sm" text-anchor="middle">TEMP IN</text>
+  <circle cx="680" cy="470" r="42" class="box"/>
+  <path d="M650,500 A42,42 0 1 1 710,500" fill="none" stroke="#333" stroke-width="5"/>
+  <path d="M701,433 A42,42 0 0 1 710,500" fill="none" stroke="#ff4d2e" stroke-width="5"/>
+  <line x1="680" y1="470" x2="680" y2="437" stroke="#62b4ff" stroke-width="5" stroke-linecap="round" data-gauge="680 470 -135 135" data-drive="out"/>
+  <circle cx="680" cy="470" r="6" fill="#f2f2f2"/>
+  <text x="680" y="540" class="lbl sm" text-anchor="middle">TEMP OUT</text>
+ </g>
+ <g class="particles"></g>
+ <text x="985" y="40" class="tag" text-anchor="end">SIMPLIFIED SCHEMATIC · LAYOUTS VARY</text>
+</svg>

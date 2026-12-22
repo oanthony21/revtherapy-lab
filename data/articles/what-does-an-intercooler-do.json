@@ -1,0 +1,112 @@
+{
+  "slug": "what-does-an-intercooler-do",
+  "order": 3,
+  "category": "how-it-works",
+  "title": "What Does an Intercooler Do?",
+  "seo_title": "What Does an Intercooler Do? Intercoolers Explained",
+  "description": "What does an intercooler do? How it cools compressed intake air, air-to-air vs air-to-water systems, what heat soak is, and why bigger isn't always better. With an animated diagram.",
+  "kicker": "Hot compressed air in. Cooler, denser air out.",
+  "standfirst": "A turbo or supercharger forces more air into an engine. But compressing air also heats it up. The intercooler is there to deal with that heat, and it has a bigger job than you might think.",
+  "card_pitch": "Squeezing air heats it up. Watch the intercooler pull that heat out, and see what heat soak does.",
+  "reviewed": "2026-12-22",
+  "visual": "intercooler-flow",
+  "layout": "body",
+
+  "quick_answer": "Compressing intake air makes it hotter. An intercooler removes some of that heat before the air reaches the engine. Cooler air is denser, helping the engine receive more oxygen and maintain performance under boost. **Turbo / supercharger = compresses the air. Intercooler = cools the compressed air.**",
+
+  "init": {"tin": 0.85, "out": 0.3, "soak": 0, "air": 1},
+  "tau": 1.1,
+  "chips": [["compressor", "c-hot"], ["core", "c-sh"], ["outside", "c-air"], ["cool", "c-in"], ["temps", "c-en"], ["engine", "c-en"]],
+  "legend": [["c-hot", "Hot compressed air"], ["c-in", "Cooled charge air"], ["c-air", "Outside air"]],
+  "animation_steps": [
+    {"text": "Squeezing air raises its pressure, <b>and its temperature.</b>", "parts": ["compressor", "hot", "temps"], "set": {"air": 1, "soak": 0, "out": 0.3}, "ms": 3400},
+    {"text": "The <b>hot charge air</b> flows through the intercooler core…", "parts": ["hot", "core"], "ms": 3200},
+    {"text": "…while outside air crossing the fins carries the heat away.", "parts": ["core", "outside"], "ms": 3400},
+    {"text": "Cooler air is denser: <i>more oxygen</i> in every cylinder.", "parts": ["cool", "engine", "temps"], "ms": 3400},
+    {"text": "Heat soak: in traffic after hard runs, less air crosses the core. <b>It heats up, and the air it sends on gets hotter.</b>", "parts": ["core", "outside", "cool", "temps"], "set": {"air": 0.12, "soak": 1, "out": 0.78}, "ms": 6000}
+  ],
+  "parts": {
+    "compressor": ["Compressor (turbo or supercharger)", "Squeezes the intake air to raise its pressure. Compressing it also heats it, which is the heat the intercooler has to remove."],
+    "hot": ["Hot compressed air", "Air leaving the compressor is pressurised and hot. Hot air is less dense than cool air at the same pressure."],
+    "core": ["Intercooler core", "A heat exchanger: the charge air flows through internal passages while heat moves through the core and fins into the cooling medium. It does not create boost."],
+    "outside": ["Outside air", "In an air-to-air intercooler, outside air flowing across the fins carries the heat away. At low speed or in traffic there is less of it, which is part of why heat soak happens."],
+    "cool": ["Cooled charge air", "Cooler, denser air heads to the intake. More oxygen fits in the same volume, provided fuel and calibration are matched to it."],
+    "temps": ["Temperature dials", "Simplified: the air going into the intercooler is hot; the air coming out is cooler. During heat soak the outlet temperature creeps up. No real values."],
+    "engine": ["Engine", "Receives the cooler, denser charge. Cooler intake air can also give the engine management more room before it has to cut ignition timing or boost."]
+  },
+
+  "toc": [["heat", "Why compressed air gets hot"], ["job", "What the intercooler does"], ["types", "Air-to-air vs air-to-water"], ["heatsoak", "What is heat soak?"], ["design", "Does bigger mean better?"], ["faults", "Common intercooler problems"], ["myths", "Common misconceptions"]],
+
+  "body": [
+    {"id": "heat", "title": "Why does compressed air get hot?", "content": [
+      {"lead": "An intercooler is a heat exchanger used in many turbocharged and supercharged engines. Its job is to remove heat from the compressed intake air before that air enters the engine. Cooler air is generally denser, which means more oxygen can fit into the same volume, helping the engine make power while keeping temperatures under control."},
+      {"p": "When a turbocharger or supercharger compresses air, it raises the air's pressure. That compression also raises its temperature. Think of a bicycle pump: after pumping a tyre for a while, the pump body can become warm. Compressing a gas requires work, and that energy increases its temperature."},
+      {"p": "The turbocharger adds another source of heat: it sits beside a very hot exhaust system, and heat can transfer into nearby components and intake plumbing. A supercharger also heats the air as it compresses it, even though it is driven mechanically rather than by exhaust gases."},
+      {"callout": ["The problem", "Hot air is less dense than cool air at the same pressure. If the intake charge is too hot, the engine receives less oxygen for a given volume, and the engine management system may need to reduce ignition timing or boost to protect the engine."]}
+    ]},
+    {"id": "job", "title": "What does the intercooler actually do?", "content": [
+      {"p": "The intercooler transfers heat from the compressed intake air to another medium, usually outside air or a separate liquid cooling circuit. It does not create boost. The turbocharger or supercharger creates the pressure; the intercooler cools the air after compression."},
+      {"link": ["/turbo-vs-supercharger/", "Where the hot air comes from", "Turbo vs Supercharger: What's the Difference?"]},
+      {"p": "As the hot compressed air passes through the intercooler's internal passages, heat moves through the core and into the cooling medium. In an air-to-air unit, that medium is the outside air flowing across the fins. In an air-to-water unit, a liquid circuit carries the heat away to a separate radiator or heat exchanger."},
+      {"h3": "Why does cooler air help?"},
+      {"p": "At a given pressure, reducing air temperature increases its density. Denser air contains more oxygen molecules in the same volume. That gives the engine more oxygen to work with, provided the fuel system and calibration deliver the correct amount of fuel."},
+      {"p": "Cooling the charge can also reduce the tendency toward knock (abnormal combustion) in petrol engines. This can give the engine management system more room to maintain ignition timing and boost under demanding conditions. The actual result depends on the engine, fuel, calibration and operating conditions."}
+    ]},
+    {"id": "types", "title": "The two main types of intercooler", "content": [
+      {"figure": ["ic-types", "Simplified concepts. Real air-to-water systems include a pump, plumbing and a secondary heat exchanger as the design requires."]},
+      {"cards": [
+        ["Air-to-air", "Uses outside air", "Hot charge air flows through the intercooler core while outside air passes over its fins. Heat transfers from the intake air to the outside air. These units are often mounted at the front of the vehicle where they can receive airflow. **Typical strength:** relatively simple, with no separate coolant pump or charge-cooling circuit."],
+        ["Air-to-water", "Uses liquid cooling", "Charge air passes through a cooler while coolant circulates through it and carries heat to another heat exchanger. The charge cooler can be mounted close to the engine, allowing short intake paths in some designs. **Typical strength:** flexible packaging and potentially effective cooling, especially with a well-designed circuit."]
+      ]},
+      {"h3": "Which type is better?"},
+      {"p": "Neither is automatically superior. Air-to-air systems can be simple and effective when the vehicle has a good location for airflow. Air-to-water systems can package well and shorten the route between compressor and intake, but they add coolant plumbing, a pump and another heat exchanger. The best solution depends on the vehicle layout, heat load, space, airflow and intended use."}
+    ]},
+    {"id": "heatsoak", "title": "What is heat soak?", "content": [
+      {"p": "Heat soak happens when the intercooler and surrounding components absorb heat faster than the system can reject it. After repeated hard acceleration, prolonged high load or sitting in traffic after a hot run, the intercooler may become heat-saturated. Its ability to cool the next intake charge can then be reduced."},
+      {"figure": ["heat-soak", "Conceptual only, not measured data. How quickly temperatures rise and recover depends on the intercooler, airflow, ambient temperature and how the car is driven."]},
+      {"p": "For an air-to-air intercooler, low vehicle speed can mean less airflow through the core. For an air-to-water system, the coolant itself can heat up if the secondary heat exchanger cannot shed heat quickly enough. Once the cooling circuit is hot, it has less capacity to cool the next charge of air."},
+      {"callout": ["Why it matters", "When intake temperatures rise, the engine control unit may reduce ignition timing, limit boost or use other protective strategies. The driver may notice less consistent performance, especially during repeated high-load runs."]}
+    ]},
+    {"id": "design", "title": "Does a bigger intercooler always mean more power?", "content": [
+      {"p": "No. A larger intercooler can provide more cooling capacity, but size alone does not determine performance. Core design, internal flow, fin area, thickness, ducting, airflow and the temperature of the cooling medium all matter."},
+      {"p": "An intercooler also creates some resistance to airflow, known as **pressure drop**. If the core or pipework is poorly matched, the pressure after the intercooler can be lower than the pressure before it. A well-designed system aims to achieve useful temperature reduction without an unnecessary pressure drop."},
+      {"table": {"cols": ["Why it matters"], "rows": [
+        ["Core efficiency", "Determines how effectively heat transfers out of the charge air."],
+        ["Pressure drop", "Excessive restriction can reduce the pressure available at the intake."],
+        ["External airflow", "An air-to-air core needs a supply of cool outside air."],
+        ["Internal flow", "Uneven flow can leave parts of the core doing less useful work."],
+        ["Heat capacity", "Influences how well the system copes with repeated high-load use."],
+        ["Pipework and sealing", "Leaks or poor routing can undermine the whole charge-air system."]
+      ]}}
+    ]},
+    {"id": "faults", "title": "What happens when an intercooler has a problem?", "content": [
+      {"p": "An intercooler can be damaged, blocked, leaking or simply unable to keep temperatures under control for the engine's demands. The symptoms depend on the fault and the vehicle's monitoring strategy."},
+      {"lists": [
+        ["Possible symptoms", "What you might notice", ["Reduced power or inconsistent boost", "Hissing or whooshing from a boost leak", "Higher-than-normal intake temperatures, if monitored", "Engine warning light or stored fault codes", "Smoke or oil residue around a damaged connection in some cases"]],
+        ["Possible causes", "What could be wrong", ["Cracked core or damaged end tank", "Loose, split or poorly sealed boost hose", "External fins blocked by dirt or debris", "Restricted airflow through the front of the vehicle", "Cooling pump or coolant-circuit issue on liquid-cooled systems"]]
+      ]},
+      {"callout": ["Important", "These symptoms are not proof that the intercooler itself has failed. Similar issues can come from turbocharger faults, sensors, intake leaks, exhaust restrictions, fuel delivery or engine-management problems. Diagnosis should follow the vehicle manufacturer's procedure rather than replacing parts based on a symptom alone. Never touch the charge-air system or turbo while the engine is hot."]}
+    ]},
+    {"id": "myths", "title": "Common misconceptions", "content": [
+      {"myths": [
+        ["\"An intercooler creates more boost.\"", "The turbocharger or supercharger creates boost. The intercooler cools the compressed air. A restrictive intercooler can actually cause some pressure loss."],
+        ["\"The coldest possible intake air always makes the most power.\"", "Lower charge temperature is generally beneficial, but the complete system must remain within its design limits. Pressure drop, condensation management where relevant, calibration and operating conditions also matter."],
+        ["\"Bigger is always better.\"", "A larger core is not automatically more efficient. Poorly matched size or internal design can add pressure drop, weight or packaging problems without delivering a useful improvement."],
+        ["\"Every turbocharged car has a visible front-mounted intercooler.\"", "Some use side-mounted cores, top-mounted units or compact air-to-water charge coolers integrated into the intake system. The layout depends on the vehicle."]
+      ]}
+    ]}
+  ],
+  "note": "This article explains common intercooling principles. Vehicle-specific designs, temperature limits and diagnostic procedures vary. It is an educational overview, not a repair or modification procedure: anything you do on your own car must be checked against service information for its make, model, engine and year.",
+
+  "sources": [
+    ["Garrett Motion: Intercoolers, heat transfer and selecting the correct core", "https://www.garrettmotion.com/news/newsroom/article/garrett-performance-intercoolers-heat-transfer-and-selecting-the-correct-core/"],
+    ["PistonHeads: What is an intercooler?", "https://www.pistonheads.com/news/general/what-is-an-intercooler-ph-explains/37743"],
+    ["Ram owner's manual: Charge air cooler (inter-cooler)", "https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2022/2500_3500/om_html/GUID-D7934CAC-6B3A-4DDC-8598-FCD6013478B9.html"]
+  ],
+  "see_also": [
+    ["https://cars.revtherapy.co/subaru/impreza-wrx-sti-gd/", "Car Vault", "Subaru Impreza WRX STI: top-mounted intercooler under the bonnet scoop"],
+    ["https://cars.revtherapy.co/mitsubishi/lancer-evolution-ix/", "Car Vault", "Mitsubishi Lancer Evolution IX: front-mounted intercooler"],
+    ["https://cars.revtherapy.co/toyota/gr-supra-a90/", "Car Vault", "Toyota GR Supra: B58 six with a liquid-cooled charge cooler"],
+    ["https://www.revtherapy.co/blog/ancel-obd2-scanner", "Gear review", "The $40 scanner that reads your fault codes"]
+  ]
+}

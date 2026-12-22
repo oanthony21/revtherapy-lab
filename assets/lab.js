@@ -7,6 +7,9 @@
      [data-dash="px/s period"] moving dashes (shafts, belts)
      [data-engine="cycles/s"]  group of .piston + .burn (optional data-order)
      [data-gauge="cx cy a0 a1"] needle swept from angle a0 to a1
+     [data-opacity="drive lo hi"] opacity follows a drive
+   Steps can also set named drives ("set": {"soak": 1}); data.init gives their
+   start values. A stream with "hot" colours and "heat":"drive" shifts toward them.
    Any of them can carry data-drive="engine|turbo|super". Without a throttle
    (data.throttle absent) every drive is 1 and things run at constant speed. */
 (function () {
@@ -27,7 +30,10 @@
   var D = { engine: 1, turbo: 1, super: 1, thr: 1 }, tA = 0.2, tB = 0.2;
   if (useThr) { D.thr = D.engine = D.super = D.turbo = 0.2; }
   var target = 0.2, manual = false;
+  var G = {}, init = data.init || {}, TAU = data.tau || 0.9;
+  Object.keys(init).forEach(function (k) { D[k] = G[k] = init[k]; });
   function stepDrives(dt) {
+    Object.keys(G).forEach(function (k) { D[k] += (G[k] - D[k]) * Math.min(1, dt / TAU); });
     if (!useThr) return;
     var thr = manual ? 1 : target;
     D.thr = thr;
@@ -38,7 +44,17 @@
     tB += (tA - tB) * Math.min(1, dt / k);
     D.turbo = tB;
   }
-  function mult(el) { if (!useThr) return 1; var d = D[el.getAttribute('data-drive') || 'engine']; return 0.2 + 0.8 * d; }
+  function mult(el) {
+    var n = el.getAttribute('data-drive');
+    if (!n) return useThr ? 0.2 + 0.8 * D.engine : 1;
+    if (!(n in G) && !useThr) return 1;
+    return 0.2 + 0.8 * D[n];
+  }
+  function lerp(a, b, t) {
+    var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), o = '#';
+    [16, 8, 0].forEach(function (sh) { var v = Math.round(((x >> sh) & 255) * (1 - t) + ((y >> sh) & 255) * t); o += (v < 16 ? '0' : '') + v.toString(16); });
+    return o;
+  }
 
   /* ---------- particles ---------- */
   function sample(path, n) {
@@ -77,7 +93,9 @@
       while (k < s.marks.length && f > s.marks[k]) k++;
       d.el.setAttribute('cx', p[0].toFixed(1));
       d.el.setAttribute('cy', p[1].toFixed(1));
-      d.el.setAttribute('fill', s.colors[Math.min(k, s.colors.length - 1)]);
+      var col = s.colors[Math.min(k, s.colors.length - 1)];
+      if (s.hot && s.heat in D) col = lerp(col, s.hot[Math.min(k, s.hot.length - 1)], Math.max(0, Math.min(1, D[s.heat])));
+      d.el.setAttribute('fill', col);
       d.el.setAttribute('opacity', s.ops[Math.min(k, s.ops.length - 1)]);
       d.el.setAttribute('r', (s.r * s.sizes[Math.min(k, s.sizes.length - 1)]).toFixed(2));
     });
@@ -92,6 +110,7 @@
     if (!order.length) order = ps.map(function (_, i) { return i; });
     return { el: g, rate: +g.getAttribute('data-engine'), ps: ps, bs: bs, order: order, ph: 0 };
   });
+  var fades = all('[data-opacity]').map(function (el) { var v = el.getAttribute('data-opacity').split(' '); return { el: el, d: v[0], lo: +v[1], hi: +v[2] }; });
   var gauges = all('[data-gauge]').map(function (el) { var v = el.getAttribute('data-gauge').split(' ').map(Number); return { el: el, cx: v[0], cy: v[1], a0: v[2], a1: v[3] }; });
 
   function advance(dt) {
@@ -113,10 +132,13 @@
       });
     });
     gauges.forEach(function (g) {
-      var d = useThr ? D[g.el.getAttribute('data-drive') || 'engine'] : 1;
+      var n = g.el.getAttribute('data-drive') || 'engine';
+      var d = (n in G || useThr) ? D[n] : 1;
       g.el.setAttribute('transform', 'rotate(' + (g.a0 + (g.a1 - g.a0) * d).toFixed(1) + ' ' + g.cx + ' ' + g.cy + ')');
     });
   }
+
+  function drawFades() { fades.forEach(function (f) { var v = D[f.d] == null ? 0 : D[f.d]; f.el.setAttribute('opacity', (f.lo + (f.hi - f.lo) * v).toFixed(3)); }); }
 
   /* ---------- steps + parts ---------- */
   var step = 0, playing = !reduce.matches, last = performance.now(), stepT = 0, visible = true, selected = null;
@@ -136,6 +158,8 @@
     chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
     panel.hidden = true;
     if (steps[step].throttle != null) target = steps[step].throttle;
+    var st = steps[step].set || {};
+    Object.keys(st).forEach(function (k) { G[k] = st[k]; if (!(k in D)) D[k] = st[k]; });
     highlight(steps[step].parts);
   }
   function setPlaying(p) {
@@ -162,7 +186,7 @@
     running = true;
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (playing) { stepT += dt * 1000; if (stepT > stepMs()) showStep(step + 1); }
-    stepDrives(dt); advance(dt); draw();
+    stepDrives(dt); advance(dt); draw(); drawFades();
     requestAnimationFrame(loop);
   }
   function kick() { if (!running) { last = performance.now(); requestAnimationFrame(loop); } }
@@ -202,6 +226,7 @@
   // first frame: particles spread along their paths even with motion off
   showStep(0);
   if (useThr) { D.engine = 0.4; D.super = D.turbo = tA = tB = target; }
-  advance(0); draw();
+  Object.keys(G).forEach(function (k) { D[k] = G[k]; });
+  advance(0); draw(); drawFades();
   setPlaying(playing);
 })();

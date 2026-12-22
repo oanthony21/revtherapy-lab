@@ -243,3 +243,4 @@ a.xlink:hover{border-color:var(--orange)}
 @media(min-width:821px) and (max-width:960px){.links{gap:18px}}
 /* the global `nav` rule made the in-article contents bar sticky, covering the site menu */
 nav.toc{position:static;z-index:auto}
+.c-hot{background:#ff4d2e}.c-air{background:#bfe9ff}
