@@ -172,6 +172,8 @@ def render_item(a, it):
             m = "".join(f"<li>{md(x)}</li>" for x in manage)
             out += f'<div class="box pc"><h3 class="it">{E(name)}</h3><h4 class="plus">What it does well</h4><ul>{g}</ul><h4 class="minus">What to manage</h4><ul>{m}</ul></div>'
         return f'<div class="two pcs">{out}</div>'
+    if k == "ul":
+        return '<ul class="ul">' + "".join(f"<li>{md(x)}</li>" for x in v) + "</ul>"
     if k == "lists":
         out = ""
         for tag, title, items in v:

@@ -1,0 +1,15 @@
+<svg class="dia fig" viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ABS feedback loop: wheel-speed sensors at all four wheels report to the control module; the module drives the hydraulic modulator, which adjusts pressure at each wheel's brake; the wheels' response is read again by the sensors.">
+ <defs><pattern id="gL" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern></defs>
+ <rect width="900" height="400" fill="url(#gL)"/>
+ <g stroke="#3d9bff" stroke-width="4" fill="none"><path d="M150,95 H330"/><path d="M150,305 H250 V160 H330"/></g>
+ <g stroke="#E03E2D" stroke-width="6" fill="none"><path d="M570,200 H640"/><path d="M790,200 H830 V95 H860 M830,200 V305 H860"/></g>
+ <path d="M840,350 C700,395 250,395 100,350" fill="none" stroke="#555" stroke-width="3" stroke-dasharray="8 8"/>
+ <text x="470" y="390" class="lbl xs" text-anchor="middle" style="fill:#8a8a8a">THE WHEELS' RESPONSE IS READ AGAIN · CONTINUOUS FEEDBACK LOOP</text>
+ <g><rect x="20" y="55" width="130" height="80" rx="6" class="box"/><circle cx="50" cy="95" r="18" fill="none" stroke="#3d9bff" stroke-width="4" stroke-dasharray="3 4"/><text x="80" y="90" class="lbl xs" style="fill:#f2f2f2">FRONT</text><text x="80" y="114" class="lbl xs">SENSORS</text></g>
+ <g><rect x="20" y="265" width="130" height="80" rx="6" class="box"/><circle cx="50" cy="305" r="18" fill="none" stroke="#3d9bff" stroke-width="4" stroke-dasharray="3 4"/><text x="80" y="300" class="lbl xs" style="fill:#f2f2f2">REAR</text><text x="80" y="324" class="lbl xs">SENSORS</text></g>
+ <g><rect x="330" y="60" width="240" height="140" rx="8" class="box" stroke="#E03E2D"/><text x="450" y="118" class="lbl" text-anchor="middle">CONTROL</text><text x="450" y="150" class="lbl" text-anchor="middle">MODULE</text><text x="450" y="180" class="lbl xs" text-anchor="middle">Spots impending lock-up</text></g>
+ <g><rect x="640" y="140" width="150" height="120" rx="8" class="box" stroke="#E03E2D"/><text x="715" y="190" class="lbl sm" text-anchor="middle" style="fill:#f2f2f2">HYDRAULIC</text><text x="715" y="216" class="lbl sm" text-anchor="middle" style="fill:#f2f2f2">MODULATOR</text><text x="715" y="244" class="lbl xs" text-anchor="middle">Valves + pump</text></g>
+ <text x="878" y="80" class="lbl xs" text-anchor="end" style="fill:#ff6a4a">FRONT BRAKES</text><text x="878" y="335" class="lbl xs" text-anchor="end" style="fill:#ff6a4a">REAR BRAKES</text>
+ <text x="240" y="84" class="lbl xs" text-anchor="middle" style="fill:#62b4ff">WHEEL SPEEDS</text>
+ <text x="605" y="186" class="lbl xs" text-anchor="middle" style="fill:#ff6a4a">ORDERS</text>
+</svg>

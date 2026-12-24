@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Does ABS Work? Anti-Lock Brakes Explained | Rev.Therapy Garage Lab</title>
+<meta name="description" content="How anti-lock brakes work: wheel-speed sensors, the ABS module and hydraulic modulator, the reduce-hold-increase cycle, why you can still steer, and what to do in an emergency stop. With a live animated simulation.">
+<link rel="canonical" href="https://lab.revtherapy.co/how-does-abs-work/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Does ABS Work? Anti-Lock Brakes Explained | Rev.Therapy Garage Lab">
+<meta property="og:description" content="How anti-lock brakes work: wheel-speed sensors, the ABS module and hydraulic modulator, the reduce-hold-increase cycle, why you can still steer, and what to do in an emergency stop. With a live animated simulation.">
+<meta property="og:url" content="https://lab.revtherapy.co/how-does-abs-work/">
+<meta property="og:image" content="https://lab.revtherapy.co/img/how-does-abs-work/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0d0d'/%3E%3Ctext x='16' y='24' font-family='Arial' font-weight='900' font-style='italic' font-size='22' fill='%23E03E2D' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="1e17a963-95de-4431-a020-7de53ec30127"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How Does ABS Work?", "description": "How anti-lock brakes work: wheel-speed sensors, the ABS module and hydraulic modulator, the reduce-hold-increase cycle, why you can still steer, and what to do in an emergency stop. With a live animated simulation.", "image": "https://lab.revtherapy.co/img/how-does-abs-work/share.png", "url": "https://lab.revtherapy.co/how-does-abs-work/", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Rev.Therapy", "url": "https://www.revtherapy.co"}, "publisher": {"@type": "Organization", "name": "Rev.Therapy", "url": "https://www.revtherapy.co"}, "articleSection": "How It Works", "timeRequired": "PT7M"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Garage Lab", "item": "https://lab.revtherapy.co/"}, {"@type": "ListItem", "position": 2, "name": "How It Works", "item": "https://lab.revtherapy.co/#how-it-works"}, {"@type": "ListItem", "position": 3, "name": "How Does ABS Work?", "item": "https://lab.revtherapy.co/how-does-abs-work/"}]}</script>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="https://www.revtherapy.co"><span class="r">R</span><span class="n it">REV.<b>THERAPY</b></span></a>
+ <button class="burger" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">&#9776;</button>
+ <div class="links">
+  <a href="https://cars.revtherapy.co">Car Vault</a>
+  <a class="on" href="/">Garage Lab</a>
+  <a href="https://games.revtherapy.co">Games</a>
+  <a href="https://walls.revtherapy.co">Wallpapers</a>
+  <a href="https://www.instagram.com/rev.therapy">Videos</a>
+  <a href="https://www.revtherapy.co/blog-index">Blog</a>
+  <a href="https://www.revtherapy.co/gear">Gear</a>
+ </div>
+</div></nav>
+<header class="lhero">
+ <div class="wrap">
+  <div class="crumb"><a href="/">Garage Lab</a> &nbsp;&rsaquo;&nbsp; <a href="/#how-it-works">How It Works</a></div>
+  <div class="kicker">Sense. Decide. Modulate.</div>
+  <h1 class="it">How Does ABS Work?</h1>
+  <p class="stand">The braking technology that helps stop your wheels from locking up, and lets you keep steering when you need it most.</p>
+  <div class="meta"><span class="pill"><span class="it">How It Works</span></span><span>7 min read</span><span>Reviewed 24 Dec 2026</span></div>
+ </div>
+</header>
+
+<main>
+ <div class="wide">
+<figure class="lab-anim" aria-label="Animated diagram">
+<svg class="dia" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ab-t ab-d">
+ <title id="ab-t">Simplified ABS diagram</title>
+ <desc id="ab-d">A braked wheel with its disc, caliper, toothed tone ring and wheel-speed sensor. The ABS module shows whether it is increasing, holding or reducing brake pressure. A live chart compares car speed, wheel speed and brake pressure: with ABS, pressure saws up and down and the wheel keeps turning; without ABS, the wheel speed drops to zero and the wheel locks.</desc>
+ <defs>
+  <pattern id="gridB" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern>
+  <radialGradient id="glowC" r=".5"><stop offset="0" stop-color="#ff4d2e" stop-opacity=".8"/><stop offset="1" stop-color="#ff4d2e" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="1000" height="560" fill="url(#gridB)"/>
+
+ <!-- brake fluid: pedal → module -->
+ <path class="guide" data-stream='{"n":10,"speed":0.25,"r":4,"colors":["#ff6a4a"],"ops":[0.85],"sizes":[1]}' d="M120,118 H430"/>
+ <g class="part" data-part="pedal" tabindex="0" role="button" aria-label="Brake pedal">
+  <path class="pipe thin" d="M120,118 H430"/><path d="M120,118 H430" fill="none" stroke="#3a1410" stroke-width="8"/>
+  <path d="M40,70 L78,150" stroke="#cfcfcf" stroke-width="8" stroke-linecap="round"/><rect x="58" y="146" width="46" height="14" rx="3" fill="#cfcfcf" transform="rotate(-20 81 153)"/>
+  <rect x="86" y="104" width="40" height="28" rx="4" class="box"/>
+  <text x="30" y="52" class="lbl sm">BRAKE PEDAL</text>
+ </g>
+
+ <!-- module → caliper line (glows with pressure) -->
+ <g class="part" data-part="caliper" tabindex="0" role="button" aria-label="Brake caliper">
+  <path class="pipe thin" d="M450,200 V232 H330 L300,252"/>
+  <path id="abLine" d="M450,200 V232 H330 L300,252" fill="none" stroke="#ff4d2e" stroke-width="7" opacity=".3"/>
+ </g>
+
+ <!-- module -->
+ <g class="part" data-part="module" tabindex="0" role="button" aria-label="ABS module">
+  <rect x="430" y="70" width="200" height="130" rx="8" class="box" stroke="#E03E2D"/>
+  <text x="530" y="58" class="lbl" text-anchor="middle">ABS MODULE</text>
+  <g font-family="Barlow,sans-serif">
+   <rect id="abInc" x="446" y="86" width="168" height="30" rx="4" fill="#262626"/><text x="530" y="108" class="lbl sm" text-anchor="middle" id="abIncT">INCREASE</text>
+   <rect id="abHold" x="446" y="121" width="168" height="30" rx="4" fill="#262626"/><text x="530" y="143" class="lbl sm" text-anchor="middle" id="abHoldT">HOLD</text>
+   <rect id="abRed" x="446" y="156" width="168" height="30" rx="4" fill="#262626"/><text x="530" y="178" class="lbl sm" text-anchor="middle" id="abRedT">REDUCE</text>
+  </g>
+  <text id="abOff" x="530" y="230" class="lbl" text-anchor="middle" style="fill:#E03E2D" opacity="0">ABS OFF</text>
+ </g>
+
+ <!-- road + skid -->
+ <line x1="0" y1="451" x2="620" y2="451" stroke="#555" stroke-width="4"/>
+ <line id="abRoad" x1="0" y1="466" x2="620" y2="466" stroke="#3a3a3a" stroke-width="5" stroke-dasharray="40 30"/>
+ <rect id="abSkid" x="230" y="441" width="0" height="10" fill="#2a2a2a" stroke="#ff7a1a" stroke-width="1.5" opacity="0"/>
+
+ <!-- wheel -->
+ <g class="part" data-part="wheel" tabindex="0" role="button" aria-label="Wheel and tyre">
+  <circle cx="230" cy="310" r="140" fill="#141414" stroke="#3a3a3a" stroke-width="3"/>
+  <g id="abWheel" transform="translate(230 310)">
+   <circle r="140" fill="none" stroke="#202020" stroke-width="22" stroke-dasharray="14 18"/>
+   <circle r="100" fill="#1c1c1c" stroke="#6a6a6a" stroke-width="4"/>
+   <circle r="84" fill="#2e2e2e" stroke="#555" stroke-width="2"/>
+   <path d="M0-84V84M-84 0H84M-59-59L59 59M-59 59L59-59" stroke="#252525" stroke-width="6"/>
+   <circle r="58" fill="none" stroke="#9a9a9a" stroke-width="7" stroke-dasharray="4 5.1"/>
+   <circle r="20" fill="#3a3a3a" stroke="#888" stroke-width="3"/>
+   <circle r="5" cy="-36" fill="#666"/><circle r="5" cx="34" cy="-11" fill="#666"/><circle r="5" cx="21" cy="29" fill="#666"/><circle r="5" cx="-21" cy="29" fill="#666"/><circle r="5" cx="-34" cy="-11" fill="#666"/>
+  </g>
+  <text x="230" y="508" class="lbl" text-anchor="middle">WHEEL</text>
+  <text id="abLock" x="230" y="150" class="lbl" text-anchor="middle" style="fill:#E03E2D" opacity="0">LOCKED</text>
+ </g>
+ <g class="part" data-part="caliper" tabindex="0" role="button" aria-label="Brake caliper">
+  <circle cx="290" cy="250" r="40" fill="url(#glowC)" id="abGlow" opacity="0"/>
+  <path d="M262,226 A84,84 0 0 1 314,262 L300,275 A64,64 0 0 0 274,244 Z" fill="#E03E2D" stroke="#ff8a70" stroke-width="2"/>
+  <text x="330" y="196" class="lbl sm" style="fill:#ff6a4a">CALIPER</text>
+ </g>
+ <g class="part" data-part="sensor" tabindex="0" role="button" aria-label="Wheel-speed sensor">
+  <rect x="262" y="350" width="26" height="40" rx="4" fill="#2a2a2a" stroke="#3d9bff" stroke-width="3" transform="rotate(-45 275 370)"/>
+  <circle id="abLed" cx="275" cy="370" r="6" fill="#3d9bff"/>
+  <path d="M290,385 C340,420 380,300 430,200" fill="none" stroke="#3d9bff" stroke-width="3" stroke-dasharray="6 6"/>
+  <text x="318" y="420" class="lbl sm" style="fill:#62b4ff">SPEED SENSOR</text>
+ </g>
+
+ <!-- chart -->
+ <g class="part" data-part="chart" tabindex="0" role="button" aria-label="Live chart">
+  <rect x="650" y="70" width="330" height="250" fill="#0f0f0f" stroke="#333"/>
+  <line x1="660" y1="300" x2="970" y2="300" stroke="#444" stroke-width="2"/>
+  <path id="abP" d="" fill="#E03E2D" fill-opacity=".22" stroke="#E03E2D" stroke-width="3"/>
+  <polyline id="abV" points="" fill="none" stroke="#f2f2f2" stroke-width="3" stroke-dasharray="8 6"/>
+  <polyline id="abW" points="" fill="none" stroke="#3d9bff" stroke-width="4"/>
+  <text x="650" y="58" class="lbl sm opt">LIVE</text>
+  <text x="660" y="350" class="lbl xs opt" style="fill:#f2f2f2">— — CAR SPEED</text>
+  <text x="660" y="378" class="lbl xs opt" style="fill:#62b4ff">━ WHEEL SPEED</text>
+  <text x="660" y="406" class="lbl xs opt" style="fill:#ff6a4a">▇ BRAKE PRESSURE</text>
+ </g>
+ <g class="part" data-part="steer" tabindex="0" role="button" aria-label="Steering">
+  <rect x="650" y="440" width="330" height="80" rx="6" class="box"/>
+  <text x="670" y="474" class="lbl sm">STEERING</text>
+  <text id="abSteer" x="670" y="506" class="lbl" style="fill:#59d38c">AVAILABLE</text>
+ </g>
+ <g class="particles"></g>
+ <text x="985" y="548" class="tag" text-anchor="end">SIMPLIFIED · SLOW MOTION · NOT REAL DATA</text>
+ <script>
+ (function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var S, X0 = 662, X1 = 968, Y0 = 298, H = 210, T = 14;
+  function reset(abs) { S = { t: 0, s: 0, p: 0, mode: 'inc', abs: abs, a: 0, road: 0, skid: 0, V: [], W: [], P: [] }; }
+  reset(true);
+  function y(v) { return (Y0 - v * H).toFixed(1); }
+  function x(t) { return (X0 + (X1 - X0) * Math.min(t, T) / T).toFixed(1); }
+  var lights = { inc: ['abInc', '#f2f2f2', '#0d0d0d'], hold: ['abHold', '#f0b429', '#0d0d0d'], red: ['abRed', '#3d9bff', '#0d0d0d'] };
+  function paint(v, w) {
+   $('abWheel').setAttribute('transform', 'translate(230 310) rotate(' + S.a.toFixed(1) + ')');
+   $('abRoad').setAttribute('stroke-dashoffset', S.road.toFixed(1));
+   var locked = S.s > 0.97;
+   $('abLock').setAttribute('opacity', locked ? 1 : 0);
+   $('abSkid').setAttribute('opacity', S.skid > 1 ? 1 : 0);
+   $('abSkid').setAttribute('x', (230 - S.skid).toFixed(1)); $('abSkid').setAttribute('width', S.skid.toFixed(1));
+   $('abLine').setAttribute('opacity', (0.15 + 0.85 * S.p).toFixed(2));
+   $('abGlow').setAttribute('opacity', (S.p * 0.9).toFixed(2));
+   var teeth = (S.a / 9.1) % 2;
+   $('abLed').setAttribute('opacity', w > 0.02 ? (teeth < 1 ? 1 : 0.25) : 0.25);
+   Object.keys(lights).forEach(function (k) {
+    var on = S.abs && S.t > 0.4 && S.mode === k;
+    $(lights[k][0]).setAttribute('fill', on ? lights[k][1] : '#262626');
+    $(lights[k][0] + 'T').style.fill = on ? lights[k][2] : '#7a7a7a';
+   });
+   $('abOff').setAttribute('opacity', S.abs ? 0 : 1);
+   var st = $('abSteer'); st.textContent = locked ? 'LARGELY LOST' : 'AVAILABLE'; st.style.fill = locked ? '#E03E2D' : '#59d38c';
+   $('abV').setAttribute('points', S.V.join(' ')); $('abW').setAttribute('points', S.W.join(' '));
+   $('abP').setAttribute('d', S.P.length ? 'M' + X0 + ',' + Y0 + ' L' + S.P.join(' L') + ' L' + x(S.t) + ',' + Y0 + 'Z' : '');
+  }
+  window.labHook = {
+   step: function (st) { if (st.run) reset(st.run === 'abs'); },
+   tick: function (dt) {
+    var steps = Math.max(1, Math.round(dt / (1 / 120))), h = dt / steps, v = 1, w = 1;
+    for (var i = 0; i < steps; i++) {
+     if (S.t < T) S.t += h;
+     v = Math.max(0.08, 1 - 0.065 * S.t);
+     if (S.t > 0.4) {
+      if (S.abs) {
+       if (S.mode === 'inc') { S.p = Math.min(1, S.p + 0.8 * h); if (S.s > 0.2) S.mode = 'red'; }
+       else if (S.mode === 'red') { S.p = Math.max(0, S.p - 2 * h); if (S.p < 0.5) S.mode = 'hold'; }
+       else if (S.s < 0.05) S.mode = 'inc';
+      } else S.p = Math.min(1, S.p + 1.2 * h);
+     }
+     S.s = Math.max(0, Math.min(1, S.s + 4 * (S.p - 0.6) * h));
+     w = v * (1 - S.s);
+     S.a = (S.a + w * 300 * h) % 360;
+     S.road = (S.road + v * 160 * h) % 70;
+     if (S.s > 0.97 && S.t < T) S.skid = Math.min(220, S.skid + v * 70 * h);
+    }
+    if (dt > 0 && S.t <= T) {
+     var last = S.V.length ? S.V[S.V.length - 1].split(',')[0] : null, xx = x(S.t);
+     if (xx !== last) { S.V.push(xx + ',' + y(v)); S.W.push(xx + ',' + y(w)); S.P.push(xx + ',' + y(S.p * 0.9)); }
+    }
+    paint(v, w);
+   }
+  };
+ })();
+ </script>
+</svg>
+
+<script type="application/json">{"steps": [{"text": "Brake hard: pressure builds at the caliper and the wheel starts to slow.", "parts": ["pedal", "module", "caliper"], "run": "abs", "ms": 3500}, {"text": "The wheel-speed sensor sees the wheel slowing much faster than the car: <b>it's about to lock.</b>", "parts": ["sensor", "wheel", "chart"], "ms": 3500}, {"text": "The module <b>reduces</b> pressure, <b>holds</b> it, then <b>increases</b> it again, many times a second.", "parts": ["module", "caliper", "chart"], "ms": 3800}, {"text": "The tyre keeps rolling, so the car can still steer. <i>Shown in slow motion.</i>", "parts": ["wheel", "steer", "chart"], "ms": 3600}, {"text": "Without ABS: <b>the wheel locks and slides</b>, and steering response is largely lost.", "parts": ["wheel", "chart", "steer", "module"], "run": "off", "ms": 6000}], "parts": {"pedal": ["Brake pedal and master cylinder", "Your foot creates the hydraulic pressure. With ABS you keep pressing firmly; the system adjusts the pressure for you."], "module": ["ABS module and hydraulic unit", "The electronic controller reads the wheel-speed signals and commands a valve-and-pump unit to increase, hold or reduce brake pressure. Shown here as three lights."], "sensor": ["Wheel-speed sensor", "Reads a toothed tone ring (or magnetic encoder) that turns with the wheel. Each tooth passing makes a pulse; the pulse rate tells the module how fast the wheel is turning."], "caliper": ["Brake caliper", "Squeezes the pads against the disc. The brighter the line and caliper here, the higher the brake pressure."], "wheel": ["Wheel and tyre", "A rolling tyre can still respond to steering. A locked, sliding tyre has far less ability to do so."], "chart": ["Live chart", "Simplified, slow-motion and not real data: car speed (dashed), wheel speed (blue) and brake pressure (red). With ABS, the wheel speed dips and recovers; without it, it drops to zero."], "steer": ["Steering", "As long as the tyre keeps rolling, it can still generate steering force. Once it locks and slides, that ability is greatly reduced."]}}</script>
+<div class="ctrl">
+ <button class="play" aria-label="Pause animation"></button>
+ <div class="cap" aria-live="polite"><span class="cap-num"></span><span class="cap-text"></span></div>
+ 
+ <div class="dots" role="group" aria-label="Animation steps"><button class="dot" aria-label="Step 1">1</button><button class="dot" aria-label="Step 2">2</button><button class="dot" aria-label="Step 3">3</button><button class="dot" aria-label="Step 4">4</button><button class="dot" aria-label="Step 5">5</button></div>
+</div>
+<div class="legend"><span><i class="c-sh"></i>Car speed</span><span><i class="c-in"></i>Wheel speed</span><span><i class="c-en"></i>Brake pressure</span><span class="lg-note">Simplified schematic &middot; layouts vary</span></div>
+<div class="chips"><span>Tap a part</span><button class="chip" data-part="pedal" aria-pressed="false"><i class="c-en"></i>Brake pedal and master cylinder</button><button class="chip" data-part="module" aria-pressed="false"><i class="c-en"></i>ABS module and hydraulic unit</button><button class="chip" data-part="sensor" aria-pressed="false"><i class="c-in"></i>Wheel-speed sensor</button><button class="chip" data-part="caliper" aria-pressed="false"><i class="c-hot"></i>Brake caliper</button><button class="chip" data-part="wheel" aria-pressed="false"><i class="c-sh"></i>Wheel and tyre</button><button class="chip" data-part="chart" aria-pressed="false"><i class="c-sh"></i>Live chart</button><button class="chip" data-part="steer" aria-pressed="false"><i class="c-air"></i>Steering</button></div>
+<div class="part-info" hidden><b></b><p></p></div>
+</figure>
+ </div>
+ 
+ <div class="art">
+  <div class="qa"><h2 class="it">Quick answer</h2><p>ABS is a fast feedback system: it watches the wheels, detects impending lock-up and adjusts brake pressure to help keep the tyres rolling. It does not create extra grip, but it gives you a better chance of steering while you brake hard. <b>In an emergency stop: press the brake firmly and keep it pressed, look where you want to go, and steer. Don&#x27;t pump the pedal.</b></p></div>
+  <nav class="toc" aria-label="In this article"><span>In this article</span><a href="#basics">What is ABS?</a><a href="#components">Key components</a><a href="#sequence">How it activates</a><a href="#pressure">Pressure control</a><a href="#steering">Steering control</a><a href="#limits">Stopping distance</a><a href="#myths">Common myths</a><a href="#faults">ABS faults</a></nav>
+  <section class="sec" id="basics"><h2 class="it">First, what is ABS?</h2><p class="lede">ABS stands for <b>Anti-lock Braking System</b>. Its job is to help prevent the wheels from locking during hard braking, so the driver can retain more steering control while slowing down.</p><p>When a wheel locks, it stops rotating and slides across the road. A sliding tyre generally has less ability to respond to steering input than a tyre that is still rolling. ABS monitors wheel rotation and briefly reduces and reapplies brake pressure when it detects that a wheel is about to lock.</p><p class="note"><b>The key idea:</b> ABS does not create extra grip. It helps the tyre make better use of the grip available by preventing sustained wheel lock during braking.</p><p>Modern ABS is an electronic control system integrated with the vehicle&#x27;s braking hydraulics. It may also work alongside electronic brake-force distribution, traction control and electronic stability control.</p></section><section class="sec" id="components"><h2 class="it">The four key components</h2><p>ABS constantly compares wheel behaviour with what the vehicle expects during braking. Four groups of components make that possible.</p><div class="comps"><div class="box comp in"><small class="ctag">01</small><h3>Wheel-speed sensors</h3><p>Each monitored wheel has a sensor that detects how quickly it rotates. The signal comes from a toothed tone ring or a magnetic encoder, depending on the design.</p></div><div class="box comp in"><small class="ctag">02</small><h3>ABS control module</h3><p>The electronic controller reads wheel-speed signals, detects rapid deceleration that suggests impending lock-up, and calculates when pressure intervention is needed.</p></div><div class="box comp in"><small class="ctag">03</small><h3>Hydraulic modulator</h3><p>A valve-and-pump assembly adjusts hydraulic pressure in the brake circuits. It can hold, reduce or allow pressure to rise again.</p></div><div class="box comp in"><small class="ctag">04</small><h3>Brake hardware</h3><p>The master cylinder, brake lines, calipers or wheel cylinders, pads and discs still create the friction that slows the vehicle.</p></div></div><figure class="sfig"><svg class="dia fig" viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ABS feedback loop: wheel-speed sensors at all four wheels report to the control module; the module drives the hydraulic modulator, which adjusts pressure at each wheel's brake; the wheels' response is read again by the sensors.">
+ <defs><pattern id="gL" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern></defs>
+ <rect width="900" height="400" fill="url(#gL)"/>
+ <g stroke="#3d9bff" stroke-width="4" fill="none"><path d="M150,95 H330"/><path d="M150,305 H250 V160 H330"/></g>
+ <g stroke="#E03E2D" stroke-width="6" fill="none"><path d="M570,200 H640"/><path d="M790,200 H830 V95 H860 M830,200 V305 H860"/></g>
+ <path d="M840,350 C700,395 250,395 100,350" fill="none" stroke="#555" stroke-width="3" stroke-dasharray="8 8"/>
+ <text x="470" y="390" class="lbl xs" text-anchor="middle" style="fill:#8a8a8a">THE WHEELS' RESPONSE IS READ AGAIN · CONTINUOUS FEEDBACK LOOP</text>
+ <g><rect x="20" y="55" width="130" height="80" rx="6" class="box"/><circle cx="50" cy="95" r="18" fill="none" stroke="#3d9bff" stroke-width="4" stroke-dasharray="3 4"/><text x="80" y="90" class="lbl xs" style="fill:#f2f2f2">FRONT</text><text x="80" y="114" class="lbl xs">SENSORS</text></g>
+ <g><rect x="20" y="265" width="130" height="80" rx="6" class="box"/><circle cx="50" cy="305" r="18" fill="none" stroke="#3d9bff" stroke-width="4" stroke-dasharray="3 4"/><text x="80" y="300" class="lbl xs" style="fill:#f2f2f2">REAR</text><text x="80" y="324" class="lbl xs">SENSORS</text></g>
+ <g><rect x="330" y="60" width="240" height="140" rx="8" class="box" stroke="#E03E2D"/><text x="450" y="118" class="lbl" text-anchor="middle">CONTROL</text><text x="450" y="150" class="lbl" text-anchor="middle">MODULE</text><text x="450" y="180" class="lbl xs" text-anchor="middle">Spots impending lock-up</text></g>
+ <g><rect x="640" y="140" width="150" height="120" rx="8" class="box" stroke="#E03E2D"/><text x="715" y="190" class="lbl sm" text-anchor="middle" style="fill:#f2f2f2">HYDRAULIC</text><text x="715" y="216" class="lbl sm" text-anchor="middle" style="fill:#f2f2f2">MODULATOR</text><text x="715" y="244" class="lbl xs" text-anchor="middle">Valves + pump</text></g>
+ <text x="878" y="80" class="lbl xs" text-anchor="end" style="fill:#ff6a4a">FRONT BRAKES</text><text x="878" y="335" class="lbl xs" text-anchor="end" style="fill:#ff6a4a">REAR BRAKES</text>
+ <text x="240" y="84" class="lbl xs" text-anchor="middle" style="fill:#62b4ff">WHEEL SPEEDS</text>
+ <text x="605" y="186" class="lbl xs" text-anchor="middle" style="fill:#ff6a4a">ORDERS</text>
+</svg>
+<figcaption>Simplified architecture. Exact sensor, circuit and modulator layouts vary by vehicle.</figcaption></figure></section><section class="sec" id="sequence"><h2 class="it">What happens when ABS activates?</h2><p>Imagine braking hard because traffic suddenly stops. You press the brake pedal firmly. The system reacts in fractions of a second, repeating its pressure-control cycle as needed.</p><ol class="steps"><li><b>You apply the brakes</b>Hydraulic pressure rises and the brake pads or shoes create friction at the wheels, slowing their rotation.</li><li><b>A wheel approaches lock-up</b>A wheel-speed sensor reports a rapid change in rotation. The controller detects a pattern indicating that the wheel may be about to stop rotating while the vehicle is still moving.</li><li><b>The system reduces pressure</b>The hydraulic modulator lowers brake pressure at the affected wheel or circuit, allowing the tyre to recover rotation.</li><li><b>Pressure is held, then increased</b>Once wheel behaviour improves, the system can hold pressure briefly and then increase it again. It repeats this process as conditions change.</li></ol><p class="note"><b>Normal feedback:</b> This is why the brake pedal may pulse or vibrate and why you may hear a rapid mechanical or buzzing sound during ABS operation. In many vehicles, that feedback is normal.</p><p>Maintain firm, continuous pressure on the brake pedal and steer where you need to go. With conventional ABS, rapidly pumping the pedal is not necessary and can interfere with the system&#x27;s operation.</p></section><section class="sec" id="pressure"><h2 class="it">How does ABS control brake pressure?</h2><p>The hydraulic modulator does not simply switch the brakes on and off. It controls pressure through valves and, in many systems, an electric pump. The basic control actions are commonly described as three states.</p><div class="tblw"><table class="tbl cmp"><thead><tr><th></th><th scope="col" class="th-ex">What the system does</th><th scope="col" class="th-in">Why it matters</th></tr></thead><tbody><tr><th scope="row">Increase</th><td data-l="What the system does">Allows brake pressure to rise again.</td><td data-l="Why it matters">Restores braking force when the wheel can accept more.</td></tr><tr><th scope="row">Hold</th><td data-l="What the system does">Prevents pressure from increasing or decreasing briefly.</td><td data-l="Why it matters">Gives the controller time to assess the wheel&#x27;s response.</td></tr><tr><th scope="row">Reduce</th><td data-l="What the system does">Releases some pressure from the affected brake circuit.</td><td data-l="Why it matters">Helps the wheel recover from impending lock-up.</td></tr></tbody></table></div><p>These actions can happen repeatedly and very quickly. ABS is not trying to keep every wheel at exactly the same speed. During a turn, for example, the wheels naturally travel different distances and rotate at different speeds.</p></section><section class="sec" id="steering"><h2 class="it">Why being able to steer matters</h2><p>A tyre has a limited amount of grip to share between braking, accelerating and cornering. When a tyre is heavily using its available grip for braking, less remains for steering. If it locks and slides, its ability to generate useful lateral force is greatly reduced.</p><p>By helping prevent sustained wheel lock, ABS can preserve more of the tyre&#x27;s ability to respond to steering. That can help a driver avoid an obstacle while braking hard.</p><figure class="sfig"><div class="hero-duo">
+<svg class="dia" viewBox="0 0 500 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seen from above, a car with locked wheels keeps sliding straight towards an obstacle even though the front wheels are turned.">
+ <defs><pattern id="gS1" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern>
+  <g id="carT"><rect x="-26" y="-50" width="52" height="100" rx="14" fill="#2a2a2a" stroke="#9a9a9a" stroke-width="3"/><rect x="-18" y="-28" width="36" height="26" rx="5" fill="#14191e"/></g></defs>
+ <rect width="500" height="440" fill="url(#gS1)"/>
+ <text x="24" y="44" class="lbl" style="fill:#E03E2D">WHEELS LOCKED</text><text x="24" y="72" class="lbl xs">Steering input, little response</text>
+ <rect x="200" y="100" width="100" height="40" rx="6" fill="#3a1410" stroke="#E03E2D" stroke-width="3"/><text x="250" y="126" class="lbl xs" text-anchor="middle" style="fill:#ff6a4a">OBSTACLE</text>
+ <path d="M240,380 V150" stroke="#ff7a1a" stroke-width="5" stroke-dasharray="12 8"/><path d="M260,380 V150" stroke="#ff7a1a" stroke-width="5" stroke-dasharray="12 8"/>
+ <g transform="translate(250 340)"><use href="#carT"/><rect x="-34" y="-44" width="10" height="22" rx="3" fill="#cfcfcf" transform="rotate(-25 -29 -33)"/><rect x="24" y="-44" width="10" height="22" rx="3" fill="#cfcfcf" transform="rotate(-25 29 -33)"/></g>
+ <text x="250" y="425" class="lbl xs" text-anchor="middle" style="fill:#bdbdbd">Skids straight on</text>
+</svg>
+<svg class="dia" viewBox="0 0 500 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seen from above, a car with ABS working keeps its tyres rolling and can steer around the obstacle while braking.">
+ <defs><pattern id="gS2" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern></defs>
+ <rect width="500" height="440" fill="url(#gS2)"/>
+ <text x="24" y="44" class="lbl" style="fill:#59d38c">ABS WORKING</text><text x="24" y="72" class="lbl xs">Tyres keep rolling, car can turn</text>
+ <rect x="200" y="100" width="100" height="40" rx="6" fill="#3a1410" stroke="#E03E2D" stroke-width="3"/><text x="250" y="126" class="lbl xs" text-anchor="middle" style="fill:#ff6a4a">OBSTACLE</text>
+ <path d="M250,390 C250,290 380,250 380,130" fill="none" stroke="#3d9bff" stroke-width="5" stroke-dasharray="12 8"/>
+ <path d="M366,140 L380,116 L394,140" fill="none" stroke="#3d9bff" stroke-width="5"/>
+ <g transform="translate(300 270) rotate(30)"><use href="#carT"/></g>
+ <text x="250" y="425" class="lbl xs" text-anchor="middle" style="fill:#bdbdbd">Steers around while braking</text>
+</svg>
+</div>
+<figcaption>Conceptual illustration. Actual tyre behaviour depends on surface, speed and load.</figcaption></figure><p>ABS does not guarantee that the car will turn sharply or avoid every obstacle. If the vehicle is travelling too fast for the available grip, it may still run wide or fail to stop in time.</p></section><section class="sec" id="limits"><h2 class="it">Does ABS always shorten stopping distance?</h2><p>No. It is a common misunderstanding that ABS always produces the shortest possible stop on every surface. Its primary purpose is to help prevent wheel lock and preserve steering control during braking.</p><p>On many paved surfaces, ABS can provide strong braking performance while maintaining directional control. On loose gravel, deep snow or certain uneven surfaces, a locked wheel may sometimes build a wedge of material in front of the tyre and stop in a shorter distance than a wheel managed by ABS. The trade-off is that steering control may be reduced.</p><p class="note"><b>Important:</b> Do not disable ABS for ordinary road driving. The right response to poor grip is to reduce speed, increase following distance and drive smoothly. Follow the vehicle manufacturer&#x27;s instructions for specialist off-road modes or conditions.</p><h3 class="it sub3">What affects braking distance?</h3><ul class="ul"><li>Tyre condition, tread depth, pressure and compound.</li><li>Road surface, water, snow, ice, gravel and contamination.</li><li>Vehicle speed, weight distribution and load.</li><li>Brake condition, temperature and maintenance.</li><li>Driver reaction time and how firmly the brakes are applied.</li></ul></section><section class="sec" id="myths"><h2 class="it">ABS myths, explained</h2><div class="myths"><div class="box myth"><small>Myth 01</small><b>&quot;ABS means I can brake later.&quot;</b><p>ABS is not permission to drive faster or follow more closely. It cannot overcome physics or compensate for excessive speed.</p></div><div class="box myth"><small>Myth 02</small><b>&quot;I should pump the brake pedal when ABS kicks in.&quot;</b><p>In a vehicle with functioning ABS, press firmly and keep pressure on the pedal. The system is already modulating brake pressure for you.</p></div><div class="box myth"><small>Myth 03</small><b>&quot;Pedal vibration means something is broken.&quot;</b><p>During ABS intervention, pulsing or vibration and a buzzing sound can be normal. A warning light that stays on or unusual braking behaviour needs inspection.</p></div><div class="box myth"><small>Myth 04</small><b>&quot;ABS makes every emergency stop shorter.&quot;</b><p>Stopping distance depends on surface and conditions. ABS is primarily designed to prevent sustained wheel lock and help maintain control.</p></div><div class="box myth"><small>Myth 05</small><b>&quot;ABS and stability control are the same thing.&quot;</b><p>They are related but different. ABS manages wheel lock during braking; stability control can selectively brake individual wheels and reduce engine torque to help address a loss of directional stability.</p></div></div></section><section class="sec" id="faults"><h2 class="it">What happens when ABS fails?</h2><p>In many vehicles, an ABS fault disables the anti-lock function while leaving conventional hydraulic braking available. However, the exact fallback behaviour depends on the vehicle and the fault. Related functions such as traction control or stability control may also be unavailable.</p><p>Common causes include a damaged wheel-speed sensor or wiring, a problem with the tone ring or magnetic encoder, low system voltage, a fault in the control module, or an issue with the hydraulic modulator.</p><p class="note"><b>Do not ignore a brake warning:</b> If the red brake warning light is on, the pedal feels abnormal, braking performance changes, or you suspect a hydraulic problem, stop safely and seek professional assistance. An ABS warning light should also be diagnosed promptly.</p><h3 class="it sub3">What should you do?</h3><ul class="ul"><li>Check the owner&#x27;s manual for the meaning of the warning lights.</li><li>Do not assume the car still has ABS just because the brake pedal works.</li><li>Have fault codes and wheel-speed sensor signals checked with suitable diagnostic equipment.</li><li>Have braking components inspected by a qualified technician before relying on the vehicle.</li></ul></section>
+  <section class="sec">
+   <p class="vnote">Educational content only. ABS designs and operating strategies vary by vehicle. This article is not a substitute for the vehicle owner&#x27;s manual, professional diagnosis or driver training.</p>
+   <div class="srcs"><h3 class="it">Sources &amp; further reading</h3><ul><li><a href="https://rosap.ntl.bts.gov/view/dot/13731/dot_13731_DS1.pdf" target="_blank" rel="noopener">NHTSA: Antilock Braking Systems, traffic safety tips</a></li><li><a href="https://cecas.clemson.edu/cvel/auto/systems/braking.html" target="_blank" rel="noopener">Clemson University CVEL: Antilock braking systems</a></li><li><a href="https://www.theaa.com/car-care/advice/repairs/anti-lock-brakes" target="_blank" rel="noopener">The AA: Anti-lock brakes (ABS)</a></li></ul></div>
+   <p class="byline">Written by Rev.Therapy &middot; Reviewed 24 Dec 2026. A general explanation: details vary by make, model, engine and year.</p>
+  </section>
+  
+  <section class="sec">
+   <h2 class="it">Next in the Garage Lab</h2>
+   <div class="next"><a class="box" href="/how-does-a-turbocharger-work/" style="padding:14px;display:block"><small style="color:var(--red);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">How It Works</small><br>How Does a Turbocharger Actually Work?</a><a class="box" href="/turbo-vs-supercharger/" style="padding:14px;display:block"><small style="color:var(--red);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">How It Works</small><br>Turbo vs Supercharger: What&#x27;s the Difference?</a><a class="box" href="/what-does-an-intercooler-do/" style="padding:14px;display:block"><small style="color:var(--red);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">How It Works</small><br>What Does an Intercooler Do?</a></div>
+  </section>
+ </div>
+</main>
+<div class="wrap"><div class="sub">
+ <div><h3 class="it">Join the garage</h3><p>New Garage Lab explainers and car stories, straight to your inbox.</p></div>
+ <a class="btn2" href="https://www.revtherapy.co/subscribe" data-umami-event="subscribe-open">Subscribe</a>
+</div></div>
+<footer><div class="wrap">
+ <span>&copy; 2026 Rev.Therapy &middot; Every car has a soul</span>
+ <span>General explanations only. Always check your vehicle's own service information.</span>
+</div></footer>
+<script src="/assets/lab.js" defer></script>
+</body>
+</html>

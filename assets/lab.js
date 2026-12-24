@@ -10,6 +10,8 @@
      [data-opacity="drive lo hi"] opacity follows a drive
    Steps can also set named drives ("set": {"soak": 1}); data.init gives their
    start values. A stream with "hot" colours and "heat":"drive" shifts toward them.
+   An article can add its own simulation: window.labHook = {step(stepObj, i), tick(dt, D, G)}
+   (defined by a <script> in its partial); tick runs every frame, step on each step change.
    Any of them can carry data-drive="engine|turbo|super". Without a throttle
    (data.throttle absent) every drive is 1 and things run at constant speed. */
 (function () {
@@ -161,6 +163,7 @@
     var st = steps[step].set || {};
     Object.keys(st).forEach(function (k) { G[k] = st[k]; if (!(k in D)) D[k] = st[k]; });
     highlight(steps[step].parts);
+    if (window.labHook && window.labHook.step) window.labHook.step(steps[step], step);
   }
   function setPlaying(p) {
     playing = p;
@@ -186,7 +189,7 @@
     running = true;
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (playing) { stepT += dt * 1000; if (stepT > stepMs()) showStep(step + 1); }
-    stepDrives(dt); advance(dt); draw(); drawFades();
+    stepDrives(dt); if (window.labHook) window.labHook.tick(dt, D, G); advance(dt); draw(); drawFades();
     requestAnimationFrame(loop);
   }
   function kick() { if (!running) { last = performance.now(); requestAnimationFrame(loop); } }
@@ -227,6 +230,7 @@
   showStep(0);
   if (useThr) { D.engine = 0.4; D.super = D.turbo = tA = tB = target; }
   Object.keys(G).forEach(function (k) { D[k] = G[k]; });
+  if (window.labHook) window.labHook.tick(0, D, G);
   advance(0); draw(); drawFades();
   setPlaying(playing);
 })();

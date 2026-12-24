@@ -244,3 +244,4 @@ a.xlink:hover{border-color:var(--orange)}
 /* the global `nav` rule made the in-article contents bar sticky, covering the site menu */
 nav.toc{position:static;z-index:auto}
 .c-hot{background:#ff4d2e}.c-air{background:#bfe9ff}
+.art .ul{margin:6px 0 16px 20px}.art .ul li{font-size:16px;color:#d0d0d0;padding:4px 0}

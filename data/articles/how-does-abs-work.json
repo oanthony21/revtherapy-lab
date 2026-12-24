@@ -1,0 +1,112 @@
+{
+  "slug": "how-does-abs-work",
+  "order": 4,
+  "category": "how-it-works",
+  "title": "How Does ABS Work?",
+  "seo_title": "How Does ABS Work? Anti-Lock Brakes Explained",
+  "description": "How anti-lock brakes work: wheel-speed sensors, the ABS module and hydraulic modulator, the reduce-hold-increase cycle, why you can still steer, and what to do in an emergency stop. With a live animated simulation.",
+  "kicker": "Sense. Decide. Modulate.",
+  "standfirst": "The braking technology that helps stop your wheels from locking up, and lets you keep steering when you need it most.",
+  "card_pitch": "Watch ABS catch a wheel before it locks: live wheel speed, brake pressure, and what happens without it.",
+  "reviewed": "2026-12-24",
+  "visual": "abs-cycle",
+  "layout": "body",
+
+  "quick_answer": "ABS is a fast feedback system: it watches the wheels, detects impending lock-up and adjusts brake pressure to help keep the tyres rolling. It does not create extra grip, but it gives you a better chance of steering while you brake hard. **In an emergency stop: press the brake firmly and keep it pressed, look where you want to go, and steer. Don't pump the pedal.**",
+
+  "chips": [["pedal", "c-en"], ["module", "c-en"], ["sensor", "c-in"], ["caliper", "c-hot"], ["wheel", "c-sh"], ["chart", "c-sh"], ["steer", "c-air"]],
+  "legend": [["c-sh", "Car speed"], ["c-in", "Wheel speed"], ["c-en", "Brake pressure"]],
+  "animation_steps": [
+    {"text": "Brake hard: pressure builds at the caliper and the wheel starts to slow.", "parts": ["pedal", "module", "caliper"], "run": "abs", "ms": 3500},
+    {"text": "The wheel-speed sensor sees the wheel slowing much faster than the car: <b>it's about to lock.</b>", "parts": ["sensor", "wheel", "chart"], "ms": 3500},
+    {"text": "The module <b>reduces</b> pressure, <b>holds</b> it, then <b>increases</b> it again, many times a second.", "parts": ["module", "caliper", "chart"], "ms": 3800},
+    {"text": "The tyre keeps rolling, so the car can still steer. <i>Shown in slow motion.</i>", "parts": ["wheel", "steer", "chart"], "ms": 3600},
+    {"text": "Without ABS: <b>the wheel locks and slides</b>, and steering response is largely lost.", "parts": ["wheel", "chart", "steer", "module"], "run": "off", "ms": 6000}
+  ],
+  "parts": {
+    "pedal": ["Brake pedal and master cylinder", "Your foot creates the hydraulic pressure. With ABS you keep pressing firmly; the system adjusts the pressure for you."],
+    "module": ["ABS module and hydraulic unit", "The electronic controller reads the wheel-speed signals and commands a valve-and-pump unit to increase, hold or reduce brake pressure. Shown here as three lights."],
+    "sensor": ["Wheel-speed sensor", "Reads a toothed tone ring (or magnetic encoder) that turns with the wheel. Each tooth passing makes a pulse; the pulse rate tells the module how fast the wheel is turning."],
+    "caliper": ["Brake caliper", "Squeezes the pads against the disc. The brighter the line and caliper here, the higher the brake pressure."],
+    "wheel": ["Wheel and tyre", "A rolling tyre can still respond to steering. A locked, sliding tyre has far less ability to do so."],
+    "chart": ["Live chart", "Simplified, slow-motion and not real data: car speed (dashed), wheel speed (blue) and brake pressure (red). With ABS, the wheel speed dips and recovers; without it, it drops to zero."],
+    "steer": ["Steering", "As long as the tyre keeps rolling, it can still generate steering force. Once it locks and slides, that ability is greatly reduced."]
+  },
+
+  "toc": [["basics", "What is ABS?"], ["components", "Key components"], ["sequence", "How it activates"], ["pressure", "Pressure control"], ["steering", "Steering control"], ["limits", "Stopping distance"], ["myths", "Common myths"], ["faults", "ABS faults"]],
+
+  "body": [
+    {"id": "basics", "title": "First, what is ABS?", "content": [
+      {"lead": "ABS stands for **Anti-lock Braking System**. Its job is to help prevent the wheels from locking during hard braking, so the driver can retain more steering control while slowing down."},
+      {"p": "When a wheel locks, it stops rotating and slides across the road. A sliding tyre generally has less ability to respond to steering input than a tyre that is still rolling. ABS monitors wheel rotation and briefly reduces and reapplies brake pressure when it detects that a wheel is about to lock."},
+      {"callout": ["The key idea", "ABS does not create extra grip. It helps the tyre make better use of the grip available by preventing sustained wheel lock during braking."]},
+      {"p": "Modern ABS is an electronic control system integrated with the vehicle's braking hydraulics. It may also work alongside electronic brake-force distribution, traction control and electronic stability control."}
+    ]},
+    {"id": "components", "title": "The four key components", "content": [
+      {"p": "ABS constantly compares wheel behaviour with what the vehicle expects during braking. Four groups of components make that possible."},
+      {"cards": [
+        ["01", "Wheel-speed sensors", "Each monitored wheel has a sensor that detects how quickly it rotates. The signal comes from a toothed tone ring or a magnetic encoder, depending on the design."],
+        ["02", "ABS control module", "The electronic controller reads wheel-speed signals, detects rapid deceleration that suggests impending lock-up, and calculates when pressure intervention is needed."],
+        ["03", "Hydraulic modulator", "A valve-and-pump assembly adjusts hydraulic pressure in the brake circuits. It can hold, reduce or allow pressure to rise again."],
+        ["04", "Brake hardware", "The master cylinder, brake lines, calipers or wheel cylinders, pads and discs still create the friction that slows the vehicle."]
+      ]},
+      {"figure": ["abs-loop", "Simplified architecture. Exact sensor, circuit and modulator layouts vary by vehicle."]}
+    ]},
+    {"id": "sequence", "title": "What happens when ABS activates?", "content": [
+      {"p": "Imagine braking hard because traffic suddenly stops. You press the brake pedal firmly. The system reacts in fractions of a second, repeating its pressure-control cycle as needed."},
+      {"steps": [
+        ["You apply the brakes", "Hydraulic pressure rises and the brake pads or shoes create friction at the wheels, slowing their rotation."],
+        ["A wheel approaches lock-up", "A wheel-speed sensor reports a rapid change in rotation. The controller detects a pattern indicating that the wheel may be about to stop rotating while the vehicle is still moving."],
+        ["The system reduces pressure", "The hydraulic modulator lowers brake pressure at the affected wheel or circuit, allowing the tyre to recover rotation."],
+        ["Pressure is held, then increased", "Once wheel behaviour improves, the system can hold pressure briefly and then increase it again. It repeats this process as conditions change."]
+      ]},
+      {"callout": ["Normal feedback", "This is why the brake pedal may pulse or vibrate and why you may hear a rapid mechanical or buzzing sound during ABS operation. In many vehicles, that feedback is normal."]},
+      {"p": "Maintain firm, continuous pressure on the brake pedal and steer where you need to go. With conventional ABS, rapidly pumping the pedal is not necessary and can interfere with the system's operation."}
+    ]},
+    {"id": "pressure", "title": "How does ABS control brake pressure?", "content": [
+      {"p": "The hydraulic modulator does not simply switch the brakes on and off. It controls pressure through valves and, in many systems, an electric pump. The basic control actions are commonly described as three states."},
+      {"table": {"cols": ["What the system does", "Why it matters"], "rows": [
+        ["Increase", "Allows brake pressure to rise again.", "Restores braking force when the wheel can accept more."],
+        ["Hold", "Prevents pressure from increasing or decreasing briefly.", "Gives the controller time to assess the wheel's response."],
+        ["Reduce", "Releases some pressure from the affected brake circuit.", "Helps the wheel recover from impending lock-up."]
+      ]}},
+      {"p": "These actions can happen repeatedly and very quickly. ABS is not trying to keep every wheel at exactly the same speed. During a turn, for example, the wheels naturally travel different distances and rotate at different speeds."}
+    ]},
+    {"id": "steering", "title": "Why being able to steer matters", "content": [
+      {"p": "A tyre has a limited amount of grip to share between braking, accelerating and cornering. When a tyre is heavily using its available grip for braking, less remains for steering. If it locks and slides, its ability to generate useful lateral force is greatly reduced."},
+      {"p": "By helping prevent sustained wheel lock, ABS can preserve more of the tyre's ability to respond to steering. That can help a driver avoid an obstacle while braking hard."},
+      {"figure": ["abs-steer", "Conceptual illustration. Actual tyre behaviour depends on surface, speed and load."]},
+      {"p": "ABS does not guarantee that the car will turn sharply or avoid every obstacle. If the vehicle is travelling too fast for the available grip, it may still run wide or fail to stop in time."}
+    ]},
+    {"id": "limits", "title": "Does ABS always shorten stopping distance?", "content": [
+      {"p": "No. It is a common misunderstanding that ABS always produces the shortest possible stop on every surface. Its primary purpose is to help prevent wheel lock and preserve steering control during braking."},
+      {"p": "On many paved surfaces, ABS can provide strong braking performance while maintaining directional control. On loose gravel, deep snow or certain uneven surfaces, a locked wheel may sometimes build a wedge of material in front of the tyre and stop in a shorter distance than a wheel managed by ABS. The trade-off is that steering control may be reduced."},
+      {"callout": ["Important", "Do not disable ABS for ordinary road driving. The right response to poor grip is to reduce speed, increase following distance and drive smoothly. Follow the vehicle manufacturer's instructions for specialist off-road modes or conditions."]},
+      {"h3": "What affects braking distance?"},
+      {"ul": ["Tyre condition, tread depth, pressure and compound.", "Road surface, water, snow, ice, gravel and contamination.", "Vehicle speed, weight distribution and load.", "Brake condition, temperature and maintenance.", "Driver reaction time and how firmly the brakes are applied."]}
+    ]},
+    {"id": "myths", "title": "ABS myths, explained", "content": [
+      {"myths": [
+        ["\"ABS means I can brake later.\"", "ABS is not permission to drive faster or follow more closely. It cannot overcome physics or compensate for excessive speed."],
+        ["\"I should pump the brake pedal when ABS kicks in.\"", "In a vehicle with functioning ABS, press firmly and keep pressure on the pedal. The system is already modulating brake pressure for you."],
+        ["\"Pedal vibration means something is broken.\"", "During ABS intervention, pulsing or vibration and a buzzing sound can be normal. A warning light that stays on or unusual braking behaviour needs inspection."],
+        ["\"ABS makes every emergency stop shorter.\"", "Stopping distance depends on surface and conditions. ABS is primarily designed to prevent sustained wheel lock and help maintain control."],
+        ["\"ABS and stability control are the same thing.\"", "They are related but different. ABS manages wheel lock during braking; stability control can selectively brake individual wheels and reduce engine torque to help address a loss of directional stability."]
+      ]}
+    ]},
+    {"id": "faults", "title": "What happens when ABS fails?", "content": [
+      {"p": "In many vehicles, an ABS fault disables the anti-lock function while leaving conventional hydraulic braking available. However, the exact fallback behaviour depends on the vehicle and the fault. Related functions such as traction control or stability control may also be unavailable."},
+      {"p": "Common causes include a damaged wheel-speed sensor or wiring, a problem with the tone ring or magnetic encoder, low system voltage, a fault in the control module, or an issue with the hydraulic modulator."},
+      {"callout": ["Do not ignore a brake warning", "If the red brake warning light is on, the pedal feels abnormal, braking performance changes, or you suspect a hydraulic problem, stop safely and seek professional assistance. An ABS warning light should also be diagnosed promptly."]},
+      {"h3": "What should you do?"},
+      {"ul": ["Check the owner's manual for the meaning of the warning lights.", "Do not assume the car still has ABS just because the brake pedal works.", "Have fault codes and wheel-speed sensor signals checked with suitable diagnostic equipment.", "Have braking components inspected by a qualified technician before relying on the vehicle."]}
+    ]}
+  ],
+  "note": "Educational content only. ABS designs and operating strategies vary by vehicle. This article is not a substitute for the vehicle owner's manual, professional diagnosis or driver training.",
+
+  "sources": [
+    ["NHTSA: Antilock Braking Systems, traffic safety tips", "https://rosap.ntl.bts.gov/view/dot/13731/dot_13731_DS1.pdf"],
+    ["Clemson University CVEL: Antilock braking systems", "https://cecas.clemson.edu/cvel/auto/systems/braking.html"],
+    ["The AA: Anti-lock brakes (ABS)", "https://www.theaa.com/car-care/advice/repairs/anti-lock-brakes"]
+  ]
+}

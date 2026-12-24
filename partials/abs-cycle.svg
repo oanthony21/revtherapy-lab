@@ -1,0 +1,147 @@
+<svg class="dia" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ab-t ab-d">
+ <title id="ab-t">Simplified ABS diagram</title>
+ <desc id="ab-d">A braked wheel with its disc, caliper, toothed tone ring and wheel-speed sensor. The ABS module shows whether it is increasing, holding or reducing brake pressure. A live chart compares car speed, wheel speed and brake pressure: with ABS, pressure saws up and down and the wheel keeps turning; without ABS, the wheel speed drops to zero and the wheel locks.</desc>
+ <defs>
+  <pattern id="gridB" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern>
+  <radialGradient id="glowC" r=".5"><stop offset="0" stop-color="#ff4d2e" stop-opacity=".8"/><stop offset="1" stop-color="#ff4d2e" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="1000" height="560" fill="url(#gridB)"/>
+
+ <!-- brake fluid: pedal → module -->
+ <path class="guide" data-stream='{"n":10,"speed":0.25,"r":4,"colors":["#ff6a4a"],"ops":[0.85],"sizes":[1]}' d="M120,118 H430"/>
+ <g class="part" data-part="pedal" tabindex="0" role="button" aria-label="Brake pedal">
+  <path class="pipe thin" d="M120,118 H430"/><path d="M120,118 H430" fill="none" stroke="#3a1410" stroke-width="8"/>
+  <path d="M40,70 L78,150" stroke="#cfcfcf" stroke-width="8" stroke-linecap="round"/><rect x="58" y="146" width="46" height="14" rx="3" fill="#cfcfcf" transform="rotate(-20 81 153)"/>
+  <rect x="86" y="104" width="40" height="28" rx="4" class="box"/>
+  <text x="30" y="52" class="lbl sm">BRAKE PEDAL</text>
+ </g>
+
+ <!-- module → caliper line (glows with pressure) -->
+ <g class="part" data-part="caliper" tabindex="0" role="button" aria-label="Brake caliper">
+  <path class="pipe thin" d="M450,200 V232 H330 L300,252"/>
+  <path id="abLine" d="M450,200 V232 H330 L300,252" fill="none" stroke="#ff4d2e" stroke-width="7" opacity=".3"/>
+ </g>
+
+ <!-- module -->
+ <g class="part" data-part="module" tabindex="0" role="button" aria-label="ABS module">
+  <rect x="430" y="70" width="200" height="130" rx="8" class="box" stroke="#E03E2D"/>
+  <text x="530" y="58" class="lbl" text-anchor="middle">ABS MODULE</text>
+  <g font-family="Barlow,sans-serif">
+   <rect id="abInc" x="446" y="86" width="168" height="30" rx="4" fill="#262626"/><text x="530" y="108" class="lbl sm" text-anchor="middle" id="abIncT">INCREASE</text>
+   <rect id="abHold" x="446" y="121" width="168" height="30" rx="4" fill="#262626"/><text x="530" y="143" class="lbl sm" text-anchor="middle" id="abHoldT">HOLD</text>
+   <rect id="abRed" x="446" y="156" width="168" height="30" rx="4" fill="#262626"/><text x="530" y="178" class="lbl sm" text-anchor="middle" id="abRedT">REDUCE</text>
+  </g>
+  <text id="abOff" x="530" y="230" class="lbl" text-anchor="middle" style="fill:#E03E2D" opacity="0">ABS OFF</text>
+ </g>
+
+ <!-- road + skid -->
+ <line x1="0" y1="451" x2="620" y2="451" stroke="#555" stroke-width="4"/>
+ <line id="abRoad" x1="0" y1="466" x2="620" y2="466" stroke="#3a3a3a" stroke-width="5" stroke-dasharray="40 30"/>
+ <rect id="abSkid" x="230" y="441" width="0" height="10" fill="#2a2a2a" stroke="#ff7a1a" stroke-width="1.5" opacity="0"/>
+
+ <!-- wheel -->
+ <g class="part" data-part="wheel" tabindex="0" role="button" aria-label="Wheel and tyre">
+  <circle cx="230" cy="310" r="140" fill="#141414" stroke="#3a3a3a" stroke-width="3"/>
+  <g id="abWheel" transform="translate(230 310)">
+   <circle r="140" fill="none" stroke="#202020" stroke-width="22" stroke-dasharray="14 18"/>
+   <circle r="100" fill="#1c1c1c" stroke="#6a6a6a" stroke-width="4"/>
+   <circle r="84" fill="#2e2e2e" stroke="#555" stroke-width="2"/>
+   <path d="M0-84V84M-84 0H84M-59-59L59 59M-59 59L59-59" stroke="#252525" stroke-width="6"/>
+   <circle r="58" fill="none" stroke="#9a9a9a" stroke-width="7" stroke-dasharray="4 5.1"/>
+   <circle r="20" fill="#3a3a3a" stroke="#888" stroke-width="3"/>
+   <circle r="5" cy="-36" fill="#666"/><circle r="5" cx="34" cy="-11" fill="#666"/><circle r="5" cx="21" cy="29" fill="#666"/><circle r="5" cx="-21" cy="29" fill="#666"/><circle r="5" cx="-34" cy="-11" fill="#666"/>
+  </g>
+  <text x="230" y="508" class="lbl" text-anchor="middle">WHEEL</text>
+  <text id="abLock" x="230" y="150" class="lbl" text-anchor="middle" style="fill:#E03E2D" opacity="0">LOCKED</text>
+ </g>
+ <g class="part" data-part="caliper" tabindex="0" role="button" aria-label="Brake caliper">
+  <circle cx="290" cy="250" r="40" fill="url(#glowC)" id="abGlow" opacity="0"/>
+  <path d="M262,226 A84,84 0 0 1 314,262 L300,275 A64,64 0 0 0 274,244 Z" fill="#E03E2D" stroke="#ff8a70" stroke-width="2"/>
+  <text x="330" y="196" class="lbl sm" style="fill:#ff6a4a">CALIPER</text>
+ </g>
+ <g class="part" data-part="sensor" tabindex="0" role="button" aria-label="Wheel-speed sensor">
+  <rect x="262" y="350" width="26" height="40" rx="4" fill="#2a2a2a" stroke="#3d9bff" stroke-width="3" transform="rotate(-45 275 370)"/>
+  <circle id="abLed" cx="275" cy="370" r="6" fill="#3d9bff"/>
+  <path d="M290,385 C340,420 380,300 430,200" fill="none" stroke="#3d9bff" stroke-width="3" stroke-dasharray="6 6"/>
+  <text x="318" y="420" class="lbl sm" style="fill:#62b4ff">SPEED SENSOR</text>
+ </g>
+
+ <!-- chart -->
+ <g class="part" data-part="chart" tabindex="0" role="button" aria-label="Live chart">
+  <rect x="650" y="70" width="330" height="250" fill="#0f0f0f" stroke="#333"/>
+  <line x1="660" y1="300" x2="970" y2="300" stroke="#444" stroke-width="2"/>
+  <path id="abP" d="" fill="#E03E2D" fill-opacity=".22" stroke="#E03E2D" stroke-width="3"/>
+  <polyline id="abV" points="" fill="none" stroke="#f2f2f2" stroke-width="3" stroke-dasharray="8 6"/>
+  <polyline id="abW" points="" fill="none" stroke="#3d9bff" stroke-width="4"/>
+  <text x="650" y="58" class="lbl sm opt">LIVE</text>
+  <text x="660" y="350" class="lbl xs opt" style="fill:#f2f2f2">— — CAR SPEED</text>
+  <text x="660" y="378" class="lbl xs opt" style="fill:#62b4ff">━ WHEEL SPEED</text>
+  <text x="660" y="406" class="lbl xs opt" style="fill:#ff6a4a">▇ BRAKE PRESSURE</text>
+ </g>
+ <g class="part" data-part="steer" tabindex="0" role="button" aria-label="Steering">
+  <rect x="650" y="440" width="330" height="80" rx="6" class="box"/>
+  <text x="670" y="474" class="lbl sm">STEERING</text>
+  <text id="abSteer" x="670" y="506" class="lbl" style="fill:#59d38c">AVAILABLE</text>
+ </g>
+ <g class="particles"></g>
+ <text x="985" y="548" class="tag" text-anchor="end">SIMPLIFIED · SLOW MOTION · NOT REAL DATA</text>
+ <script>
+ (function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var S, X0 = 662, X1 = 968, Y0 = 298, H = 210, T = 14;
+  function reset(abs) { S = { t: 0, s: 0, p: 0, mode: 'inc', abs: abs, a: 0, road: 0, skid: 0, V: [], W: [], P: [] }; }
+  reset(true);
+  function y(v) { return (Y0 - v * H).toFixed(1); }
+  function x(t) { return (X0 + (X1 - X0) * Math.min(t, T) / T).toFixed(1); }
+  var lights = { inc: ['abInc', '#f2f2f2', '#0d0d0d'], hold: ['abHold', '#f0b429', '#0d0d0d'], red: ['abRed', '#3d9bff', '#0d0d0d'] };
+  function paint(v, w) {
+   $('abWheel').setAttribute('transform', 'translate(230 310) rotate(' + S.a.toFixed(1) + ')');
+   $('abRoad').setAttribute('stroke-dashoffset', S.road.toFixed(1));
+   var locked = S.s > 0.97;
+   $('abLock').setAttribute('opacity', locked ? 1 : 0);
+   $('abSkid').setAttribute('opacity', S.skid > 1 ? 1 : 0);
+   $('abSkid').setAttribute('x', (230 - S.skid).toFixed(1)); $('abSkid').setAttribute('width', S.skid.toFixed(1));
+   $('abLine').setAttribute('opacity', (0.15 + 0.85 * S.p).toFixed(2));
+   $('abGlow').setAttribute('opacity', (S.p * 0.9).toFixed(2));
+   var teeth = (S.a / 9.1) % 2;
+   $('abLed').setAttribute('opacity', w > 0.02 ? (teeth < 1 ? 1 : 0.25) : 0.25);
+   Object.keys(lights).forEach(function (k) {
+    var on = S.abs && S.t > 0.4 && S.mode === k;
+    $(lights[k][0]).setAttribute('fill', on ? lights[k][1] : '#262626');
+    $(lights[k][0] + 'T').style.fill = on ? lights[k][2] : '#7a7a7a';
+   });
+   $('abOff').setAttribute('opacity', S.abs ? 0 : 1);
+   var st = $('abSteer'); st.textContent = locked ? 'LARGELY LOST' : 'AVAILABLE'; st.style.fill = locked ? '#E03E2D' : '#59d38c';
+   $('abV').setAttribute('points', S.V.join(' ')); $('abW').setAttribute('points', S.W.join(' '));
+   $('abP').setAttribute('d', S.P.length ? 'M' + X0 + ',' + Y0 + ' L' + S.P.join(' L') + ' L' + x(S.t) + ',' + Y0 + 'Z' : '');
+  }
+  window.labHook = {
+   step: function (st) { if (st.run) reset(st.run === 'abs'); },
+   tick: function (dt) {
+    var steps = Math.max(1, Math.round(dt / (1 / 120))), h = dt / steps, v = 1, w = 1;
+    for (var i = 0; i < steps; i++) {
+     if (S.t < T) S.t += h;
+     v = Math.max(0.08, 1 - 0.065 * S.t);
+     if (S.t > 0.4) {
+      if (S.abs) {
+       if (S.mode === 'inc') { S.p = Math.min(1, S.p + 0.8 * h); if (S.s > 0.2) S.mode = 'red'; }
+       else if (S.mode === 'red') { S.p = Math.max(0, S.p - 2 * h); if (S.p < 0.5) S.mode = 'hold'; }
+       else if (S.s < 0.05) S.mode = 'inc';
+      } else S.p = Math.min(1, S.p + 1.2 * h);
+     }
+     S.s = Math.max(0, Math.min(1, S.s + 4 * (S.p - 0.6) * h));
+     w = v * (1 - S.s);
+     S.a = (S.a + w * 300 * h) % 360;
+     S.road = (S.road + v * 160 * h) % 70;
+     if (S.s > 0.97 && S.t < T) S.skid = Math.min(220, S.skid + v * 70 * h);
+    }
+    if (dt > 0 && S.t <= T) {
+     var last = S.V.length ? S.V[S.V.length - 1].split(',')[0] : null, xx = x(S.t);
+     if (xx !== last) { S.V.push(xx + ',' + y(v)); S.W.push(xx + ',' + y(w)); S.P.push(xx + ',' + y(S.p * 0.9)); }
+    }
+    paint(v, w);
+   }
+  };
+ })();
+ </script>
+</svg>
