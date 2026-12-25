@@ -1,0 +1,26 @@
+<div class="trio">
+<svg class="dia" viewBox="0 0 300 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Front-wheel drive: the differential sits in the transaxle at the front, between the front wheels.">
+ <text x="20" y="40" class="lbl">FWD</text><text x="20" y="66" class="lbl xs">Diff inside the transaxle</text>
+ <rect x="95" y="90" width="110" height="220" rx="30" fill="#1c1c1c" stroke="#777" stroke-width="3"/>
+ <rect x="70" y="115" width="26" height="50" rx="6" fill="#cfcfcf"/><rect x="204" y="115" width="26" height="50" rx="6" fill="#cfcfcf"/><rect x="70" y="240" width="26" height="50" rx="6" fill="#555"/><rect x="204" y="240" width="26" height="50" rx="6" fill="#555"/>
+ <line x1="96" y1="140" x2="204" y2="140" stroke="#cfcfcf" stroke-width="6"/><circle cx="150" cy="140" r="17" fill="#3a1410" stroke="#E03E2D" stroke-width="4"/>
+ <text x="150" y="322" class="lbl xs" text-anchor="middle">FRONT ↑ · 1 diff</text>
+</svg>
+<svg class="dia" viewBox="0 0 300 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rear-wheel drive: a propeller shaft runs back to the differential on the rear axle.">
+ <text x="20" y="40" class="lbl">RWD</text><text x="20" y="66" class="lbl xs">Diff on the rear axle</text>
+ <rect x="95" y="90" width="110" height="220" rx="30" fill="#1c1c1c" stroke="#777" stroke-width="3"/>
+ <rect x="70" y="115" width="26" height="50" rx="6" fill="#555"/><rect x="204" y="115" width="26" height="50" rx="6" fill="#555"/><rect x="70" y="240" width="26" height="50" rx="6" fill="#cfcfcf"/><rect x="204" y="240" width="26" height="50" rx="6" fill="#cfcfcf"/>
+ <line x1="150" y1="130" x2="150" y2="265" stroke="#cfcfcf" stroke-width="6"/>
+ <line x1="96" y1="265" x2="204" y2="265" stroke="#cfcfcf" stroke-width="6"/><circle cx="150" cy="265" r="17" fill="#3a1410" stroke="#E03E2D" stroke-width="4"/>
+ <text x="150" y="322" class="lbl xs" text-anchor="middle">FRONT ↑ · 1 diff</text>
+</svg>
+<svg class="dia" viewBox="0 0 300 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="All-wheel drive: front and rear differentials, plus a centre differential or a clutch coupling between the axles, depending on the car.">
+ <text x="20" y="40" class="lbl">AWD</text><text x="20" y="66" class="lbl xs">Front + rear + centre / coupling</text>
+ <rect x="95" y="90" width="110" height="220" rx="30" fill="#1c1c1c" stroke="#777" stroke-width="3"/>
+ <rect x="70" y="115" width="26" height="50" rx="6" fill="#cfcfcf"/><rect x="204" y="115" width="26" height="50" rx="6" fill="#cfcfcf"/><rect x="70" y="240" width="26" height="50" rx="6" fill="#cfcfcf"/><rect x="204" y="240" width="26" height="50" rx="6" fill="#cfcfcf"/>
+ <line x1="96" y1="140" x2="204" y2="140" stroke="#cfcfcf" stroke-width="6"/><line x1="96" y1="265" x2="204" y2="265" stroke="#cfcfcf" stroke-width="6"/><line x1="150" y1="140" x2="150" y2="265" stroke="#cfcfcf" stroke-width="6"/>
+ <circle cx="150" cy="140" r="15" fill="#3a1410" stroke="#E03E2D" stroke-width="4"/><circle cx="150" cy="265" r="15" fill="#3a1410" stroke="#E03E2D" stroke-width="4"/>
+ <rect x="136" y="188" width="28" height="28" rx="4" fill="#3a2a10" stroke="#f0b429" stroke-width="4"/>
+ <text x="150" y="322" class="lbl xs" text-anchor="middle">FRONT ↑ · hardware varies</text>
+</svg>
+</div>

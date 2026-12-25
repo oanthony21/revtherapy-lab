@@ -1,0 +1,10 @@
+<svg class="dia fig" viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seen from above, a car turning left: the outside wheel follows a longer arc than the inside wheel in the same time, so it must turn faster.">
+ <defs><pattern id="gC" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern></defs>
+ <rect width="900" height="420" fill="url(#gC)"/>
+ <circle cx="120" cy="400" r="8" fill="#555"/><text x="134" y="396" class="lbl xs" style="fill:#8a8a8a">TURN CENTRE</text>
+ <path d="M300,400 A180,180 0 0 0 120,220" fill="none" stroke="#3d9bff" stroke-width="7" stroke-dasharray="14 9"/>
+ <path d="M440,400 A320,320 0 0 0 120,80" fill="none" stroke="#ff7a1a" stroke-width="7" stroke-dasharray="14 9"/>
+ <g transform="translate(370 352)"><rect x="-62" y="-58" width="124" height="116" rx="22" fill="#222" stroke="#9a9a9a" stroke-width="3"/><rect x="-80" y="-48" width="20" height="38" rx="5" fill="#cfcfcf"/><rect x="60" y="-48" width="20" height="38" rx="5" fill="#cfcfcf"/><rect x="-80" y="14" width="20" height="38" rx="5" fill="#cfcfcf"/><rect x="60" y="14" width="20" height="38" rx="5" fill="#cfcfcf"/></g>
+ <text x="520" y="120" class="lbl" style="fill:#ff7a1a">OUTSIDE WHEEL</text><text x="520" y="152" class="lbl xs">Longer path · must turn faster</text>
+ <text x="520" y="230" class="lbl" style="fill:#62b4ff">INSIDE WHEEL</text><text x="520" y="262" class="lbl xs">Shorter path · turns slower</text>
+</svg>

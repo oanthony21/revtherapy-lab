@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Does a Differential Work? Open vs Limited-Slip Explained | Rev.Therapy Garage Lab</title>
+<meta name="description" content="How a car differential works: why the driven wheels need different speeds in a corner, what the spider gears do, why an open diff struggles on ice, and how limited-slip, locking and electronic diffs differ. With a live animated diagram.">
+<link rel="canonical" href="https://lab.revtherapy.co/how-does-a-differential-work/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Does a Differential Work? Open vs Limited-Slip Explained | Rev.Therapy Garage Lab">
+<meta property="og:description" content="How a car differential works: why the driven wheels need different speeds in a corner, what the spider gears do, why an open diff struggles on ice, and how limited-slip, locking and electronic diffs differ. With a live animated diagram.">
+<meta property="og:url" content="https://lab.revtherapy.co/how-does-a-differential-work/">
+<meta property="og:image" content="https://lab.revtherapy.co/img/how-does-a-differential-work/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0d0d'/%3E%3Ctext x='16' y='24' font-family='Arial' font-weight='900' font-style='italic' font-size='22' fill='%23E03E2D' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="1e17a963-95de-4431-a020-7de53ec30127"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How Does a Differential Work?", "description": "How a car differential works: why the driven wheels need different speeds in a corner, what the spider gears do, why an open diff struggles on ice, and how limited-slip, locking and electronic diffs differ. With a live animated diagram.", "image": "https://lab.revtherapy.co/img/how-does-a-differential-work/share.png", "url": "https://lab.revtherapy.co/how-does-a-differential-work/", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Rev.Therapy", "url": "https://www.revtherapy.co"}, "publisher": {"@type": "Organization", "name": "Rev.Therapy", "url": "https://www.revtherapy.co"}, "articleSection": "How It Works", "timeRequired": "PT10M"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Garage Lab", "item": "https://lab.revtherapy.co/"}, {"@type": "ListItem", "position": 2, "name": "How It Works", "item": "https://lab.revtherapy.co/#how-it-works"}, {"@type": "ListItem", "position": 3, "name": "How Does a Differential Work?", "item": "https://lab.revtherapy.co/how-does-a-differential-work/"}]}</script>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="https://www.revtherapy.co"><span class="r">R</span><span class="n it">REV.<b>THERAPY</b></span></a>
+ <button class="burger" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">&#9776;</button>
+ <div class="links">
+  <a href="https://cars.revtherapy.co">Car Vault</a>
+  <a class="on" href="/">Garage Lab</a>
+  <a href="https://games.revtherapy.co">Games</a>
+  <a href="https://walls.revtherapy.co">Wallpapers</a>
+  <a href="https://www.instagram.com/rev.therapy">Videos</a>
+  <a href="https://www.revtherapy.co/blog-index">Blog</a>
+  <a href="https://www.revtherapy.co/gear">Gear</a>
+ </div>
+</div></nav>
+<header class="lhero">
+ <div class="wrap">
+  <div class="crumb"><a href="/">Garage Lab</a> &nbsp;&rsaquo;&nbsp; <a href="/#how-it-works">How It Works</a></div>
+  <div class="kicker">Ring gear. Spider gears. Axle shafts.</div>
+  <h1 class="it">How Does a Differential Work?</h1>
+  <p class="stand">The clever gear mechanism that lets your driven wheels turn at different speeds, especially when you take a corner.</p>
+  <div class="meta"><span class="pill"><span class="it">How It Works</span></span><span>10 min read</span><span>Reviewed 25 Dec 2026</span></div>
+ </div>
+</header>
+
+<main>
+ <div class="wide">
+<figure class="lab-anim" aria-label="Animated diagram">
+<svg class="dia" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="df-t df-d">
+ <title id="df-t">Simplified differential, seen from above</title>
+ <desc id="df-d">The driveshaft turns a pinion and ring gear fixed to the differential carrier. Inside, two spider gears mesh with two side gears, each splined to an axle and a wheel. Bars show each wheel's speed and drive. Driving straight, both wheels match and the spider gears don't spin. Cornering, the outside wheel turns faster and the spider gears spin. With one wheel on ice, an open differential lets that wheel spin and both wheels get little drive; a limited-slip differential sends more drive to the wheel with grip.</desc>
+ <defs><pattern id="gridD" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern></defs>
+ <rect width="1000" height="560" fill="url(#gridD)"/>
+
+ <!-- road inset -->
+ <g class="part" data-part="road" tabindex="0" role="button" aria-label="The road">
+  <rect x="20" y="20" width="280" height="170" rx="6" class="box"/>
+  <text x="36" y="50" class="lbl sm">THE ROAD</text>
+  <g id="dfStraight"><path d="M110,175 V70" stroke="#cfcfcf" stroke-width="5" stroke-dasharray="10 7"/><path d="M200,175 V70" stroke="#cfcfcf" stroke-width="5" stroke-dasharray="10 7"/></g>
+  <g id="dfTurn" opacity="0"><path d="M120,175 C120,120 100,95 50,90" fill="none" stroke="#3d9bff" stroke-width="5" stroke-dasharray="10 7"/><path d="M210,175 C210,95 170,62 50,58" fill="none" stroke="#ff7a1a" stroke-width="5" stroke-dasharray="10 7"/><text x="222" y="120" class="lbl xs" style="fill:#ff7a1a">LONGER</text></g>
+  <rect x="150" y="120" width="10" height="30" rx="3" fill="#E03E2D"/>
+  <text id="dfIceT" x="160" y="182" class="lbl xs opt" text-anchor="middle" style="fill:#bfe9ff" opacity="0">ICE UNDER LEFT WHEEL</text>
+ </g>
+
+ <!-- ice -->
+ <rect id="dfIce" x="56" y="200" width="112" height="200" rx="10" fill="#bfe9ff" opacity="0"/>
+
+ <!-- wheels -->
+ <g class="part" data-part="wheels" tabindex="0" role="button" aria-label="Wheels and axles">
+  <rect x="84" y="225" width="56" height="150" rx="12" fill="#151515" stroke="#9a9a9a" stroke-width="3"/>
+  <line id="dfTreadL" x1="112" y1="229" x2="112" y2="371" stroke="#3a3a3a" stroke-width="44" stroke-dasharray="7 9"/>
+  <rect x="860" y="225" width="56" height="150" rx="12" fill="#151515" stroke="#9a9a9a" stroke-width="3"/>
+  <line id="dfTreadR" x1="888" y1="229" x2="888" y2="371" stroke="#3a3a3a" stroke-width="44" stroke-dasharray="7 9"/>
+  <line x1="140" y1="300" x2="440" y2="300" stroke="#6a6a6a" stroke-width="16"/>
+  <line id="dfAxL" x1="140" y1="300" x2="440" y2="300" stroke="#2a2a2a" stroke-width="8" stroke-dasharray="6 14"/>
+  <line x1="570" y1="300" x2="860" y2="300" stroke="#6a6a6a" stroke-width="16"/>
+  <line id="dfAxR" x1="570" y1="300" x2="860" y2="300" stroke="#2a2a2a" stroke-width="8" stroke-dasharray="6 14"/>
+  <text x="112" y="212" class="lbl sm" text-anchor="middle">LEFT</text>
+  <text x="888" y="212" class="lbl sm" text-anchor="middle">RIGHT</text>
+ </g>
+
+ <!-- driveshaft + pinion -->
+ <g class="part" data-part="input" tabindex="0" role="button" aria-label="Driveshaft and pinion">
+  <line x1="640" y1="24" x2="640" y2="196" stroke="#cfcfcf" stroke-width="16"/>
+  <line id="dfShaft" x1="640" y1="24" x2="640" y2="196" stroke="#0d0d0d" stroke-width="16" stroke-dasharray="5 13"/>
+  <path d="M622,190 H658 L650,222 H630 Z" fill="#cfcfcf"/>
+  <text x="662" y="56" class="lbl sm">DRIVESHAFT IN</text>
+ </g>
+
+ <!-- carrier + ring gear -->
+ <g class="part" data-part="ring" tabindex="0" role="button" aria-label="Ring gear and carrier">
+  <rect x="410" y="205" width="190" height="190" rx="12" fill="#161616" stroke="#E03E2D" stroke-width="3"/>
+  <rect x="600" y="196" width="22" height="208" rx="4" fill="#3a1410" stroke="#E03E2D" stroke-width="2"/>
+  <line id="dfRing" x1="611" y1="198" x2="611" y2="402" stroke="#ff8a70" stroke-width="14" stroke-dasharray="4 6"/>
+  <text x="505" y="430" class="lbl sm" text-anchor="middle" id="dfType">OPEN DIFFERENTIAL</text>
+ </g>
+ <g id="dfClutch" opacity="0">
+  <path d="M418 250v100M424 250v100M430 250v100M580 250v100M586 250v100M592 250v100" stroke="#f0b429" stroke-width="3"/>
+ </g>
+
+ <!-- side gears -->
+ <g class="part" data-part="side" tabindex="0" role="button" aria-label="Side gears">
+  <path d="M436,240 L470,258 V342 L436,360 Z" fill="#2e2e2e" stroke="#9a9a9a" stroke-width="2"/>
+  <line id="dfSideL" x1="466" y1="260" x2="466" y2="340" stroke="#9cc8ff" stroke-width="7" stroke-dasharray="4 6"/>
+  <path d="M574,240 L540,258 V342 L574,360 Z" fill="#2e2e2e" stroke="#9a9a9a" stroke-width="2"/>
+  <line id="dfSideR" x1="544" y1="260" x2="544" y2="340" stroke="#9cc8ff" stroke-width="7" stroke-dasharray="4 6"/>
+ </g>
+ <!-- spider gears -->
+ <g class="part" data-part="spider" tabindex="0" role="button" aria-label="Spider gears">
+  <path d="M478,232 H532 L522,262 H488 Z" fill="#3a3a3a" stroke="#cfcfcf" stroke-width="2"/>
+  <line id="dfSpT" x1="490" y1="258" x2="520" y2="258" stroke="#f0b429" stroke-width="7" stroke-dasharray="4 5"/>
+  <path d="M478,368 H532 L522,338 H488 Z" fill="#3a3a3a" stroke="#cfcfcf" stroke-width="2"/>
+  <line id="dfSpB" x1="490" y1="342" x2="520" y2="342" stroke="#f0b429" stroke-width="7" stroke-dasharray="4 5"/>
+  <line x1="505" y1="262" x2="505" y2="338" stroke="#555" stroke-width="5"/>
+ </g>
+
+ <!-- readouts -->
+ <g class="part" data-part="bars" tabindex="0" role="button" aria-label="Speed and drive bars">
+  <rect x="20" y="452" width="440" height="96" rx="6" class="box"/>
+  <text x="36" y="480" class="lbl xs">SPEED</text><rect x="180" y="466" width="260" height="16" fill="#262626"/><rect id="dfSL" x="180" y="466" width="130" height="16" fill="#3d9bff"/>
+  <text x="36" y="524" class="lbl xs">DRIVE</text><rect x="180" y="510" width="260" height="16" fill="#262626"/><rect id="dfTL" x="180" y="510" width="130" height="16" fill="#E03E2D"/>
+  <rect x="540" y="452" width="440" height="96" rx="6" class="box"/>
+  <text x="556" y="480" class="lbl xs">SPEED</text><rect x="700" y="466" width="260" height="16" fill="#262626"/><rect id="dfSR" x="700" y="466" width="130" height="16" fill="#3d9bff"/>
+  <text x="556" y="524" class="lbl xs">DRIVE</text><rect x="700" y="510" width="260" height="16" fill="#262626"/><rect id="dfTR" x="700" y="510" width="130" height="16" fill="#E03E2D"/>
+ </g>
+ <text x="985" y="40" class="tag" text-anchor="end">SIMPLIFIED · SEEN FROM ABOVE</text>
+ <script>
+ (function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var keys = ['l', 'r', 'tl', 'tr', 'ice', 'lsd', 'turn'];
+  var C = { l: 1, r: 1, tl: 0.5, tr: 0.5, ice: 0, lsd: 0, turn: 0 }, T = {}, P = { c: 0, l: 0, r: 0, s: 0 };
+  keys.forEach(function (k) { T[k] = C[k]; });
+  function off(id, v, per) { $(id).setAttribute('stroke-dashoffset', (((v % per) + per) % per).toFixed(1)); }
+  window.labHook = {
+   step: function (st) { var d = st.diff || {}; keys.forEach(function (k) { if (k in d) T[k] = d[k]; }); },
+   tick: function (dt) {
+    var k = Math.min(1, dt / 0.45);
+    keys.forEach(function (n) { C[n] += (T[n] - C[n]) * k; });
+    var c = (C.l + C.r) / 2;
+    P.c += c * dt; P.l += C.l * dt; P.r += C.r * dt; P.s += (C.r - C.l) * dt;
+    off('dfShaft', -P.c * 70, 18); off('dfRing', -P.c * 60, 10);
+    off('dfSideL', -P.l * 60, 10); off('dfSideR', -P.r * 60, 10);
+    off('dfAxL', -P.l * 80, 20); off('dfAxR', -P.r * 80, 20);
+    off('dfTreadL', -P.l * 90, 16); off('dfTreadR', -P.r * 90, 16);
+    off('dfSpT', P.s * 70, 9); off('dfSpB', -P.s * 70, 9);
+    $('dfSL').setAttribute('width', Math.min(260, C.l / 2 * 260).toFixed(1));
+    $('dfSR').setAttribute('width', Math.min(260, C.r / 2 * 260).toFixed(1));
+    $('dfTL').setAttribute('width', (C.tl * 260).toFixed(1));
+    $('dfTR').setAttribute('width', (C.tr * 260).toFixed(1));
+    $('dfIce').setAttribute('opacity', (C.ice * 0.28).toFixed(2));
+    $('dfIceT').setAttribute('opacity', C.ice.toFixed(2));
+    $('dfClutch').setAttribute('opacity', C.lsd.toFixed(2));
+    $('dfStraight').setAttribute('opacity', (1 - C.turn).toFixed(2));
+    $('dfTurn').setAttribute('opacity', C.turn.toFixed(2));
+    $('dfType').textContent = T.lsd > 0.5 ? 'LIMITED-SLIP (CLUTCH)' : 'OPEN DIFFERENTIAL';
+    $('dfType').style.fill = T.lsd > 0.5 ? '#f0b429' : '';
+   }
+  };
+ })();
+ </script>
+</svg>
+
+<script type="application/json">{"steps": [{"text": "Driving straight: both wheels turn at the same speed. The spider gears ride round with the carrier but <b>don't spin on their own axes.</b>", "parts": ["input", "ring", "spider", "wheels"], "diff": {"l": 1, "r": 1, "tl": 0.5, "tr": 0.5, "ice": 0, "lsd": 0, "turn": 0}, "ms": 4200}, {"text": "Turning left: the outside (right) wheel has farther to go, so it must turn faster than the inside one.", "parts": ["road", "wheels", "bars"], "diff": {"l": 0.72, "r": 1.28, "turn": 1}, "ms": 4000}, {"text": "The <b>spider gears now spin</b> on their own axes, letting one side gear speed up while the other slows down.", "parts": ["spider", "side"], "ms": 4000}, {"text": "Open diff, one wheel on ice: that wheel spins, and because an open diff splits drive roughly evenly, <b>the wheel with grip gets very little too.</b>", "parts": ["wheels", "bars", "road"], "diff": {"l": 1.85, "r": 0.15, "tl": 0.1, "tr": 0.1, "ice": 1, "lsd": 0, "turn": 0}, "ms": 5200}, {"text": "A limited-slip diff resists that speed difference, so <i>more drive reaches the wheel with grip.</i>", "parts": ["ring", "bars", "wheels"], "diff": {"l": 1.12, "r": 0.88, "tl": 0.14, "tr": 0.62, "ice": 1, "lsd": 1}, "ms": 5200}], "parts": {"input": ["Driveshaft and pinion", "The driveshaft (propeller shaft) turns a small pinion gear, which drives the much larger ring gear. Their ratio is part of the final-drive ratio."], "ring": ["Ring gear and carrier", "The ring gear is bolted to the differential carrier, so the whole carrier turns with it, carrying the spider gears around. In the last step, clutch plates (yellow) show a clutch-type limited-slip diff."], "spider": ["Spider gears", "Small bevel gears that mesh with both side gears. They orbit with the carrier and only spin on their own axes when the two wheels need different speeds."], "side": ["Side gears", "Each side gear is splined to one axle shaft. They can turn at different speeds while both stay driven through the spider gears."], "wheels": ["Axles and wheels", "Seen from above. The tread moving shows how fast each wheel turns. A wheel on ice can spin quickly while the car hardly moves."], "bars": ["Speed and drive bars", "Simplified, not real data. Speed is how fast each wheel turns; drive is how much torque reaches it. An open diff keeps the drive roughly equal, so the low-grip wheel limits both."], "road": ["The road", "Straight, turning left, or with ice under the left wheel. In a turn the outside wheel follows the longer path."]}}</script>
+<div class="ctrl">
+ <button class="play" aria-label="Pause animation"></button>
+ <div class="cap" aria-live="polite"><span class="cap-num"></span><span class="cap-text"></span></div>
+ 
+ <div class="dots" role="group" aria-label="Animation steps"><button class="dot" aria-label="Step 1">1</button><button class="dot" aria-label="Step 2">2</button><button class="dot" aria-label="Step 3">3</button><button class="dot" aria-label="Step 4">4</button><button class="dot" aria-label="Step 5">5</button></div>
+</div>
+<div class="legend"><span><i class="c-in"></i>Wheel speed</span><span><i class="c-en"></i>Drive (torque)</span><span><i class="c-yel"></i>Spider gears / LSD clutches</span><span class="lg-note">Simplified schematic &middot; layouts vary</span></div>
+<div class="chips"><span>Tap a part</span><button class="chip" data-part="input" aria-pressed="false"><i class="c-sh"></i>Driveshaft and pinion</button><button class="chip" data-part="ring" aria-pressed="false"><i class="c-en"></i>Ring gear and carrier</button><button class="chip" data-part="spider" aria-pressed="false"><i class="c-yel"></i>Spider gears</button><button class="chip" data-part="side" aria-pressed="false"><i class="c-in"></i>Side gears</button><button class="chip" data-part="wheels" aria-pressed="false"><i class="c-sh"></i>Axles and wheels</button><button class="chip" data-part="bars" aria-pressed="false"><i class="c-en"></i>Speed and drive bars</button><button class="chip" data-part="road" aria-pressed="false"><i class="c-air"></i>The road</button></div>
+<div class="part-info" hidden><b></b><p></p></div>
+</figure>
+ </div>
+ 
+ <div class="art">
+  <div class="qa"><h2 class="it">Quick answer</h2><p>A differential lets the driven wheels turn at different speeds without losing their connection to the drivetrain. That&#x27;s essential every time a car turns. Open differentials do the job smoothly; limited-slip, locking and electronically controlled designs add ways to manage traction when grip is uneven. <b>Its job is to allow different wheel speeds. Better traction is a separate ability that depends on the design.</b></p></div>
+  <nav class="toc" aria-label="In this article"><span>In this article</span><a href="#basics">What is a differential?</a><a href="#cornering">Why cars need one</a><a href="#components">Inside the unit</a><a href="#straight">Driving straight</a><a href="#corner-action">In a corner</a><a href="#open-limit">Open diff limits</a><a href="#types">Differential types</a><a href="#awd">FWD and AWD</a><a href="#myths">Common myths</a><a href="#maintenance">Maintenance</a></nav>
+  <section class="sec" id="basics"><h2 class="it">First, what is a differential?</h2><p class="lede">A differential is a gear assembly in the drivetrain that transfers torque to the driven wheels while allowing them to rotate at different speeds.</p><p>That difference in wheel speed matters most when a car turns. The outside wheel follows a wider arc than the inside wheel, so it has farther to travel during the same corner. If both driven wheels were forced to rotate at exactly the same speed, one tyre would need to scrub or slip to make up the difference.</p><p>The differential solves this with gears that let the two axle shafts rotate at different speeds while remaining mechanically connected to the engine or electric drive unit.</p><p class="note"><b>The key idea:</b> A conventional open differential allows the left and right driven wheels to turn at different speeds. It does not force them to rotate together.</p><p>Differentials are used in many rear-wheel-drive, front-wheel-drive and all-wheel-drive vehicles. Their exact location and design depend on the drivetrain layout.</p></section><section class="sec" id="cornering"><h2 class="it">Why do cars need one?</h2><p>Picture a car turning left. The left wheel is on the inside of the corner and follows a shorter path. The right wheel is on the outside and follows a longer path. Both wheels cover their paths at the same time, so the outside wheel must rotate faster.</p><figure class="sfig"><svg class="dia fig" viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seen from above, a car turning left: the outside wheel follows a longer arc than the inside wheel in the same time, so it must turn faster.">
+ <defs><pattern id="gC" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern></defs>
+ <rect width="900" height="420" fill="url(#gC)"/>
+ <circle cx="120" cy="400" r="8" fill="#555"/><text x="134" y="396" class="lbl xs" style="fill:#8a8a8a">TURN CENTRE</text>
+ <path d="M300,400 A180,180 0 0 0 120,220" fill="none" stroke="#3d9bff" stroke-width="7" stroke-dasharray="14 9"/>
+ <path d="M440,400 A320,320 0 0 0 120,80" fill="none" stroke="#ff7a1a" stroke-width="7" stroke-dasharray="14 9"/>
+ <g transform="translate(370 352)"><rect x="-62" y="-58" width="124" height="116" rx="22" fill="#222" stroke="#9a9a9a" stroke-width="3"/><rect x="-80" y="-48" width="20" height="38" rx="5" fill="#cfcfcf"/><rect x="60" y="-48" width="20" height="38" rx="5" fill="#cfcfcf"/><rect x="-80" y="14" width="20" height="38" rx="5" fill="#cfcfcf"/><rect x="60" y="14" width="20" height="38" rx="5" fill="#cfcfcf"/></g>
+ <text x="520" y="120" class="lbl" style="fill:#ff7a1a">OUTSIDE WHEEL</text><text x="520" y="152" class="lbl xs">Longer path · must turn faster</text>
+ <text x="520" y="230" class="lbl" style="fill:#62b4ff">INSIDE WHEEL</text><text x="520" y="262" class="lbl xs">Shorter path · turns slower</text>
+</svg>
+<figcaption>Simplified top-down illustration. In a turn, the outside driven wheel travels farther and therefore needs to rotate faster.</figcaption></figure><p>Without a differential, a solid connection between the two driven wheels would make cornering less smooth and increase tyre scrub and drivetrain stress. The tyres would be forced to slip to accommodate the different path lengths.</p><p>The differential lets this happen mechanically, without the driver having to control each wheel independently.</p></section><section class="sec" id="components"><h2 class="it">Inside a basic open differential</h2><p>A conventional open differential uses a compact arrangement of gears housed inside a casing. In a typical rear differential, the driveshaft turns a pinion gear, which drives a larger ring gear attached to the differential carrier.</p><div class="comps"><div class="box comp in"><small class="ctag">01</small><h3>Pinion gear</h3><p>Receives rotation from the driveshaft and drives the ring gear. The gear ratio between them contributes to the final-drive ratio.</p></div><div class="box comp in"><small class="ctag">02</small><h3>Ring gear &amp; carrier</h3><p>The ring gear turns the differential carrier. The carrier contains and supports the internal differential gears.</p></div><div class="box comp in"><small class="ctag">03</small><h3>Side gears</h3><p>Each side gear is splined to an axle shaft, connecting the differential to one driven wheel.</p></div><div class="box comp in"><small class="ctag">04</small><h3>Spider / pinion gears</h3><p>Small bevel gears mesh with both side gears. They allow the side gears to rotate at different speeds when needed.</p></div></div><p>When the car drives straight with similar grip at both wheels, the carrier rotates and the internal gears travel with it. The spider gears do not need to spin significantly on their own axes. Both side gears turn at the same speed.</p><p>When the wheels need different speeds, the spider gears rotate on their own axes as they orbit with the carrier. That motion allows one side gear to speed up relative to the other.</p></section><section class="sec" id="straight"><h2 class="it">What happens when driving straight?</h2><p>On a straight road, assuming similar tyre sizes and conditions, the left and right driven wheels generally need to rotate at the same speed. The differential still transfers torque, but its internal spider gears have little or no relative rotation on their own axes.</p><p class="note"><b>Think of it this way:</b> The differential is always part of the power path, but its gears only need to differentiate wheel speeds when the two sides require different rotation rates.</p><p>Small differences can still occur because of tyre wear, pressure, road conditions or vehicle dynamics. The differential accommodates speed differences rather than demanding perfect equality.</p></section><section class="sec" id="corner-action"><h2 class="it">What changes in a corner?</h2><ol class="steps"><li><b>The outside wheel travels farther</b>Because it follows a wider arc, the outside tyre needs to cover more distance during the turn.</li><li><b>The spider gears begin to rotate</b>As the carrier turns, the internal bevel gears rotate on their own axes to accommodate the speed difference between the side gears.</li><li><b>One axle speeds up relative to the other</b>The outside side gear and axle can rotate faster while the inside side gear rotates more slowly. Both remain driven through the gearset.</li><li><b>The tyres follow their paths</b>The car can complete the corner without forcing the driven tyres to scrub simply because their paths have different lengths.</li></ol><p>For a symmetrical open differential, the average of the two axle-shaft speeds is tied to the carrier speed. If one wheel turns faster, the other turns correspondingly slower relative to that average.</p></section><section class="sec" id="open-limit"><h2 class="it">The weakness of an open differential</h2><p>An open differential is excellent at allowing different wheel speeds, but it has a traction limitation: in the idealised case, it delivers similar torque to each axle shaft. The maximum usable torque at both wheels is therefore constrained by the wheel with less grip.</p><p>Imagine one driven wheel is on dry asphalt and the other is on a patch of ice. The icy wheel can only support a small amount of torque before it spins. The open differential cannot simply send all the available torque to the high-grip wheel. The low-grip side limits the torque that can be transmitted through the pair.</p><p>This is why a powerful rear-wheel-drive car with an open differential can struggle to put its power down when one rear tyre loses traction. The wheel with less grip may spin while the other wheel contributes less drive than expected.</p><p class="note"><b>Important distinction:</b> An open differential does not send all the engine&#x27;s power to the spinning wheel in every real-world situation. The simplified point is that the low-grip side limits the torque the open differential can transmit to both sides.</p></section><section class="sec" id="types"><h2 class="it">Different types of differential</h2><p>Not all differentials behave the same way. Manufacturers use different designs depending on performance goals, vehicle layout, cost and intended use.</p><h3 class="it sub3">Open differential</h3><p>The basic design described above. It allows wheel-speed differences smoothly and cheaply, but can struggle to deliver useful drive when one wheel has very little grip.</p><h3 class="it sub3">Clutch-type limited-slip differential (LSD)</h3><p>A clutch-type LSD uses friction plates to resist excessive speed differences between the axle shafts. When one wheel starts to spin faster than the other, the clutch pack can transfer more torque to the wheel with better traction. The amount of locking action depends on the design and preload.</p><h3 class="it sub3">Helical / gear-type LSD</h3><p>A helical LSD uses specially arranged gears to create a torque-biasing effect. It can direct more torque toward the side with greater resistance, usually with smooth and progressive operation. Many helical designs need some resistance at both wheels; if one wheel is completely unloaded, their effectiveness can be limited unless combined with brake-based traction control.</p><h3 class="it sub3">Locking differential</h3><p>A locking differential can mechanically lock the two axle outputs together so they rotate at the same speed. This can be valuable off-road when a wheel loses traction, but it should generally be unlocked for normal high-grip cornering because the wheels need different speeds.</p><h3 class="it sub3">Electronically controlled differential</h3><p>Some systems use electronically controlled clutches or actuators to vary the locking effect. They can respond to throttle, steering, wheel-speed and stability-control inputs, adapting torque distribution to the situation.</p><div class="tblw"><table class="tbl cmp"><thead><tr><th></th><th scope="col" class="th-ex">How it manages wheel speed</th><th scope="col" class="th-in">Typical advantage</th></tr></thead><tbody><tr><th scope="row">Open</th><td data-l="How it manages wheel speed">Allows free speed difference</td><td data-l="Typical advantage">Simple, smooth and low cost</td></tr><tr><th scope="row">Clutch LSD</th><td data-l="How it manages wheel speed">Friction clutches resist speed difference</td><td data-l="Typical advantage">Improved traction under power</td></tr><tr><th scope="row">Helical LSD</th><td data-l="How it manages wheel speed">Gear geometry biases torque</td><td data-l="Typical advantage">Progressive operation</td></tr><tr><th scope="row">Locking</th><td data-l="How it manages wheel speed">Mechanically couples both outputs</td><td data-l="Typical advantage">Traction in difficult terrain</td></tr><tr><th scope="row">Electronic</th><td data-l="How it manages wheel speed">Actively varies coupling or locking</td><td data-l="Typical advantage">Adaptable control strategy</td></tr></tbody></table></div></section><section class="sec" id="awd"><h2 class="it">What about front-wheel drive and AWD?</h2><p>The same basic principle applies regardless of which wheels are driven. A front-wheel-drive car normally has a differential integrated into the transaxle, which combines the gearbox and final drive. A rear-wheel-drive car commonly has a differential at the rear axle, driven by a propeller shaft.</p><p>All-wheel-drive vehicles can have several differential or coupling arrangements. Some use a centre differential to allow front and rear axles to rotate at different average speeds. Others use electronically controlled multi-plate clutches or other coupling systems instead of a conventional centre differential.</p><figure class="sfig"><div class="trio">
+<svg class="dia" viewBox="0 0 300 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Front-wheel drive: the differential sits in the transaxle at the front, between the front wheels.">
+ <text x="20" y="40" class="lbl">FWD</text><text x="20" y="66" class="lbl xs">Diff inside the transaxle</text>
+ <rect x="95" y="90" width="110" height="220" rx="30" fill="#1c1c1c" stroke="#777" stroke-width="3"/>
+ <rect x="70" y="115" width="26" height="50" rx="6" fill="#cfcfcf"/><rect x="204" y="115" width="26" height="50" rx="6" fill="#cfcfcf"/><rect x="70" y="240" width="26" height="50" rx="6" fill="#555"/><rect x="204" y="240" width="26" height="50" rx="6" fill="#555"/>
+ <line x1="96" y1="140" x2="204" y2="140" stroke="#cfcfcf" stroke-width="6"/><circle cx="150" cy="140" r="17" fill="#3a1410" stroke="#E03E2D" stroke-width="4"/>
+ <text x="150" y="322" class="lbl xs" text-anchor="middle">FRONT ↑ · 1 diff</text>
+</svg>
+<svg class="dia" viewBox="0 0 300 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rear-wheel drive: a propeller shaft runs back to the differential on the rear axle.">
+ <text x="20" y="40" class="lbl">RWD</text><text x="20" y="66" class="lbl xs">Diff on the rear axle</text>
+ <rect x="95" y="90" width="110" height="220" rx="30" fill="#1c1c1c" stroke="#777" stroke-width="3"/>
+ <rect x="70" y="115" width="26" height="50" rx="6" fill="#555"/><rect x="204" y="115" width="26" height="50" rx="6" fill="#555"/><rect x="70" y="240" width="26" height="50" rx="6" fill="#cfcfcf"/><rect x="204" y="240" width="26" height="50" rx="6" fill="#cfcfcf"/>
+ <line x1="150" y1="130" x2="150" y2="265" stroke="#cfcfcf" stroke-width="6"/>
+ <line x1="96" y1="265" x2="204" y2="265" stroke="#cfcfcf" stroke-width="6"/><circle cx="150" cy="265" r="17" fill="#3a1410" stroke="#E03E2D" stroke-width="4"/>
+ <text x="150" y="322" class="lbl xs" text-anchor="middle">FRONT ↑ · 1 diff</text>
+</svg>
+<svg class="dia" viewBox="0 0 300 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="All-wheel drive: front and rear differentials, plus a centre differential or a clutch coupling between the axles, depending on the car.">
+ <text x="20" y="40" class="lbl">AWD</text><text x="20" y="66" class="lbl xs">Front + rear + centre / coupling</text>
+ <rect x="95" y="90" width="110" height="220" rx="30" fill="#1c1c1c" stroke="#777" stroke-width="3"/>
+ <rect x="70" y="115" width="26" height="50" rx="6" fill="#cfcfcf"/><rect x="204" y="115" width="26" height="50" rx="6" fill="#cfcfcf"/><rect x="70" y="240" width="26" height="50" rx="6" fill="#cfcfcf"/><rect x="204" y="240" width="26" height="50" rx="6" fill="#cfcfcf"/>
+ <line x1="96" y1="140" x2="204" y2="140" stroke="#cfcfcf" stroke-width="6"/><line x1="96" y1="265" x2="204" y2="265" stroke="#cfcfcf" stroke-width="6"/><line x1="150" y1="140" x2="150" y2="265" stroke="#cfcfcf" stroke-width="6"/>
+ <circle cx="150" cy="140" r="15" fill="#3a1410" stroke="#E03E2D" stroke-width="4"/><circle cx="150" cy="265" r="15" fill="#3a1410" stroke="#E03E2D" stroke-width="4"/>
+ <rect x="136" y="188" width="28" height="28" rx="4" fill="#3a2a10" stroke="#f0b429" stroke-width="4"/>
+ <text x="150" y="322" class="lbl xs" text-anchor="middle">FRONT ↑ · hardware varies</text>
+</svg>
+</div>
+<figcaption>Simplified layouts. The yellow box in the AWD car is a centre differential or a coupling, depending on the model.</figcaption></figure><div class="comps"><div class="box comp in"><small class="ctag">Front</small><h3>Front differential</h3><p>Allows the left and right front driven wheels to rotate at different speeds while cornering.</p></div><div class="box comp in"><small class="ctag">Rear</small><h3>Rear differential</h3><p>Does the same for the rear driven wheels in rear-wheel-drive and many AWD layouts.</p></div><div class="box comp in"><small class="ctag">Centre</small><h3>Centre differential</h3><p>Where fitted, allows the front and rear axles to rotate at different average speeds.</p></div><div class="box comp in"><small class="ctag">Active</small><h3>Torque-vectoring system</h3><p>Can deliberately vary torque between wheels or axles to influence traction and vehicle response. Implementations differ widely.</p></div></div><p>&quot;AWD&quot; does not automatically mean a car has three conventional differentials. The exact hardware depends on the manufacturer and model.</p></section><section class="sec" id="myths"><h2 class="it">Common differential myths</h2><div class="myths"><div class="box myth"><small>Myth 01</small><b>&quot;A differential makes both wheels turn at the same speed.&quot;</b><p>That is not its purpose. A differential allows the driven wheels to rotate at different speeds when required.</p></div><div class="box myth"><small>Myth 02</small><b>&quot;An LSD locks both wheels together all the time.&quot;</b><p>A limited-slip differential resists speed differences; it does not necessarily lock the axle solid. Its behaviour depends on the type and operating conditions.</p></div><div class="box myth"><small>Myth 03</small><b>&quot;A spinning wheel means the differential is broken.&quot;</b><p>Wheelspin can be normal behaviour from an open differential when one driven tyre has much less grip. It is not, by itself, proof of a fault.</p></div><div class="box myth"><small>Myth 04</small><b>&quot;All AWD systems have three differentials.&quot;</b><p>Some do, but many use clutch packs or other coupling systems to distribute torque between axles.</p></div><div class="box myth"><small>Myth 05</small><b>&quot;A welded differential is the same as an LSD.&quot;</b><p>A welded differential permanently locks the axle outputs together. It is not a controlled limited-slip unit and can create significant tyre scrub and handling compromises on public roads.</p></div></div></section><section class="sec" id="maintenance"><h2 class="it">Differential maintenance and warning signs</h2><p>Differentials contain gears and bearings that need appropriate lubrication. Many use a dedicated gear oil, while some transaxles or integrated units share lubricant with other drivetrain components. Always follow the manufacturer&#x27;s specified fluid type, service interval and procedure.</p><h3 class="it sub3">Possible warning signs</h3><ul class="ul"><li>Whining or howling that changes with vehicle speed or throttle load.</li><li>Clunking when selecting drive or changing between acceleration and deceleration.</li><li>Vibration from the drivetrain.</li><li>Fluid leaks around the differential housing, seals or cover.</li><li>Binding, hopping or tyre scrub during tight turns, which may have several possible causes.</li></ul><p class="note"><b>Don&#x27;t diagnose by sound alone:</b> Tyres, wheel bearings, CV joints, propshafts and transmission components can produce similar symptoms. A technician should inspect the vehicle and verify the source before parts are replaced.</p><p>Limited-slip units may require a specific lubricant or friction modifier. Using the wrong fluid can affect clutch operation, noise and durability. Check the service information for the exact vehicle.</p></section>
+  <section class="sec">
+   <p class="vnote">Educational content only. Differential layouts and control strategies vary by vehicle. This article is not a substitute for manufacturer service information or professional diagnosis.</p>
+   <div class="srcs"><h3 class="it">Sources &amp; further reading</h3><ul><li><a href="https://auto.howstuffworks.com/differential.htm" target="_blank" rel="noopener">HowStuffWorks: How Differentials Work</a></li><li><a href="https://www.evo.co.uk/car-technology/207593/differentials-explained-how-does-a-cars-diff-work" target="_blank" rel="noopener">evo: Differentials explained, how does a car&#x27;s diff work?</a></li><li><a href="https://www.thedrive.com/news/what-is-a-differential" target="_blank" rel="noopener">The Drive: Demystifying the differential</a></li></ul></div>
+   <p class="byline">Written by Rev.Therapy &middot; Reviewed 25 Dec 2026. A general explanation: details vary by make, model, engine and year.</p>
+  </section>
+  <section class="sec" id="see-it"><h2 class="it">See it on real cars</h2><div class="next"><a class="box" href="https://cars.revtherapy.co/mitsubishi/lancer-evolution-ix/" style="padding:14px;display:block"><small>Car Vault</small>Mitsubishi Lancer Evolution IX: active centre diff + Active Yaw Control rear diff</a><a class="box" href="https://cars.revtherapy.co/subaru/impreza-wrx-sti-gd/" style="padding:14px;display:block"><small>Car Vault</small>Subaru Impreza WRX STI: driver-controlled centre differential</a><a class="box" href="https://cars.revtherapy.co/bmw/m3-g80/" style="padding:14px;display:block"><small>Car Vault</small>BMW M3 Competition: electronically controlled Active M Differential</a><a class="box" href="https://cars.revtherapy.co/volkswagen/golf-r-mk8/" style="padding:14px;display:block"><small>Car Vault</small>Volkswagen Golf R: torque-vectoring rear drive unit with two clutches</a></div></section>
+  <section class="sec">
+   <h2 class="it">Next in the Garage Lab</h2>
+   <div class="next"><a class="box" href="/how-does-a-turbocharger-work/" style="padding:14px;display:block"><small style="color:var(--red);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">How It Works</small><br>How Does a Turbocharger Actually Work?</a><a class="box" href="/turbo-vs-supercharger/" style="padding:14px;display:block"><small style="color:var(--red);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">How It Works</small><br>Turbo vs Supercharger: What&#x27;s the Difference?</a><a class="box" href="/what-does-an-intercooler-do/" style="padding:14px;display:block"><small style="color:var(--red);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">How It Works</small><br>What Does an Intercooler Do?</a></div>
+  </section>
+ </div>
+</main>
+<div class="wrap"><div class="sub">
+ <div><h3 class="it">Join the garage</h3><p>New Garage Lab explainers and car stories, straight to your inbox.</p></div>
+ <a class="btn2" href="https://www.revtherapy.co/subscribe" data-umami-event="subscribe-open">Subscribe</a>
+</div></div>
+<footer><div class="wrap">
+ <span>&copy; 2026 Rev.Therapy &middot; Every car has a soul</span>
+ <span>General explanations only. Always check your vehicle's own service information.</span>
+</div></footer>
+<script src="/assets/lab.js" defer></script>
+</body>
+</html>

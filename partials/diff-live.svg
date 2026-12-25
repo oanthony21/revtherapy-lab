@@ -1,0 +1,113 @@
+<svg class="dia" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="df-t df-d">
+ <title id="df-t">Simplified differential, seen from above</title>
+ <desc id="df-d">The driveshaft turns a pinion and ring gear fixed to the differential carrier. Inside, two spider gears mesh with two side gears, each splined to an axle and a wheel. Bars show each wheel's speed and drive. Driving straight, both wheels match and the spider gears don't spin. Cornering, the outside wheel turns faster and the spider gears spin. With one wheel on ice, an open differential lets that wheel spin and both wheels get little drive; a limited-slip differential sends more drive to the wheel with grip.</desc>
+ <defs><pattern id="gridD" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern></defs>
+ <rect width="1000" height="560" fill="url(#gridD)"/>
+
+ <!-- road inset -->
+ <g class="part" data-part="road" tabindex="0" role="button" aria-label="The road">
+  <rect x="20" y="20" width="280" height="170" rx="6" class="box"/>
+  <text x="36" y="50" class="lbl sm">THE ROAD</text>
+  <g id="dfStraight"><path d="M110,175 V70" stroke="#cfcfcf" stroke-width="5" stroke-dasharray="10 7"/><path d="M200,175 V70" stroke="#cfcfcf" stroke-width="5" stroke-dasharray="10 7"/></g>
+  <g id="dfTurn" opacity="0"><path d="M120,175 C120,120 100,95 50,90" fill="none" stroke="#3d9bff" stroke-width="5" stroke-dasharray="10 7"/><path d="M210,175 C210,95 170,62 50,58" fill="none" stroke="#ff7a1a" stroke-width="5" stroke-dasharray="10 7"/><text x="222" y="120" class="lbl xs" style="fill:#ff7a1a">LONGER</text></g>
+  <rect x="150" y="120" width="10" height="30" rx="3" fill="#E03E2D"/>
+  <text id="dfIceT" x="160" y="182" class="lbl xs opt" text-anchor="middle" style="fill:#bfe9ff" opacity="0">ICE UNDER LEFT WHEEL</text>
+ </g>
+
+ <!-- ice -->
+ <rect id="dfIce" x="56" y="200" width="112" height="200" rx="10" fill="#bfe9ff" opacity="0"/>
+
+ <!-- wheels -->
+ <g class="part" data-part="wheels" tabindex="0" role="button" aria-label="Wheels and axles">
+  <rect x="84" y="225" width="56" height="150" rx="12" fill="#151515" stroke="#9a9a9a" stroke-width="3"/>
+  <line id="dfTreadL" x1="112" y1="229" x2="112" y2="371" stroke="#3a3a3a" stroke-width="44" stroke-dasharray="7 9"/>
+  <rect x="860" y="225" width="56" height="150" rx="12" fill="#151515" stroke="#9a9a9a" stroke-width="3"/>
+  <line id="dfTreadR" x1="888" y1="229" x2="888" y2="371" stroke="#3a3a3a" stroke-width="44" stroke-dasharray="7 9"/>
+  <line x1="140" y1="300" x2="440" y2="300" stroke="#6a6a6a" stroke-width="16"/>
+  <line id="dfAxL" x1="140" y1="300" x2="440" y2="300" stroke="#2a2a2a" stroke-width="8" stroke-dasharray="6 14"/>
+  <line x1="570" y1="300" x2="860" y2="300" stroke="#6a6a6a" stroke-width="16"/>
+  <line id="dfAxR" x1="570" y1="300" x2="860" y2="300" stroke="#2a2a2a" stroke-width="8" stroke-dasharray="6 14"/>
+  <text x="112" y="212" class="lbl sm" text-anchor="middle">LEFT</text>
+  <text x="888" y="212" class="lbl sm" text-anchor="middle">RIGHT</text>
+ </g>
+
+ <!-- driveshaft + pinion -->
+ <g class="part" data-part="input" tabindex="0" role="button" aria-label="Driveshaft and pinion">
+  <line x1="640" y1="24" x2="640" y2="196" stroke="#cfcfcf" stroke-width="16"/>
+  <line id="dfShaft" x1="640" y1="24" x2="640" y2="196" stroke="#0d0d0d" stroke-width="16" stroke-dasharray="5 13"/>
+  <path d="M622,190 H658 L650,222 H630 Z" fill="#cfcfcf"/>
+  <text x="662" y="56" class="lbl sm">DRIVESHAFT IN</text>
+ </g>
+
+ <!-- carrier + ring gear -->
+ <g class="part" data-part="ring" tabindex="0" role="button" aria-label="Ring gear and carrier">
+  <rect x="410" y="205" width="190" height="190" rx="12" fill="#161616" stroke="#E03E2D" stroke-width="3"/>
+  <rect x="600" y="196" width="22" height="208" rx="4" fill="#3a1410" stroke="#E03E2D" stroke-width="2"/>
+  <line id="dfRing" x1="611" y1="198" x2="611" y2="402" stroke="#ff8a70" stroke-width="14" stroke-dasharray="4 6"/>
+  <text x="505" y="430" class="lbl sm" text-anchor="middle" id="dfType">OPEN DIFFERENTIAL</text>
+ </g>
+ <g id="dfClutch" opacity="0">
+  <path d="M418 250v100M424 250v100M430 250v100M580 250v100M586 250v100M592 250v100" stroke="#f0b429" stroke-width="3"/>
+ </g>
+
+ <!-- side gears -->
+ <g class="part" data-part="side" tabindex="0" role="button" aria-label="Side gears">
+  <path d="M436,240 L470,258 V342 L436,360 Z" fill="#2e2e2e" stroke="#9a9a9a" stroke-width="2"/>
+  <line id="dfSideL" x1="466" y1="260" x2="466" y2="340" stroke="#9cc8ff" stroke-width="7" stroke-dasharray="4 6"/>
+  <path d="M574,240 L540,258 V342 L574,360 Z" fill="#2e2e2e" stroke="#9a9a9a" stroke-width="2"/>
+  <line id="dfSideR" x1="544" y1="260" x2="544" y2="340" stroke="#9cc8ff" stroke-width="7" stroke-dasharray="4 6"/>
+ </g>
+ <!-- spider gears -->
+ <g class="part" data-part="spider" tabindex="0" role="button" aria-label="Spider gears">
+  <path d="M478,232 H532 L522,262 H488 Z" fill="#3a3a3a" stroke="#cfcfcf" stroke-width="2"/>
+  <line id="dfSpT" x1="490" y1="258" x2="520" y2="258" stroke="#f0b429" stroke-width="7" stroke-dasharray="4 5"/>
+  <path d="M478,368 H532 L522,338 H488 Z" fill="#3a3a3a" stroke="#cfcfcf" stroke-width="2"/>
+  <line id="dfSpB" x1="490" y1="342" x2="520" y2="342" stroke="#f0b429" stroke-width="7" stroke-dasharray="4 5"/>
+  <line x1="505" y1="262" x2="505" y2="338" stroke="#555" stroke-width="5"/>
+ </g>
+
+ <!-- readouts -->
+ <g class="part" data-part="bars" tabindex="0" role="button" aria-label="Speed and drive bars">
+  <rect x="20" y="452" width="440" height="96" rx="6" class="box"/>
+  <text x="36" y="480" class="lbl xs">SPEED</text><rect x="180" y="466" width="260" height="16" fill="#262626"/><rect id="dfSL" x="180" y="466" width="130" height="16" fill="#3d9bff"/>
+  <text x="36" y="524" class="lbl xs">DRIVE</text><rect x="180" y="510" width="260" height="16" fill="#262626"/><rect id="dfTL" x="180" y="510" width="130" height="16" fill="#E03E2D"/>
+  <rect x="540" y="452" width="440" height="96" rx="6" class="box"/>
+  <text x="556" y="480" class="lbl xs">SPEED</text><rect x="700" y="466" width="260" height="16" fill="#262626"/><rect id="dfSR" x="700" y="466" width="130" height="16" fill="#3d9bff"/>
+  <text x="556" y="524" class="lbl xs">DRIVE</text><rect x="700" y="510" width="260" height="16" fill="#262626"/><rect id="dfTR" x="700" y="510" width="130" height="16" fill="#E03E2D"/>
+ </g>
+ <text x="985" y="40" class="tag" text-anchor="end">SIMPLIFIED · SEEN FROM ABOVE</text>
+ <script>
+ (function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var keys = ['l', 'r', 'tl', 'tr', 'ice', 'lsd', 'turn'];
+  var C = { l: 1, r: 1, tl: 0.5, tr: 0.5, ice: 0, lsd: 0, turn: 0 }, T = {}, P = { c: 0, l: 0, r: 0, s: 0 };
+  keys.forEach(function (k) { T[k] = C[k]; });
+  function off(id, v, per) { $(id).setAttribute('stroke-dashoffset', (((v % per) + per) % per).toFixed(1)); }
+  window.labHook = {
+   step: function (st) { var d = st.diff || {}; keys.forEach(function (k) { if (k in d) T[k] = d[k]; }); },
+   tick: function (dt) {
+    var k = Math.min(1, dt / 0.45);
+    keys.forEach(function (n) { C[n] += (T[n] - C[n]) * k; });
+    var c = (C.l + C.r) / 2;
+    P.c += c * dt; P.l += C.l * dt; P.r += C.r * dt; P.s += (C.r - C.l) * dt;
+    off('dfShaft', -P.c * 70, 18); off('dfRing', -P.c * 60, 10);
+    off('dfSideL', -P.l * 60, 10); off('dfSideR', -P.r * 60, 10);
+    off('dfAxL', -P.l * 80, 20); off('dfAxR', -P.r * 80, 20);
+    off('dfTreadL', -P.l * 90, 16); off('dfTreadR', -P.r * 90, 16);
+    off('dfSpT', P.s * 70, 9); off('dfSpB', -P.s * 70, 9);
+    $('dfSL').setAttribute('width', Math.min(260, C.l / 2 * 260).toFixed(1));
+    $('dfSR').setAttribute('width', Math.min(260, C.r / 2 * 260).toFixed(1));
+    $('dfTL').setAttribute('width', (C.tl * 260).toFixed(1));
+    $('dfTR').setAttribute('width', (C.tr * 260).toFixed(1));
+    $('dfIce').setAttribute('opacity', (C.ice * 0.28).toFixed(2));
+    $('dfIceT').setAttribute('opacity', C.ice.toFixed(2));
+    $('dfClutch').setAttribute('opacity', C.lsd.toFixed(2));
+    $('dfStraight').setAttribute('opacity', (1 - C.turn).toFixed(2));
+    $('dfTurn').setAttribute('opacity', C.turn.toFixed(2));
+    $('dfType').textContent = T.lsd > 0.5 ? 'LIMITED-SLIP (CLUTCH)' : 'OPEN DIFFERENTIAL';
+    $('dfType').style.fill = T.lsd > 0.5 ? '#f0b429' : '';
+   }
+  };
+ })();
+ </script>
+</svg>

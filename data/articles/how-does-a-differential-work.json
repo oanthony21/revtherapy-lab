@@ -1,0 +1,145 @@
+{
+  "slug": "how-does-a-differential-work",
+  "order": 5,
+  "category": "how-it-works",
+  "title": "How Does a Differential Work?",
+  "seo_title": "How Does a Differential Work? Open vs Limited-Slip Explained",
+  "description": "How a car differential works: why the driven wheels need different speeds in a corner, what the spider gears do, why an open diff struggles on ice, and how limited-slip, locking and electronic diffs differ. With a live animated diagram.",
+  "kicker": "Ring gear. Spider gears. Axle shafts.",
+  "standfirst": "The clever gear mechanism that lets your driven wheels turn at different speeds, especially when you take a corner.",
+  "card_pitch": "Straight, cornering, one wheel on ice, then a limited-slip diff: watch the wheel speeds and drive change live.",
+  "reviewed": "2026-12-25",
+  "visual": "diff-live",
+  "layout": "body",
+
+  "quick_answer": "A differential lets the driven wheels turn at different speeds without losing their connection to the drivetrain. That's essential every time a car turns. Open differentials do the job smoothly; limited-slip, locking and electronically controlled designs add ways to manage traction when grip is uneven. **Its job is to allow different wheel speeds. Better traction is a separate ability that depends on the design.**",
+
+  "chips": [["input", "c-sh"], ["ring", "c-en"], ["spider", "c-yel"], ["side", "c-in"], ["wheels", "c-sh"], ["bars", "c-en"], ["road", "c-air"]],
+  "legend": [["c-in", "Wheel speed"], ["c-en", "Drive (torque)"], ["c-yel", "Spider gears / LSD clutches"]],
+  "animation_steps": [
+    {"text": "Driving straight: both wheels turn at the same speed. The spider gears ride round with the carrier but <b>don't spin on their own axes.</b>", "parts": ["input", "ring", "spider", "wheels"], "diff": {"l": 1, "r": 1, "tl": 0.5, "tr": 0.5, "ice": 0, "lsd": 0, "turn": 0}, "ms": 4200},
+    {"text": "Turning left: the outside (right) wheel has farther to go, so it must turn faster than the inside one.", "parts": ["road", "wheels", "bars"], "diff": {"l": 0.72, "r": 1.28, "turn": 1}, "ms": 4000},
+    {"text": "The <b>spider gears now spin</b> on their own axes, letting one side gear speed up while the other slows down.", "parts": ["spider", "side"], "ms": 4000},
+    {"text": "Open diff, one wheel on ice: that wheel spins, and because an open diff splits drive roughly evenly, <b>the wheel with grip gets very little too.</b>", "parts": ["wheels", "bars", "road"], "diff": {"l": 1.85, "r": 0.15, "tl": 0.1, "tr": 0.1, "ice": 1, "lsd": 0, "turn": 0}, "ms": 5200},
+    {"text": "A limited-slip diff resists that speed difference, so <i>more drive reaches the wheel with grip.</i>", "parts": ["ring", "bars", "wheels"], "diff": {"l": 1.12, "r": 0.88, "tl": 0.14, "tr": 0.62, "ice": 1, "lsd": 1}, "ms": 5200}
+  ],
+  "parts": {
+    "input": ["Driveshaft and pinion", "The driveshaft (propeller shaft) turns a small pinion gear, which drives the much larger ring gear. Their ratio is part of the final-drive ratio."],
+    "ring": ["Ring gear and carrier", "The ring gear is bolted to the differential carrier, so the whole carrier turns with it, carrying the spider gears around. In the last step, clutch plates (yellow) show a clutch-type limited-slip diff."],
+    "spider": ["Spider gears", "Small bevel gears that mesh with both side gears. They orbit with the carrier and only spin on their own axes when the two wheels need different speeds."],
+    "side": ["Side gears", "Each side gear is splined to one axle shaft. They can turn at different speeds while both stay driven through the spider gears."],
+    "wheels": ["Axles and wheels", "Seen from above. The tread moving shows how fast each wheel turns. A wheel on ice can spin quickly while the car hardly moves."],
+    "bars": ["Speed and drive bars", "Simplified, not real data. Speed is how fast each wheel turns; drive is how much torque reaches it. An open diff keeps the drive roughly equal, so the low-grip wheel limits both."],
+    "road": ["The road", "Straight, turning left, or with ice under the left wheel. In a turn the outside wheel follows the longer path."]
+  },
+
+  "toc": [["basics", "What is a differential?"], ["cornering", "Why cars need one"], ["components", "Inside the unit"], ["straight", "Driving straight"], ["corner-action", "In a corner"], ["open-limit", "Open diff limits"], ["types", "Differential types"], ["awd", "FWD and AWD"], ["myths", "Common myths"], ["maintenance", "Maintenance"]],
+
+  "body": [
+    {"id": "basics", "title": "First, what is a differential?", "content": [
+      {"lead": "A differential is a gear assembly in the drivetrain that transfers torque to the driven wheels while allowing them to rotate at different speeds."},
+      {"p": "That difference in wheel speed matters most when a car turns. The outside wheel follows a wider arc than the inside wheel, so it has farther to travel during the same corner. If both driven wheels were forced to rotate at exactly the same speed, one tyre would need to scrub or slip to make up the difference."},
+      {"p": "The differential solves this with gears that let the two axle shafts rotate at different speeds while remaining mechanically connected to the engine or electric drive unit."},
+      {"callout": ["The key idea", "A conventional open differential allows the left and right driven wheels to turn at different speeds. It does not force them to rotate together."]},
+      {"p": "Differentials are used in many rear-wheel-drive, front-wheel-drive and all-wheel-drive vehicles. Their exact location and design depend on the drivetrain layout."}
+    ]},
+    {"id": "cornering", "title": "Why do cars need one?", "content": [
+      {"p": "Picture a car turning left. The left wheel is on the inside of the corner and follows a shorter path. The right wheel is on the outside and follows a longer path. Both wheels cover their paths at the same time, so the outside wheel must rotate faster."},
+      {"figure": ["diff-corner", "Simplified top-down illustration. In a turn, the outside driven wheel travels farther and therefore needs to rotate faster."]},
+      {"p": "Without a differential, a solid connection between the two driven wheels would make cornering less smooth and increase tyre scrub and drivetrain stress. The tyres would be forced to slip to accommodate the different path lengths."},
+      {"p": "The differential lets this happen mechanically, without the driver having to control each wheel independently."}
+    ]},
+    {"id": "components", "title": "Inside a basic open differential", "content": [
+      {"p": "A conventional open differential uses a compact arrangement of gears housed inside a casing. In a typical rear differential, the driveshaft turns a pinion gear, which drives a larger ring gear attached to the differential carrier."},
+      {"cards": [
+        ["01", "Pinion gear", "Receives rotation from the driveshaft and drives the ring gear. The gear ratio between them contributes to the final-drive ratio."],
+        ["02", "Ring gear & carrier", "The ring gear turns the differential carrier. The carrier contains and supports the internal differential gears."],
+        ["03", "Side gears", "Each side gear is splined to an axle shaft, connecting the differential to one driven wheel."],
+        ["04", "Spider / pinion gears", "Small bevel gears mesh with both side gears. They allow the side gears to rotate at different speeds when needed."]
+      ]},
+      {"p": "When the car drives straight with similar grip at both wheels, the carrier rotates and the internal gears travel with it. The spider gears do not need to spin significantly on their own axes. Both side gears turn at the same speed."},
+      {"p": "When the wheels need different speeds, the spider gears rotate on their own axes as they orbit with the carrier. That motion allows one side gear to speed up relative to the other."}
+    ]},
+    {"id": "straight", "title": "What happens when driving straight?", "content": [
+      {"p": "On a straight road, assuming similar tyre sizes and conditions, the left and right driven wheels generally need to rotate at the same speed. The differential still transfers torque, but its internal spider gears have little or no relative rotation on their own axes."},
+      {"callout": ["Think of it this way", "The differential is always part of the power path, but its gears only need to differentiate wheel speeds when the two sides require different rotation rates."]},
+      {"p": "Small differences can still occur because of tyre wear, pressure, road conditions or vehicle dynamics. The differential accommodates speed differences rather than demanding perfect equality."}
+    ]},
+    {"id": "corner-action", "title": "What changes in a corner?", "content": [
+      {"steps": [
+        ["The outside wheel travels farther", "Because it follows a wider arc, the outside tyre needs to cover more distance during the turn."],
+        ["The spider gears begin to rotate", "As the carrier turns, the internal bevel gears rotate on their own axes to accommodate the speed difference between the side gears."],
+        ["One axle speeds up relative to the other", "The outside side gear and axle can rotate faster while the inside side gear rotates more slowly. Both remain driven through the gearset."],
+        ["The tyres follow their paths", "The car can complete the corner without forcing the driven tyres to scrub simply because their paths have different lengths."]
+      ]},
+      {"p": "For a symmetrical open differential, the average of the two axle-shaft speeds is tied to the carrier speed. If one wheel turns faster, the other turns correspondingly slower relative to that average."}
+    ]},
+    {"id": "open-limit", "title": "The weakness of an open differential", "content": [
+      {"p": "An open differential is excellent at allowing different wheel speeds, but it has a traction limitation: in the idealised case, it delivers similar torque to each axle shaft. The maximum usable torque at both wheels is therefore constrained by the wheel with less grip."},
+      {"p": "Imagine one driven wheel is on dry asphalt and the other is on a patch of ice. The icy wheel can only support a small amount of torque before it spins. The open differential cannot simply send all the available torque to the high-grip wheel. The low-grip side limits the torque that can be transmitted through the pair."},
+      {"p": "This is why a powerful rear-wheel-drive car with an open differential can struggle to put its power down when one rear tyre loses traction. The wheel with less grip may spin while the other wheel contributes less drive than expected."},
+      {"callout": ["Important distinction", "An open differential does not send all the engine's power to the spinning wheel in every real-world situation. The simplified point is that the low-grip side limits the torque the open differential can transmit to both sides."]}
+    ]},
+    {"id": "types", "title": "Different types of differential", "content": [
+      {"p": "Not all differentials behave the same way. Manufacturers use different designs depending on performance goals, vehicle layout, cost and intended use."},
+      {"h3": "Open differential"},
+      {"p": "The basic design described above. It allows wheel-speed differences smoothly and cheaply, but can struggle to deliver useful drive when one wheel has very little grip."},
+      {"h3": "Clutch-type limited-slip differential (LSD)"},
+      {"p": "A clutch-type LSD uses friction plates to resist excessive speed differences between the axle shafts. When one wheel starts to spin faster than the other, the clutch pack can transfer more torque to the wheel with better traction. The amount of locking action depends on the design and preload."},
+      {"h3": "Helical / gear-type LSD"},
+      {"p": "A helical LSD uses specially arranged gears to create a torque-biasing effect. It can direct more torque toward the side with greater resistance, usually with smooth and progressive operation. Many helical designs need some resistance at both wheels; if one wheel is completely unloaded, their effectiveness can be limited unless combined with brake-based traction control."},
+      {"h3": "Locking differential"},
+      {"p": "A locking differential can mechanically lock the two axle outputs together so they rotate at the same speed. This can be valuable off-road when a wheel loses traction, but it should generally be unlocked for normal high-grip cornering because the wheels need different speeds."},
+      {"h3": "Electronically controlled differential"},
+      {"p": "Some systems use electronically controlled clutches or actuators to vary the locking effect. They can respond to throttle, steering, wheel-speed and stability-control inputs, adapting torque distribution to the situation."},
+      {"table": {"cols": ["How it manages wheel speed", "Typical advantage"], "rows": [
+        ["Open", "Allows free speed difference", "Simple, smooth and low cost"],
+        ["Clutch LSD", "Friction clutches resist speed difference", "Improved traction under power"],
+        ["Helical LSD", "Gear geometry biases torque", "Progressive operation"],
+        ["Locking", "Mechanically couples both outputs", "Traction in difficult terrain"],
+        ["Electronic", "Actively varies coupling or locking", "Adaptable control strategy"]
+      ]}}
+    ]},
+    {"id": "awd", "title": "What about front-wheel drive and AWD?", "content": [
+      {"p": "The same basic principle applies regardless of which wheels are driven. A front-wheel-drive car normally has a differential integrated into the transaxle, which combines the gearbox and final drive. A rear-wheel-drive car commonly has a differential at the rear axle, driven by a propeller shaft."},
+      {"p": "All-wheel-drive vehicles can have several differential or coupling arrangements. Some use a centre differential to allow front and rear axles to rotate at different average speeds. Others use electronically controlled multi-plate clutches or other coupling systems instead of a conventional centre differential."},
+      {"figure": ["diff-layouts", "Simplified layouts. The yellow box in the AWD car is a centre differential or a coupling, depending on the model."]},
+      {"cards": [
+        ["Front", "Front differential", "Allows the left and right front driven wheels to rotate at different speeds while cornering."],
+        ["Rear", "Rear differential", "Does the same for the rear driven wheels in rear-wheel-drive and many AWD layouts."],
+        ["Centre", "Centre differential", "Where fitted, allows the front and rear axles to rotate at different average speeds."],
+        ["Active", "Torque-vectoring system", "Can deliberately vary torque between wheels or axles to influence traction and vehicle response. Implementations differ widely."]
+      ]},
+      {"p": "\"AWD\" does not automatically mean a car has three conventional differentials. The exact hardware depends on the manufacturer and model."}
+    ]},
+    {"id": "myths", "title": "Common differential myths", "content": [
+      {"myths": [
+        ["\"A differential makes both wheels turn at the same speed.\"", "That is not its purpose. A differential allows the driven wheels to rotate at different speeds when required."],
+        ["\"An LSD locks both wheels together all the time.\"", "A limited-slip differential resists speed differences; it does not necessarily lock the axle solid. Its behaviour depends on the type and operating conditions."],
+        ["\"A spinning wheel means the differential is broken.\"", "Wheelspin can be normal behaviour from an open differential when one driven tyre has much less grip. It is not, by itself, proof of a fault."],
+        ["\"All AWD systems have three differentials.\"", "Some do, but many use clutch packs or other coupling systems to distribute torque between axles."],
+        ["\"A welded differential is the same as an LSD.\"", "A welded differential permanently locks the axle outputs together. It is not a controlled limited-slip unit and can create significant tyre scrub and handling compromises on public roads."]
+      ]}
+    ]},
+    {"id": "maintenance", "title": "Differential maintenance and warning signs", "content": [
+      {"p": "Differentials contain gears and bearings that need appropriate lubrication. Many use a dedicated gear oil, while some transaxles or integrated units share lubricant with other drivetrain components. Always follow the manufacturer's specified fluid type, service interval and procedure."},
+      {"h3": "Possible warning signs"},
+      {"ul": ["Whining or howling that changes with vehicle speed or throttle load.", "Clunking when selecting drive or changing between acceleration and deceleration.", "Vibration from the drivetrain.", "Fluid leaks around the differential housing, seals or cover.", "Binding, hopping or tyre scrub during tight turns, which may have several possible causes."]},
+      {"callout": ["Don't diagnose by sound alone", "Tyres, wheel bearings, CV joints, propshafts and transmission components can produce similar symptoms. A technician should inspect the vehicle and verify the source before parts are replaced."]},
+      {"p": "Limited-slip units may require a specific lubricant or friction modifier. Using the wrong fluid can affect clutch operation, noise and durability. Check the service information for the exact vehicle."}
+    ]}
+  ],
+  "note": "Educational content only. Differential layouts and control strategies vary by vehicle. This article is not a substitute for manufacturer service information or professional diagnosis.",
+
+  "sources": [
+    ["HowStuffWorks: How Differentials Work", "https://auto.howstuffworks.com/differential.htm"],
+    ["evo: Differentials explained, how does a car's diff work?", "https://www.evo.co.uk/car-technology/207593/differentials-explained-how-does-a-cars-diff-work"],
+    ["The Drive: Demystifying the differential", "https://www.thedrive.com/news/what-is-a-differential"]
+  ],
+  "see_also": [
+    ["https://cars.revtherapy.co/mitsubishi/lancer-evolution-ix/", "Car Vault", "Mitsubishi Lancer Evolution IX: active centre diff + Active Yaw Control rear diff"],
+    ["https://cars.revtherapy.co/subaru/impreza-wrx-sti-gd/", "Car Vault", "Subaru Impreza WRX STI: driver-controlled centre differential"],
+    ["https://cars.revtherapy.co/bmw/m3-g80/", "Car Vault", "BMW M3 Competition: electronically controlled Active M Differential"],
+    ["https://cars.revtherapy.co/volkswagen/golf-r-mk8/", "Car Vault", "Volkswagen Golf R: torque-vectoring rear drive unit with two clutches"]
+  ]
+}
