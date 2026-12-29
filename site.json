@@ -15,6 +15,25 @@
     "how-to-fix-it": "How To Fix It",
     "car-knowledge": "Car Knowledge"
   },
+  "videos": [
+    {
+      "id": "exhaust-sounds",
+      "title": "8 Exhaust Sounds, From Mild to Illegal",
+      "short": "8 exhaust sounds",
+      "url": "https://www.tiktok.com/@rev.therapy/video/7724749058237107478",
+      "intro": "What each exhaust setup does to the sound, with a real car as proof. Turn the volume up.",
+      "points": [
+        ["Valved exhaust", "A flap sends the gas through the muffler or around it. Quiet or loud, same car."],
+        ["Equal-length headers", "Every exhaust pulse travels about the same distance, so the note is smooth and even."],
+        ["Unequal-length headers", "Some pulses take a longer route and arrive out of step. That's the classic Subaru rumble."],
+        ["X-pipe", "Both sides cross and mix. Smoother and higher pitched."],
+        ["H-pipe", "One bridge links the two sides. Deeper, more old-school muscle."],
+        ["Resonator delete", "The part that filters harsh tones is gone, so the rasp comes through."],
+        ["Muffler delete", "The biggest silencer is gone. Same engine, much louder."],
+        ["Straight pipe", "No cats, no resonators, no mufflers. The loudest of the lot, and not road legal."]
+      ]
+    }
+  ],
   "planned": [
     ["Turbo vs Supercharger: What's the Difference?", "how-it-works"],
     ["What Does an Intercooler Do?", "how-it-works"],

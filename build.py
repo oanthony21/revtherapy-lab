@@ -383,6 +383,29 @@ def article_page(a, arts):
 """
 
 
+def video_section():
+    """Our own videos on the landing page (site.json "videos"). The TikTok player loads when it scrolls into view."""
+    out = ""
+    for v in SITE.get("videos", []):
+        m = re.search(r"/video/(\d+)", v["url"])
+        if not m:
+            raise SystemExit(f"site.json: not a full TikTok video link: {v['url']}")
+        src = f"https://www.tiktok.com/player/v1/{m.group(1)}?music_info=0&description=0&rel=0&native_context_menu=0"
+        pts = "".join(f"<li><b>{E(t)}</b><span>{E(d)}</span></li>" for t, d in v["points"])
+        out += f"""
+ <section class="watch" id="{E(v['id'])}">
+  <div class="vid"><iframe data-src="{E(src)}" title="{E(v['title'])}" allow="fullscreen; encrypted-media" allowfullscreen></iframe><button class="vid-re" type="button" title="Reload video" aria-label="Reload video">&#8635;</button></div>
+  <div class="wt">
+   <div class="kicker">Watch</div>
+   <h2 class="it">{E(v['title'])}</h2>
+   <p>{E(v['intro'])}</p>
+   <ol>{pts}</ol>
+   <a class="btn2" href="{E(v['url'])}" target="_blank" rel="noopener" data-umami-event="lab-video-tiktok">Open on TikTok</a>
+  </div>
+ </section>"""
+    return out
+
+
 def index_page(arts):
     url = SITE["base_url"] + "/"
     title = "Garage Lab: How Cars Work, Explained Visually | Rev.Therapy"
@@ -397,6 +420,8 @@ def index_page(arts):
     cards += "\n" + "\n".join(
         f'  <div class="card ph" data-c="{c}"><div class="t"><div class="tg">{E(CATS[c])}</div><h3 class="it">{E(t)}</h3><div class="soon">Coming soon</div></div></div>'
         for t, c in SITE["planned"] if t not in built)
+    vids = SITE.get("videos", [])
+    watch = f'<a class="btn2 watch-link" href="#{E(vids[0]["id"])}" data-umami-event="lab-video-jump">&#9654; Watch: {E(vids[0]["short"])}</a>' if vids else ""
     image = f"{SITE['base_url']}/img/{arts[0]['slug']}/share.png" if arts else ""
     return head(title, desc, url, image) + f"""
 {nav()}
@@ -405,13 +430,14 @@ def index_page(arts):
   <div class="kicker">Understand your machine</div>
   <h1 class="it">The Garage Lab</h1>
   <p class="stand">How car parts actually work, what goes wrong, and what you can safely check. Visual first, in plain language.</p>
+  {watch}
  </div>
 </header>
 <main class="wrap">
  <div class="filters" role="group" aria-label="Filter by category">{filt}</div>
  <div class="grid">
 {cards}
- </div>
+ </div>{video_section()}
 </main>
 {footer()}
 <script>
@@ -419,6 +445,9 @@ var bs=document.querySelectorAll('.filters button'),cs=document.querySelectorAll
 function f(k){{bs.forEach(function(b){{b.setAttribute('aria-pressed',b.dataset.f===k)}});cs.forEach(function(c){{c.style.display=(k==='all'||c.dataset.c===k)?'':'none'}})}}
 bs.forEach(function(b){{b.onclick=function(){{f(b.dataset.f);history.replaceState(null,'',b.dataset.f==='all'?'/':'#'+b.dataset.f)}}}});
 var h=location.hash.slice(1);if(h&&document.querySelector('[data-f="'+h+'"]'))f(h);
+document.querySelectorAll('.vid').forEach(function(v){{var i=v.querySelector('iframe');function go(){{if(!i.src)i.src=i.dataset.src}}
+if('IntersectionObserver' in window){{var o=new IntersectionObserver(function(e){{if(e[0].isIntersecting){{go();o.disconnect()}}}},{{rootMargin:'300px'}});o.observe(v)}}else go();
+v.querySelector('.vid-re').onclick=function(){{i.src='about:blank';setTimeout(function(){{i.src=i.dataset.src}},60);if(window.umami)umami.track('video-reload')}}}});
 </script>
 </body>
 </html>

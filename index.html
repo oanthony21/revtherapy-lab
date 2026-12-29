@@ -36,6 +36,7 @@
   <div class="kicker">Understand your machine</div>
   <h1 class="it">The Garage Lab</h1>
   <p class="stand">How car parts actually work, what goes wrong, and what you can safely check. Visual first, in plain language.</p>
+  <a class="btn2 watch-link" href="#exhaust-sounds" data-umami-event="lab-video-jump">&#9654; Watch: 8 exhaust sounds</a>
  </div>
 </header>
 <main class="wrap">
@@ -52,6 +53,16 @@
   <div class="card ph" data-c="how-it-works"><div class="t"><div class="tg">How It Works</div><h3 class="it">How Does a Dual-Clutch Gearbox Work?</h3><div class="soon">Coming soon</div></div></div>
   <div class="card ph" data-c="car-knowledge"><div class="t"><div class="tg">Car Knowledge</div><h3 class="it">Dashboard Warning Lights Explained</h3><div class="soon">Coming soon</div></div></div>
  </div>
+ <section class="watch" id="exhaust-sounds">
+  <div class="vid"><iframe data-src="https://www.tiktok.com/player/v1/7724749058237107478?music_info=0&amp;description=0&amp;rel=0&amp;native_context_menu=0" title="8 Exhaust Sounds, From Mild to Illegal" allow="fullscreen; encrypted-media" allowfullscreen></iframe><button class="vid-re" type="button" title="Reload video" aria-label="Reload video">&#8635;</button></div>
+  <div class="wt">
+   <div class="kicker">Watch</div>
+   <h2 class="it">8 Exhaust Sounds, From Mild to Illegal</h2>
+   <p>What each exhaust setup does to the sound, with a real car as proof. Turn the volume up.</p>
+   <ol><li><b>Valved exhaust</b><span>A flap sends the gas through the muffler or around it. Quiet or loud, same car.</span></li><li><b>Equal-length headers</b><span>Every exhaust pulse travels about the same distance, so the note is smooth and even.</span></li><li><b>Unequal-length headers</b><span>Some pulses take a longer route and arrive out of step. That&#x27;s the classic Subaru rumble.</span></li><li><b>X-pipe</b><span>Both sides cross and mix. Smoother and higher pitched.</span></li><li><b>H-pipe</b><span>One bridge links the two sides. Deeper, more old-school muscle.</span></li><li><b>Resonator delete</b><span>The part that filters harsh tones is gone, so the rasp comes through.</span></li><li><b>Muffler delete</b><span>The biggest silencer is gone. Same engine, much louder.</span></li><li><b>Straight pipe</b><span>No cats, no resonators, no mufflers. The loudest of the lot, and not road legal.</span></li></ol>
+   <a class="btn2" href="https://www.tiktok.com/@rev.therapy/video/7724749058237107478" target="_blank" rel="noopener" data-umami-event="lab-video-tiktok">Open on TikTok</a>
+  </div>
+ </section>
 </main>
 <div class="wrap"><div class="sub">
  <div><h3 class="it">Join the garage</h3><p>New Garage Lab explainers and car stories, straight to your inbox.</p></div>
@@ -66,6 +77,9 @@ var bs=document.querySelectorAll('.filters button'),cs=document.querySelectorAll
 function f(k){bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===k)});cs.forEach(function(c){c.style.display=(k==='all'||c.dataset.c===k)?'':'none'})}
 bs.forEach(function(b){b.onclick=function(){f(b.dataset.f);history.replaceState(null,'',b.dataset.f==='all'?'/':'#'+b.dataset.f)}});
 var h=location.hash.slice(1);if(h&&document.querySelector('[data-f="'+h+'"]'))f(h);
+document.querySelectorAll('.vid').forEach(function(v){var i=v.querySelector('iframe');function go(){if(!i.src)i.src=i.dataset.src}
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){go();o.disconnect()}},{rootMargin:'300px'});o.observe(v)}else go();
+v.querySelector('.vid-re').onclick=function(){i.src='about:blank';setTimeout(function(){i.src=i.dataset.src},60);if(window.umami)umami.track('video-reload')}});
 </script>
 </body>
 </html>

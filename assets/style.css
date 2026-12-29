@@ -246,3 +246,18 @@ nav.toc{position:static;z-index:auto}
 .c-hot{background:#ff4d2e}.c-air{background:#bfe9ff}
 .art .ul{margin:6px 0 16px 20px}.art .ul li{font-size:16px;color:#d0d0d0;padding:4px 0}
 .c-yel{background:#f0b429}
+
+/* OUR VIDEOS (landing page) */
+.watch-link{margin-top:22px}
+.watch{display:grid;grid-template-columns:320px 1fr;gap:44px;align-items:center;margin-top:72px;padding-top:56px;border-top:1px solid var(--line);scroll-margin-top:64px}
+.vid{position:relative;aspect-ratio:9/16;background:#000;border:1px solid var(--line);overflow:hidden}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-re{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer}
+.watch h2{font-size:clamp(28px,4vw,42px)}
+.watch p{color:#d8d8d8;margin-top:10px;max-width:560px}
+.watch ol{list-style:none;counter-reset:w;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin:24px 0 28px}
+.watch li{counter-increment:w;position:relative;padding-left:38px;font-size:15px;line-height:1.45;color:var(--mut)}
+.watch li:before{content:counter(w);position:absolute;left:0;top:1px;width:25px;height:25px;background:var(--red);color:#fff;font:20px/26px "Bebas Neue",Barlow,sans-serif;text-align:center}
+.watch li b{display:block;color:var(--txt);font-size:16px}
+@media(max-width:860px){.watch{grid-template-columns:1fr;gap:28px;margin-top:52px;padding-top:40px}.vid{width:100%;max-width:340px;margin:0 auto}}
+@media(max-width:560px){.watch ol{grid-template-columns:1fr;gap:12px}}
