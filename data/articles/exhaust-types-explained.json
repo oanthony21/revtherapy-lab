@@ -1,0 +1,653 @@
+{
+ "slug": "exhaust-types-explained",
+ "order": 6,
+ "category": "how-it-works",
+ "title": "Exhaust Types Explained: Why They All Sound Different",
+ "seo_title": "Exhaust Types Explained: X-Pipe vs H-Pipe, Deletes, Straight Pipe",
+ "description": "X-pipe or H-pipe? Resonator delete or muffler delete? See what each exhaust type does to the sound, with live animated diagrams, a comparison table and what is legal on the road.",
+ "kicker": "Headers. Crossovers. Mufflers. Noise.",
+ "standfirst": "Same engine, completely different sound. Here's what each part of the exhaust does, and what you hear when it's changed or removed.",
+ "card_pitch": "H-pipe, X-pipe, valves and deletes: swap the parts and watch the sound change live.",
+ "reviewed": "2026-12-29",
+ "visual": "exhaust-live",
+ "layout": "body",
+ "quick_answer": "An engine makes sound in pulses, one each time a cylinder empties. The exhaust decides what happens to those pulses. **Headers set their timing, the crossover (X-pipe or H-pipe) mixes the two sides of a V engine, the resonator removes unpleasant tones and the muffler turns the volume down.** Change one of them and the same engine sounds different. Remove them all and you have a straight pipe: the loudest option, and not road legal in most places.",
+ "chips": [
+  [
+   "engine",
+   "c-sh"
+  ],
+  [
+   "cats",
+   "c-yel"
+  ],
+  [
+   "cross",
+   "c-ex"
+  ],
+  [
+   "res",
+   "c-sh"
+  ],
+  [
+   "muf",
+   "c-sh"
+  ],
+  [
+   "valve",
+   "c-en"
+  ],
+  [
+   "sound",
+   "c-ex"
+  ]
+ ],
+ "legend": [
+  [
+   "c-ex",
+   "Exhaust pulses"
+  ],
+  [
+   "c-yel",
+   "Catalytic converters"
+  ],
+  [
+   "c-en",
+   "Removed part"
+  ]
+ ],
+ "animation_steps": [
+  {
+   "text": "The full system. Pulses pass the catalytic converters, the resonators and the mufflers. <b>What comes out is quiet.</b>",
+   "parts": [],
+   "ex": {
+    "name": "FULL SYSTEM",
+    "h": 0,
+    "x": 0,
+    "cat": 1,
+    "res": 1,
+    "muf": 1,
+    "by": 0,
+    "open": 0,
+    "amp": 0.2,
+    "f": 9,
+    "rasp": 0,
+    "lump": 0.25
+   },
+   "ms": 5000
+  },
+  {
+   "text": "H-pipe: one bridge links the two sides. Most of each pulse stays on its own side, so the note stays <b>deep and off-beat.</b>",
+   "parts": [
+    "cross",
+    "sound"
+   ],
+   "ex": {
+    "name": "H-PIPE",
+    "h": 1,
+    "x": 0,
+    "cat": 1,
+    "res": 1,
+    "muf": 1,
+    "by": 0,
+    "open": 0,
+    "amp": 0.34,
+    "f": 6,
+    "rasp": 0,
+    "lump": 0.85
+   },
+   "ms": 5000
+  },
+  {
+   "text": "X-pipe: both sides meet and share every pulse. The rhythm evens out: <b>smoother and higher pitched.</b>",
+   "parts": [
+    "cross",
+    "sound"
+   ],
+   "ex": {
+    "name": "X-PIPE",
+    "h": 0,
+    "x": 1,
+    "cat": 1,
+    "res": 1,
+    "muf": 1,
+    "by": 0,
+    "open": 0,
+    "amp": 0.34,
+    "f": 15,
+    "rasp": 0,
+    "lump": 0.05
+   },
+   "ms": 5000
+  },
+  {
+   "text": "Valved exhaust: a flap opens a way around the mufflers. <b>Quiet when shut, loud when open.</b>",
+   "parts": [
+    "cross",
+    "valve",
+    "muf",
+    "sound"
+   ],
+   "ex": {
+    "name": "VALVED EXHAUST",
+    "h": 0,
+    "x": 1,
+    "cat": 1,
+    "res": 1,
+    "muf": 1,
+    "by": 1,
+    "open": 0,
+    "amp": 0.62,
+    "f": 12,
+    "rasp": 0,
+    "lump": 0.15
+   },
+   "ms": 6400
+  },
+  {
+   "text": "Resonator delete: only a little louder, but the tones it used to cancel come through. <b>Hello, rasp.</b>",
+   "parts": [
+    "cross",
+    "res",
+    "sound"
+   ],
+   "ex": {
+    "name": "RESONATOR DELETE",
+    "h": 0,
+    "x": 1,
+    "cat": 1,
+    "res": 0,
+    "muf": 1,
+    "by": 0,
+    "open": 0,
+    "amp": 0.42,
+    "f": 12,
+    "rasp": 0.55,
+    "lump": 0.15
+   },
+   "ms": 5000
+  },
+  {
+   "text": "Muffler delete: the biggest silencer is gone. <b>Same engine, much louder.</b>",
+   "parts": [
+    "cross",
+    "muf",
+    "sound"
+   ],
+   "ex": {
+    "name": "MUFFLER DELETE",
+    "h": 0,
+    "x": 1,
+    "cat": 1,
+    "res": 1,
+    "muf": 0,
+    "by": 0,
+    "open": 0,
+    "amp": 0.76,
+    "f": 9,
+    "rasp": 0.12,
+    "lump": 0.3
+   },
+   "ms": 5000
+  },
+  {
+   "text": "Straight pipe: no cats, no resonators, no mufflers. Nothing between the engine and your ears. <i>Not road legal.</i>",
+   "parts": [
+    "cross",
+    "cats",
+    "res",
+    "muf",
+    "sound"
+   ],
+   "ex": {
+    "name": "STRAIGHT PIPE",
+    "h": 0,
+    "x": 0,
+    "cat": 0,
+    "res": 0,
+    "muf": 0,
+    "by": 0,
+    "open": 0,
+    "amp": 1,
+    "f": 8,
+    "rasp": 0.5,
+    "lump": 0.45
+   },
+   "ms": 5600
+  }
+ ],
+ "parts": {
+  "engine": [
+   "Engine and headers",
+   "Each cylinder sends out one pulse every two turns of the crankshaft. The headers collect them. On a typical cross-plane V8, two cylinders on the same side fire back to back, which is why each pipe gets an uneven rhythm."
+  ],
+  "cats": [
+   "Catalytic converters",
+   "They clean the exhaust gas and take a little noise out as well. They are emissions equipment: removing them from a road car is illegal in the US and fails the UK's MOT test."
+  ],
+  "cross": [
+   "Crossover (X-pipe or H-pipe)",
+   "Connects the left and right pipes. An H-pipe is a short bridge; an X-pipe merges both sides at one point. Some cars have neither."
+  ],
+  "res": [
+   "Resonators",
+   "Tuned to cancel a narrow band of sound, usually drone or rasp at certain engine speeds. They change the tone much more than the volume."
+  ],
+  "muf": [
+   "Mufflers",
+   "The main volume control, called silencers in the UK. They bring down the whole range of sound."
+  ],
+  "valve": [
+   "Exhaust valves",
+   "Flaps, usually moved by small electric motors. Shut, they send the gas through the mufflers. Open, they give it an easier way out."
+  ],
+  "sound": [
+   "Sound and loudness",
+   "Simplified, not measured data. The wave shows the character of the note; the bar shows roughly how loud each setup is compared with the others."
+  ]
+ },
+ "toc": [
+  [
+   "pulses",
+   "Where the sound comes from"
+  ],
+  [
+   "headers",
+   "Headers"
+  ],
+  [
+   "x-vs-h",
+   "X-pipe vs H-pipe"
+  ],
+  [
+   "valved",
+   "Valved exhaust"
+  ],
+  [
+   "resonator-muffler",
+   "Resonator vs muffler"
+  ],
+  [
+   "straight-pipe",
+   "Straight pipe"
+  ],
+  [
+   "compare",
+   "All 8 compared"
+  ],
+  [
+   "power",
+   "Does it add power?"
+  ],
+  [
+   "legal",
+   "Is it legal?"
+  ],
+  [
+   "myths",
+   "Common myths"
+  ]
+ ],
+ "body": [
+  {
+   "id": "pulses",
+   "title": "Where exhaust sound comes from",
+   "content": [
+    {
+     "lead": "Every time a cylinder opens its exhaust valve, a burst of hot, high-pressure gas rushes out. That burst is a pressure pulse, and thousands of them every minute make the sound you hear."
+    },
+    {
+     "p": "Two things give an engine its voice: how often the pulses arrive, and how evenly they're spaced. The number of cylinders and the firing order set the starting point. The exhaust then changes it."
+    },
+    {
+     "p": "The classic V8 burble is a good example. Most American V8s use a **cross-plane** crankshaft. The engine as a whole fires evenly, but on each side of the engine two cylinders fire one right after the other, then there's a longer gap. Each exhaust pipe gets an uneven beat. A **flat-plane** V8, like the ones Ferrari is known for, alternates left and right every time, which gives a smoother, higher scream."
+    },
+    {
+     "callout": [
+      "Keep this in mind",
+      "The exhaust can't give an engine a completely different voice. It can only change the timing, the tone and the volume of the pulses the engine makes. That's why the same part can sound great on one car and awful on another."
+     ]
+    },
+    {
+     "video": {
+      "url": "https://www.tiktok.com/@rev.therapy/video/7724749058237107478",
+      "img": "/img/exhaust-types-explained/video.jpg",
+      "label": "Hear them all",
+      "title": "8 exhaust sounds, from mild to illegal",
+      "text": "Our video plays every setup in this article on a real car: BMW M4, Subaru WRX and STI, Mustang, Golf GTI, Camaro SS and Huracán STO. Turn the volume up."
+     }
+    }
+   ]
+  },
+  {
+   "id": "headers",
+   "title": "Equal-length vs unequal-length headers",
+   "content": [
+    {
+     "p": "Headers (or the exhaust manifold) are the pipes bolted to the engine. They collect the pulses from each cylinder and bring them together at the collector."
+    },
+    {
+     "figure": [
+      "header-lengths",
+      "Simplified flat-four, seen from above. The trace shows the pulses reaching the collector: evenly with equal lengths, out of step with unequal lengths."
+     ]
+    },
+    {
+     "h3": "Equal-length headers"
+    },
+    {
+     "p": "Every pipe is about the same length, so the pulses keep their even spacing. The note is smooth and clean. It also helps the pulses work with each other instead of colliding, which is why equal-length designs are popular on performance builds."
+    },
+    {
+     "h3": "Unequal-length headers"
+    },
+    {
+     "p": "Some pipes are longer, so some pulses arrive late. That's where the famous Subaru rumble comes from. On a flat engine the cylinders sit on both sides of the car, and on the older turbocharged WRX and STI the pipes from one side take a longer route than the other."
+    },
+    {
+     "p": "It isn't a mistake. Fitting pipes around a wide engine, the gearbox and the steering is hard, and unequal lengths can be the practical solution. The WRX sold since 2015 uses an equal-length layout, and that's why it doesn't rumble like the old one."
+    }
+   ]
+  },
+  {
+   "id": "x-vs-h",
+   "title": "X-pipe vs H-pipe: what's the difference?",
+   "content": [
+    {
+     "p": "A V8 with dual exhausts has one pipe for each side of the engine. Because each side fires unevenly, most of these systems connect the two pipes somewhere under the car. That connection is the crossover, or mid-pipe."
+    },
+    {
+     "figure": [
+      "xh-pipes",
+      "Simplified. In an H-pipe a small part of each pulse crosses the bridge. In an X-pipe both sides meet, so every pulse is shared."
+     ]
+    },
+    {
+     "lists": [
+      [
+       "H-pipe",
+       "The old-school choice",
+       [
+        "One short pipe bridges the two sides.",
+        "Pressure balances between them, but most of each pulse stays on its own side.",
+        "The uneven V8 beat survives: **deeper, classic muscle car.**"
+       ]
+      ],
+      [
+       "X-pipe",
+       "The high-revving choice",
+       [
+        "Both sides merge and split again at one point.",
+        "The two sets of pulses are mixed together, so the rhythm evens out.",
+        "**Smoother, higher pitched and more exotic**, sometimes with more rasp."
+       ]
+      ]
+     ]
+    },
+    {
+     "p": "**Which one makes more power?** The usual advice is that an X-pipe has a small advantage at high rpm and an H-pipe suits the low end. On most street cars the difference is small, so choose by sound."
+    },
+    {
+     "p": "**What if there's no crossover?** That's called a true dual exhaust. The two sides never meet, and the sound is raw and choppy."
+    }
+   ]
+  },
+  {
+   "id": "valved",
+   "title": "Valved exhaust: two sounds in one car",
+   "content": [
+    {
+     "p": "A valved (or active) exhaust has flaps inside the pipes. When they're shut, the gas has to go through the full muffler. When they open, most of it takes an easier route and skips part or all of the muffling."
+    },
+    {
+     "p": "Many sports cars have this from the factory. The car's computer moves the flaps depending on the drive mode, engine speed and throttle, and there's often a button as well. It's the only setup here that lets you leave home quietly and still enjoy the noise later."
+    },
+    {
+     "callout": [
+      "Good to know",
+      "A valve that rattles, stays shut or stays open is a common complaint as these cars get older. If your car suddenly sounds much louder or much quieter, have the valve and its motor checked before replacing the muffler."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "resonator-muffler",
+   "title": "Resonator delete vs muffler delete",
+   "content": [
+    {
+     "p": "These two get mixed up all the time. Both are metal cans under the car, but they do different jobs."
+    },
+    {
+     "figure": [
+      "muffler-vs-resonator",
+      "Simplified cutaways. The muffler makes the whole wave smaller. The resonator keeps the size and cleans the shape. Real designs vary a lot."
+     ]
+    },
+    {
+     "h3": "Resonator delete"
+    },
+    {
+     "p": "The resonator cancels a narrow band of sound, usually the rasp or the drone that appears at certain engine speeds. Replace it with a plain pipe and the car gets a little louder, but the bigger change is the tone: sharper, raspier and sometimes boomy inside the car."
+    },
+    {
+     "h3": "Muffler delete"
+    },
+    {
+     "p": "The muffler lowers everything. Take it out and the volume jumps straight away. The character of the engine stays the same, just much louder, and the weight saving is small."
+    },
+    {
+     "callout": [
+      "Watch out for drone",
+      "Drone is the low hum that fills the cabin at a steady speed, often on the motorway. It can turn a great-sounding exhaust into a headache. Before you cut anything, listen to the same setup on the same car, from inside, at cruising speed."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "straight-pipe",
+   "title": "What is a straight pipe?",
+   "content": [
+    {
+     "p": "A straight pipe runs from the engine to the back of the car with nothing in the way: no catalytic converters, no resonators, no mufflers. It's as loud and as raw as the engine can be."
+    },
+    {
+     "p": "It belongs on a race track, and even many tracks have noise limits. On the road you get the fumes, the fines and the attention. Modern engines may also switch on a warning light or run badly, because the computer expects to see readings from the sensors around the catalytic converter."
+    },
+    {
+     "p": "People often say \"straight piped\" when only the mufflers are gone. If the catalytic converters are still there, it's a muffler delete."
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "title": "All 8 exhaust types compared",
+   "content": [
+    {
+     "p": "Roughly from mildest to loudest. This is a general guide: the engine, the pipe size and the quality of the parts all matter."
+    },
+    {
+     "table": {
+      "cols": [
+       "What changes",
+       "What you hear",
+       "On the road"
+      ],
+      "rows": [
+       [
+        "Valved",
+        "A flap opens a way around the muffler",
+        "Quiet or loud, your choice",
+        "Fine as a factory option; check aftermarket kits"
+       ],
+       [
+        "Equal-length headers",
+        "All pulses arrive evenly",
+        "Smooth and clean",
+        "Fine from the factory; aftermarket headers can affect emissions approval"
+       ],
+       [
+        "Unequal-length headers",
+        "Some pulses arrive late",
+        "Off-beat rumble",
+        "Same as above"
+       ],
+       [
+        "X-pipe",
+        "Both sides mix at one point",
+        "Smooth, higher pitched",
+        "Usually fine if the catalytic converters stay"
+       ],
+       [
+        "H-pipe",
+        "One bridge between the sides",
+        "Deep, classic muscle",
+        "Usually fine if the catalytic converters stay"
+       ],
+       [
+        "Resonator delete",
+        "The tone filter is removed",
+        "A bit louder, raspier",
+        "Noise rules still apply"
+       ],
+       [
+        "Muffler delete",
+        "The main silencer is removed",
+        "Much louder",
+        "Illegal in many places"
+       ],
+       [
+        "Straight pipe",
+        "Cats, resonators and mufflers removed",
+        "As loud as it gets",
+        "Not road legal in most places"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "power",
+   "title": "Does a louder exhaust make more power?",
+   "content": [
+    {
+     "p": "Louder doesn't mean faster. Freeing up a restrictive exhaust can help an engine breathe, but on a standard car the gain from a muffler or resonator swap alone is usually small. Headers and a proper tune make more difference than noise does."
+    },
+    {
+     "p": "What helps is **scavenging**. When a pulse leaves through a well-designed header, it leaves low pressure behind it, and that helps pull the next one out. This depends on pipe length and diameter, so a pipe that's too big can slow the gas down and cost you response at low rpm."
+    }
+   ]
+  },
+  {
+   "id": "legal",
+   "title": "Is it legal?",
+   "content": [
+    {
+     "p": "The rules depend on where you live, so check them before you buy parts. Two examples:"
+    },
+    {
+     "ul": [
+      "**United States:** federal law doesn't let anyone remove a working catalytic converter and replace it with a pipe, not even on their own car. Noise rules are set by each state, and most require a working muffler.",
+      "**United Kingdom:** it's illegal to modify an exhaust to make a vehicle noisier than it was when it was type approved. A missing catalytic converter or an unreasonably loud exhaust can also fail the MOT."
+     ]
+    },
+    {
+     "p": "In the EU, cars are also approved with a set noise level, and replacement exhausts normally need an approval mark. Changes can affect your insurance and warranty too, so tell your insurer about any modification."
+    },
+    {
+     "callout": [
+      "Safety",
+      "An exhaust gets hot enough to burn you long after the engine is off, and a leak can let carbon monoxide into the cabin. Never work under a car held up only by a jack. Leave cutting and welding to a professional."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "myths",
+   "title": "Common exhaust myths",
+   "content": [
+    {
+     "myths": [
+      [
+       "\"An engine needs back pressure.\"",
+       "It doesn't. Back pressure is resistance, and the engine has to push against it. What people are really describing is gas speed: pipes that are too big slow the gas down and weaken scavenging."
+      ],
+      [
+       "\"A resonator is just a small muffler.\"",
+       "They look alike, but a muffler lowers the overall volume while a resonator targets certain tones."
+      ],
+      [
+       "\"X-pipes are always better than H-pipes.\"",
+       "They're different. If you want a deep muscle car sound, the H-pipe is usually the better pick."
+      ],
+      [
+       "\"Unequal-length headers are a design fault.\"",
+       "They're a compromise. They're easier to fit around some engines, and plenty of owners love the sound."
+      ],
+      [
+       "\"Race use only means I can use it on the road.\"",
+       "It means the opposite. The part isn't approved for road use."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "note": "Educational content only. Exhaust layouts, sound and laws vary by vehicle and country. Check local rules and your vehicle's service information before changing anything.",
+ "sources": [
+  [
+   "Motor1: Subaru's famous boxer rumble isn't an accident",
+   "https://motor1.com/features/819515/strange-reason-cars-have-asymmetrical-exhaust-pipes/"
+  ],
+  [
+   "Autocar: how flat-plane cranks change a V8",
+   "https://www.autocar.co.uk/node/105081"
+  ],
+  [
+   "CARiD: X-pipes and H-pipes on dual exhaust systems",
+   "https://carid.com/articles/are-x-pipes-and-h-pipes-better-than-straight-pipes-on-dual-exhaust-systems.html"
+  ],
+  [
+   "CJ Pony Parts: mufflers vs resonators",
+   "https://www.cjponyparts.com/resources/mufflers-vs-resonators"
+  ],
+  [
+   "J.D. Power: what is an active exhaust system?",
+   "https://www.jdpower.com/cars/shopping-guides/what-is-an-active-exhaust-system"
+  ],
+  [
+   "Hagerty: is all exhaust backpressure bad?",
+   "https://hagerty.com/media/?p=396908"
+  ],
+  [
+   "US EPA: exhaust system repair guidelines (PDF)",
+   "https://www.epa.gov/sites/default/files/documents/exhsysrepair.pdf"
+  ],
+  [
+   "GOV.UK: noise from vehicles",
+   "https://www.gov.uk/noise-pollution-road-train-plane/noise-from-vehicles"
+  ]
+ ],
+ "see_also": [
+  [
+   "https://cars.revtherapy.co/subaru/wrx-sti-gr/",
+   "Car Vault",
+   "Subaru Impreza WRX STI: the boxer with the famous rumble"
+  ],
+  [
+   "https://cars.revtherapy.co/subaru/wrx-vb/",
+   "Car Vault",
+   "Subaru WRX (VB): newer turbo boxer, smoother note"
+  ],
+  [
+   "https://cars.revtherapy.co/ford/mustang-dark-horse/",
+   "Car Vault",
+   "Ford Mustang Dark Horse: V8 with an available active exhaust"
+  ],
+  [
+   "https://cars.revtherapy.co/ford/shelby-gt350-s550/",
+   "Car Vault",
+   "Ford Shelby GT350: the flat-plane V8 Mustang"
+  ]
+ ]
+}

@@ -1,0 +1,122 @@
+<svg class="dia" id="exSvg" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ex-t ex-d">
+ <title id="ex-t">Simplified V8 dual exhaust, seen from above</title>
+ <desc id="ex-d">Exhaust pulses leave the eight cylinders and travel through two pipes: catalytic converters, a crossover, resonators and mufflers, then out of the tips. The steps swap parts: an H-pipe, an X-pipe, a valve that bypasses the mufflers, then the resonators, the mufflers and finally the catalytic converters are removed. A wave and a loudness bar show how the sound changes.</desc>
+ <defs><pattern id="gridX" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern></defs>
+ <rect width="1000" height="560" fill="url(#gridX)"/>
+ <text id="exName" x="24" y="56" class="lbl" style="fill:#ff7a1a">FULL SYSTEM</text>
+ <text x="985" y="40" class="tag" text-anchor="end">SIMPLIFIED · SEEN FROM ABOVE</text>
+
+ <g id="exBy" opacity="0"><path d="M684,215 L706,150 H868 L890,215" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M684,345 L706,410 H868 L890,345" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M684,215 L706,150 H868 L890,215" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/><path d="M684,345 L706,410 H868 L890,345" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/></g>
+ <path d="M292,215 H400" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M292,345 H400" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M520,215 H905" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M520,345 H905" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M292,215 H400" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/><path d="M292,345 H400" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/><path d="M520,215 H905" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/><path d="M520,345 H905" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/>
+ <g class="part" data-part="cross" tabindex="0" role="button" aria-label="Crossover">
+  <rect x="396" y="196" width="128" height="168" fill="transparent"/>
+  <g id="exNo"><path d="M396,215 H524" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M396,345 H524" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M396,215 H524" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/><path d="M396,345 H524" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/></g><g id="exH" opacity="0"><path d="M396,215 H524" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M396,345 H524" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M460,215 V345" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M396,215 H524" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/><path d="M396,345 H524" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/><path d="M460,215 V345" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/></g><g id="exX" opacity="0"><path d="M396,215 H408 L460,280 L512,345 H524" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M396,345 H408 L460,280 L512,215 H524" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M396,215 H408 L460,280 L512,345 H524" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/><path d="M396,345 H408 L460,280 L512,215 H524" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/></g>
+ </g>
+ <g class="part" data-part="engine" tabindex="0" role="button" aria-label="Engine and headers">
+  <path d="M54,245 V180" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M94,245 V180" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M134,245 V180" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M174,245 V180" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M54,315 V380" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M94,315 V380" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M134,315 V380" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M174,315 V380" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M41,180 H225 L265,215 H292" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M41,380 H225 L265,345 H292" fill="none" stroke="#8f939c" stroke-width="26" stroke-linejoin="round"/><path d="M54,245 V180" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/><path d="M94,245 V180" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/><path d="M134,245 V180" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/><path d="M174,245 V180" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/><path d="M54,315 V380" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/><path d="M94,315 V380" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/><path d="M134,315 V380" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/><path d="M174,315 V380" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/><path d="M41,180 H225 L265,215 H292" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/><path d="M41,380 H225 L265,345 H292" fill="none" stroke="#17181b" stroke-width="18" stroke-linejoin="round"/>
+  <rect x="26" y="219" width="176" height="122" rx="10" fill="#26272b" stroke="#8f939c" stroke-width="3"/><circle class="exc" cx="54" cy="245" r="16" fill="#0b0b0b" stroke="#777" stroke-width="3"/><circle class="exc" cx="94" cy="245" r="16" fill="#0b0b0b" stroke="#777" stroke-width="3"/><circle class="exc" cx="134" cy="245" r="16" fill="#0b0b0b" stroke="#777" stroke-width="3"/><circle class="exc" cx="174" cy="245" r="16" fill="#0b0b0b" stroke="#777" stroke-width="3"/><circle class="exc" cx="54" cy="315" r="16" fill="#0b0b0b" stroke="#777" stroke-width="3"/><circle class="exc" cx="94" cy="315" r="16" fill="#0b0b0b" stroke="#777" stroke-width="3"/><circle class="exc" cx="134" cy="315" r="16" fill="#0b0b0b" stroke="#777" stroke-width="3"/><circle class="exc" cx="174" cy="315" r="16" fill="#0b0b0b" stroke="#777" stroke-width="3"/>
+  <text x="114" y="288" class="lbl xs" text-anchor="middle">V8</text>
+ </g>
+ <g id="exP" style="pointer-events:none"></g>
+ <g class="part" data-part="cats" tabindex="0" role="button" aria-label="Catalytic converters"><g id="exCatG" opacity="0"><rect x="298" y="188" width="64" height="54" rx="8" fill="none" stroke="#E03E2D" stroke-width="2.5" stroke-dasharray="7 7"/><rect x="298" y="318" width="64" height="54" rx="8" fill="none" stroke="#E03E2D" stroke-width="2.5" stroke-dasharray="7 7"/></g><g id="exCat"><rect x="298" y="188" width="64" height="54" rx="8" fill="#6b4c14" stroke="#c98f2c" stroke-width="3"/><path d="M312,191v48M330,191v48M348,191v48M301,206h58M301,224h58" stroke="#c98f2c" stroke-width="1.6" opacity=".6"/><rect x="298" y="318" width="64" height="54" rx="8" fill="#6b4c14" stroke="#c98f2c" stroke-width="3"/><path d="M312,321v48M330,321v48M348,321v48M301,336h58M301,354h58" stroke="#c98f2c" stroke-width="1.6" opacity=".6"/></g><text x="330" y="288" class="lbl sm" text-anchor="middle">CATS</text></g>
+ <g class="part" data-part="res" tabindex="0" role="button" aria-label="Resonators"><g id="exResG" opacity="0"><rect x="556" y="190" width="96" height="50" rx="8" fill="none" stroke="#E03E2D" stroke-width="2.5" stroke-dasharray="7 7"/><rect x="556" y="320" width="96" height="50" rx="8" fill="none" stroke="#E03E2D" stroke-width="2.5" stroke-dasharray="7 7"/></g><g id="exRes"><rect x="556" y="190" width="96" height="50" rx="14" fill="#474b54" stroke="#a9aeb9" stroke-width="3"/><circle cx="574" cy="205" r="3" fill="#17181b"/><circle cx="574" cy="215" r="3" fill="#17181b"/><circle cx="574" cy="225" r="3" fill="#17181b"/><circle cx="589" cy="205" r="3" fill="#17181b"/><circle cx="589" cy="215" r="3" fill="#17181b"/><circle cx="589" cy="225" r="3" fill="#17181b"/><circle cx="604" cy="205" r="3" fill="#17181b"/><circle cx="604" cy="215" r="3" fill="#17181b"/><circle cx="604" cy="225" r="3" fill="#17181b"/><circle cx="619" cy="205" r="3" fill="#17181b"/><circle cx="619" cy="215" r="3" fill="#17181b"/><circle cx="619" cy="225" r="3" fill="#17181b"/><circle cx="634" cy="205" r="3" fill="#17181b"/><circle cx="634" cy="215" r="3" fill="#17181b"/><circle cx="634" cy="225" r="3" fill="#17181b"/><rect x="556" y="320" width="96" height="50" rx="14" fill="#474b54" stroke="#a9aeb9" stroke-width="3"/><circle cx="574" cy="335" r="3" fill="#17181b"/><circle cx="574" cy="345" r="3" fill="#17181b"/><circle cx="574" cy="355" r="3" fill="#17181b"/><circle cx="589" cy="335" r="3" fill="#17181b"/><circle cx="589" cy="345" r="3" fill="#17181b"/><circle cx="589" cy="355" r="3" fill="#17181b"/><circle cx="604" cy="335" r="3" fill="#17181b"/><circle cx="604" cy="345" r="3" fill="#17181b"/><circle cx="604" cy="355" r="3" fill="#17181b"/><circle cx="619" cy="335" r="3" fill="#17181b"/><circle cx="619" cy="345" r="3" fill="#17181b"/><circle cx="619" cy="355" r="3" fill="#17181b"/><circle cx="634" cy="335" r="3" fill="#17181b"/><circle cx="634" cy="345" r="3" fill="#17181b"/><circle cx="634" cy="355" r="3" fill="#17181b"/></g><text x="604" y="288" class="lbl sm" text-anchor="middle">RESONATORS</text></g>
+ <g class="part" data-part="muf" tabindex="0" role="button" aria-label="Mufflers"><g id="exMufG" opacity="0"><rect x="712" y="173" width="150" height="84" rx="8" fill="none" stroke="#E03E2D" stroke-width="2.5" stroke-dasharray="7 7"/><rect x="712" y="303" width="150" height="84" rx="8" fill="none" stroke="#E03E2D" stroke-width="2.5" stroke-dasharray="7 7"/></g><g id="exMuf"><rect x="712" y="173" width="150" height="84" rx="16" fill="#474b54" stroke="#a9aeb9" stroke-width="3"/><path d="M762,176v50M812,254v-50" stroke="#17181b" stroke-width="5"/><rect x="712" y="303" width="150" height="84" rx="16" fill="#474b54" stroke="#a9aeb9" stroke-width="3"/><path d="M762,306v50M812,384v-50" stroke="#17181b" stroke-width="5"/></g><text x="790" y="288" class="lbl sm" text-anchor="middle">MUFFLERS</text></g>
+ <g class="part" data-part="valve" tabindex="0" role="button" aria-label="Exhaust valves"><g id="exV" opacity="0">
+  <circle cx="787" cy="150" r="21" fill="#0d0d0d" stroke="#f2f2f2" stroke-width="4"/><line id="exV1" x1="787" y1="133" x2="787" y2="167" stroke="#E03E2D" stroke-width="7"/>
+  <circle cx="787" cy="410" r="21" fill="#0d0d0d" stroke="#f2f2f2" stroke-width="4"/><line id="exV2" x1="787" y1="393" x2="787" y2="427" stroke="#E03E2D" stroke-width="7"/>
+  <text x="787" y="116" class="lbl sm" text-anchor="middle" id="exVT">VALVE SHUT</text></g></g>
+ <g id="exArcs" fill="none" stroke="#ff7a1a" stroke-width="4" style="pointer-events:none"></g>
+ <g stroke="#cfcfcf" stroke-width="5" fill="#0d0d0d"><ellipse cx="905" cy="215" rx="7" ry="15"/><ellipse cx="905" cy="345" rx="7" ry="15"/></g>
+
+ <g class="part" data-part="sound" tabindex="0" role="button" aria-label="Sound">
+  <rect x="20" y="452" width="600" height="96" rx="6" class="box"/>
+  <text x="36" y="482" class="lbl xs">SOUND</text>
+  <path id="exW" fill="none" stroke="#ff7a1a" stroke-width="4" stroke-linejoin="round" d="M190,500H606"/>
+  <rect x="640" y="452" width="340" height="96" rx="6" class="box"/>
+  <text x="656" y="482" class="lbl xs">LOUDNESS</text>
+  <rect x="656" y="502" width="308" height="22" fill="#262626"/><rect id="exL" x="656" y="502" width="60" height="22" fill="#5fd38d"/>
+ </g>
+ <script>
+ (function () {
+  var $ = function (i) { return document.getElementById(i); }, NS = 'http://www.w3.org/2000/svg';
+  var keys = ['h', 'x', 'cat', 'res', 'muf', 'by', 'open', 'amp', 'f', 'rasp', 'lump'];
+  var C = { h: 0, x: 0, cat: 1, res: 1, muf: 1, by: 0, open: 0, amp: .2, f: 9, rasp: 0, lump: .2 }, T = {}, name = 'FULL SYSTEM', time = 4, last = 0;
+  keys.forEach(function (k) { T[k] = C[k]; });
+  // firing pattern of a cross-plane V8: two cylinders on the same bank fire back to back twice per cycle
+  var FIRE = [[0, 0], [1, 0], [0, 3], [1, 3], [1, 1], [0, 2], [1, 2], [0, 1]], CX = [54, 94, 134, 174], CYC = 1.9, V = 250;
+  function poly(p) { var s = [0]; for (var i = 1; i < p.length; i++) s.push(s[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); return { p: p, s: s, L: s[s.length - 1] }; }
+  function at(r, d) { var i = 1; while (i < r.s.length - 1 && r.s[i] < d) i++; var q = (d - r.s[i - 1]) / (r.s[i] - r.s[i - 1]); return [r.p[i - 1][0] + (r.p[i][0] - r.p[i - 1][0]) * q, r.p[i - 1][1] + (r.p[i][1] - r.p[i - 1][1]) * q]; }
+  function route(b, c, kind) {
+   var y = b ? 345 : 215, o = b ? 215 : 345, x = CX[c], out = kind === 'xs' || kind === 'hb' ? o : y;
+   var a = [[x, b ? 315 : 245], [x, b ? 380 : 180], [225, b ? 380 : 180], [265, y]];
+   var m = kind === 'xs' ? [[408, y], [460, 280], [512, o]] : kind === 'xk' ? [[408, y], [460, 280], [512, y]] : kind === 'hb' ? [[460, y], [460, o]] : [];
+   var e = kind === 'v' ? [[684, y], [706, b ? 410 : 150], [868, b ? 410 : 150], [890, y]] : [];
+   return poly(a.concat(m, e, [[905, out]]));
+  }
+  var R = [];   // [route, slot, weight(C, x), size]
+  FIRE.forEach(function (q, i) {
+   R.push([route(q[0], q[1], 's'), i, function (x) { return 1 - C.x; }, 1]);
+   R.push([route(q[0], q[1], 'xs'), i, function (x) { return C.x * (x > 460 ? .8 : 0); }, .85]);
+   R.push([route(q[0], q[1], 'xk'), i, function (x) { return C.x * (x > 460 ? .8 : 1); }, .95]);
+   R.push([route(q[0], q[1], 'hb'), i, function (x, y, d, r) { return d > r.s[4] ? C.h * .6 : 0; }, .62]);
+   R.push([route(q[0], q[1], 'v'), i, function (x) { return x > 684 ? C.by * C.open : 0; }, 1]);
+  });
+  var G = $('exP'), pool = [], arcs = [];
+  function dot(i) { if (!pool[i]) { pool[i] = document.createElementNS(NS, 'circle'); G.appendChild(pool[i]); } return pool[i]; }
+  [215, 345].forEach(function (y) { for (var i = 0; i < 4; i++) { var p = document.createElementNS(NS, 'path'); $('exArcs').appendChild(p); arcs.push([p, y, i / 4]); } });
+  function op(id, v) { $(id).setAttribute('opacity', v.toFixed(2)); }
+  function render() {
+   var n = 0;
+   R.forEach(function (q) {
+    var r = q[0], d = ((time - q[1] * CYC / 8) % CYC + CYC) % CYC * V;
+    for (; d < r.L; d += CYC * V) {
+     var p = at(r, d), w = q[2](p[0], p[1], d, r), sz = 1;
+     if (w < .03) continue;
+     if (p[0] > 604) sz *= 1 - .12 * C.res;
+     if (p[0] > 740 && Math.abs(p[1] - 280) < 80) { sz *= 1 - .5 * C.muf; w *= 1 - .35 * C.muf - .25 * C.open * C.by; }
+     var c = dot(n++);
+     c.setAttribute('cx', p[0].toFixed(1)); c.setAttribute('cy', p[1].toFixed(1)); c.setAttribute('r', (8.5 * q[3] * sz).toFixed(1));
+     c.setAttribute('fill', p[0] < 330 ? '#ff8a2a' : p[0] < 700 ? '#ff7a1a' : '#e8641a'); c.setAttribute('opacity', Math.min(1, w).toFixed(2));
+    }
+   });
+   for (var i = n; i < pool.length; i++) pool[i].setAttribute('opacity', 0);
+   document.querySelectorAll('#exSvg .exc').forEach(function (c, i) {
+    var b = i > 3 ? 1 : 0, k = 0; FIRE.forEach(function (q, j) { if (q[0] === b && q[1] === i % 4) k = j; });
+    var a = ((time - k * CYC / 8) % CYC + CYC) % CYC; c.setAttribute('fill', a < .28 ? '#ff7a1a' : '#0b0b0b');
+   });
+   op('exNo', Math.max(0, 1 - C.x - C.h)); op('exH', C.h); op('exX', C.x);
+   op('exCat', C.cat); op('exCatG', 1 - C.cat); op('exRes', C.res); op('exResG', 1 - C.res); op('exMuf', C.muf); op('exMufG', 1 - C.muf);
+   op('exBy', C.by); op('exV', C.by);
+   [['exV1', 150], ['exV2', 410]].forEach(function (v) { $(v[0]).setAttribute('transform', 'rotate(' + (90 * C.open).toFixed(1) + ' 787 ' + v[1] + ')'); $(v[0]).setAttribute('stroke', C.open > .5 ? '#5fd38d' : '#E03E2D'); });
+   $('exVT').textContent = C.open > .5 ? 'VALVE OPEN' : 'VALVE SHUT';
+   $('exName').textContent = name;
+   var loud = C.amp + (T.by ? (C.open - 1) * .38 * C.by : 0);
+   arcs.forEach(function (a) {
+    var q = (time * 1.1 + a[2]) % 1, r = 14 + q * (18 + 50 * loud), k = r * .72;
+    a[0].setAttribute('d', 'M' + (912 + r * .7).toFixed(1) + ',' + (a[1] - k).toFixed(1) + ' A' + r.toFixed(1) + ',' + r.toFixed(1) + ' 0 0 1 ' + (912 + r * .7).toFixed(1) + ',' + (a[1] + k).toFixed(1));
+    a[0].setAttribute('opacity', ((1 - q) * Math.min(1, loud * 1.1)).toFixed(2));
+   });
+   var s = ''; for (var x = 0; x <= 416; x += 4) {
+    var u = x / 416 * 2 * Math.PI, e = 1 - C.lump + C.lump * Math.max(0, Math.sin(u * 3 - time * 3)) * 1.3;
+    var v = Math.sin(u * C.f - time * 7) * e + C.rasp * (Math.sin(u * 41 - time * 23) * .6 + Math.sin(u * 67 + time * 31) * .4);
+    s += (x ? 'L' : 'M') + (190 + x) + ',' + (500 - Math.max(-1, Math.min(1, v * .9)) * 40 * loud * Math.min(1, x / 30, (416 - x) / 30)).toFixed(1);
+   }
+   $('exW').setAttribute('d', s);
+   $('exL').setAttribute('width', (308 * Math.min(1, loud)).toFixed(1)); $('exL').setAttribute('fill', loud < .4 ? '#5fd38d' : loud < .72 ? '#f0b429' : '#E03E2D');
+  }
+  function mix(k) { keys.forEach(function (n) { C[n] += (T[n] - C[n]) * k; }); }
+  var opened = 0;
+  window.labHook = {
+   step: function (st) {
+    var d = st.ex || {}; keys.forEach(function (k) { if (k in d) T[k] = d[k]; }); if (d.name) name = d.name; opened = 0; if (T.by) T.open = 0;
+    setTimeout(function () { if (performance.now() - last > 45) { if (T.by) T.open = 1; mix(1); render(); } }, 60);   // paused or reduced motion: jump straight to the new state
+   },
+   tick: function (dt) {
+    last = dt ? performance.now() : 0; time += dt; opened += dt;
+    if (T.by && opened > 2.2) T.open = 1;
+    mix(dt ? Math.min(1, dt / .3) : 1); render();
+   }
+  };
+ })();
+ </script>
+</svg>

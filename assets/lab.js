@@ -234,3 +234,63 @@
   advance(0); draw(); drawFades();
   setPlaying(playing);
 })();
+
+/* Small looping figures inside articles: <svg data-pulses="cycle-seconds px-per-second">
+     path.guide[data-t]   pulses at these fractions of the cycle; data-r size, data-w strength,
+                          data-from hides them before that distance (px),
+                          data-coll="px s" makes them reach that distance after s seconds
+     path[data-strip="x y w h"]  arrival trace: one spike each time a pulse reaches its data-coll point */
+(function () {
+  var NS = 'http://www.w3.org/2000/svg', reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  [].forEach.call(document.querySelectorAll('svg[data-pulses]'), function (svg) {
+    var v = svg.getAttribute('data-pulses').split(' ').map(Number), T = v[0], V = v[1], t = T * 3.1, last = 0, on = false;
+    var layer = document.createElementNS(NS, 'g'), P = [], arr = [];
+    var guides = [].slice.call(svg.querySelectorAll('path.guide[data-t]'));
+    guides[guides.length - 1].parentNode.insertBefore(layer, guides[guides.length - 1].nextSibling);
+    guides.forEach(function (g) {
+      var L = g.getTotalLength(), pts = [], n = 300, c = (g.getAttribute('data-coll') || '0 0').split(' ').map(Number);
+      for (var i = 0; i <= n; i++) { var p = g.getPointAtLength(L * i / n); pts.push([p.x, p.y]); }
+      var life = c[1] ? c[1] + (L - c[0]) / V : L / V;
+      g.getAttribute('data-t').split(' ').map(Number).forEach(function (f) {
+        if (c[1]) arr.push(f * T + c[1]);
+        for (var k = 0; k < Math.ceil(life / T); k++) {
+          var o = document.createElementNS(NS, 'circle');
+          o.setAttribute('r', g.getAttribute('data-r')); o.setAttribute('fill', '#ff7a1a'); layer.appendChild(o);
+          P.push({ o: o, t0: f * T, k: k, pts: pts, L: L, c: c, from: +(g.getAttribute('data-from') || 0), w: +(g.getAttribute('data-w') || 1) });
+        }
+      });
+    });
+    var strip = svg.querySelector('[data-strip]'), S = strip && strip.getAttribute('data-strip').split(' ').map(Number);
+    function draw() {
+      P.forEach(function (p) {
+        var a = ((t - p.t0) % T + T) % T + p.k * T, d = p.c[1] ? (a < p.c[1] ? a / p.c[1] * p.c[0] : p.c[0] + (a - p.c[1]) * V) : a * V;
+        var show = d <= p.L && d >= p.from, q = p.pts[Math.min(300, Math.max(0, Math.round(d / p.L * 300)))];
+        p.o.setAttribute('cx', q[0].toFixed(1)); p.o.setAttribute('cy', q[1].toFixed(1)); p.o.setAttribute('opacity', show ? p.w : 0);
+      });
+      if (!strip) return;
+      var s = '';
+      for (var x = 0; x <= S[2]; x += 3) {
+        var at = t - (1 - x / S[2]) * 2 * T, y = 0;
+        arr.forEach(function (a) { var e = ((at - a) % T + 1.5 * T) % T - T / 2; y += Math.exp(-e * e / (2 * 0.0011 * T)); });
+        s += (x ? 'L' : 'M') + (S[0] + x) + ',' + (S[1] - Math.min(1, y) * S[3]).toFixed(1);
+      }
+      strip.setAttribute('d', s);
+    }
+    function loop(now) { if (!on || document.hidden) { on = false; return; } t += Math.min(0.05, (now - last) / 1000); last = now; draw(); requestAnimationFrame(loop); }
+    function go() { if (!on && !reduce.matches) { on = true; last = performance.now(); requestAnimationFrame(loop); } }
+    draw();
+    var seen = false;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) go(); else on = false; }).observe(svg);
+    else { seen = true; go(); }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && seen) go(); });
+  });
+})();
+
+/* Video cover inside an article: the TikTok player only loads when it's tapped */
+[].forEach.call(document.querySelectorAll('.avid-play'), function (b) {
+  b.addEventListener('click', function () {
+    var i = document.createElement('iframe');
+    i.src = b.dataset.src; i.title = b.dataset.title; i.allow = 'fullscreen; encrypted-media'; i.allowFullscreen = true; i.className = 'avid-play';
+    b.replaceWith(i); if (window.umami) umami.track('lab-article-video-play');
+  });
+});

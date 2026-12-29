@@ -30,7 +30,7 @@ def words(o):
     if isinstance(o, str):
         return len(o.split())
     if isinstance(o, dict):
-        return sum(words(v) for k, v in o.items() if k not in ("slug", "parts", "animation_steps", "init", "visual", "chips", "legend", "see_also", "toc", "floor_text", "floor_label"))
+        return sum(words(v) for k, v in o.items() if k not in ("slug", "parts", "animation_steps", "init", "visual", "chips", "legend", "see_also", "toc", "floor_text", "floor_label", "figures"))
     if isinstance(o, list):
         return sum(words(v) for v in o)
     return 0
@@ -186,6 +186,10 @@ def render_item(a, it):
         return '<ol class="steps">' + "".join(f"<li><b>{E(t)}</b>{md(x)}</li>" for t, x in v) + "</ol>"
     if k == "myths":
         return '<div class="myths">' + "".join(f'<div class="box myth"><small>Myth {i+1:02d}</small><b>{E(t)}</b><p>{md(x)}</p></div>' for i, (t, x) in enumerate(v)) + "</div>"
+    if k == "video":
+        vid = video_id(v["url"])
+        return (f'<div class="box avid"><button class="avid-play" type="button" data-src="{E(player(vid))}" data-title="{E(v["title"])}" aria-label="Play video: {E(v["title"])}" style="background-image:url({E(v["img"])})"></button>'
+                f'<div><small>{E(v["label"])}</small><b class="it">{E(v["title"])}</b><p>{md(v["text"])}</p><a class="btn2" href="{E(v["url"])}" target="_blank" rel="noopener" data-umami-event="lab-video-tiktok">Open on TikTok</a></div></div>')
     raise ValueError("unknown block " + k)
 
 
@@ -385,14 +389,23 @@ def article_page(a, arts):
 """
 
 
+def video_id(url):
+    m = re.search(r"/video/(\d+)", url)
+    if not m:
+        raise SystemExit(f"not a full TikTok video link: {url}")
+    return m.group(1)
+
+
+def player(vid):
+    return f"https://www.tiktok.com/player/v1/{vid}?music_info=0&description=0&rel=0&native_context_menu=0"
+
+
 def video_section():
     """Our own videos on the landing page (site.json "videos"). The TikTok player loads when it scrolls into view."""
     out = ""
     for v in SITE.get("videos", []):
-        m = re.search(r"/video/(\d+)", v["url"])
-        if not m:
-            raise SystemExit(f"site.json: not a full TikTok video link: {v['url']}")
-        src = f"https://www.tiktok.com/player/v1/{m.group(1)}?music_info=0&description=0&rel=0&native_context_menu=0"
+        src = player(video_id(v["url"]))
+        guide = f'<a class="btn2 solid" href="{E(v["article"])}" data-umami-event="lab-video-article">Read the full guide</a>' if v.get("article") else ""
         pts = "".join(f"<li><b>{E(t)}</b><span>{E(d)}</span></li>" for t, d in v["points"])
         out += f"""
  <section class="watch" id="{E(v['id'])}">
@@ -402,7 +415,7 @@ def video_section():
    <h2 class="it">{E(v['title'])}</h2>
    <p>{E(v['intro'])}</p>
    <ol>{pts}</ol>
-   <a class="btn2" href="{E(v['url'])}" target="_blank" rel="noopener" data-umami-event="lab-video-tiktok">Open on TikTok</a>
+   <div class="btns">{guide}<a class="btn2" href="{E(v['url'])}" target="_blank" rel="noopener" data-umami-event="lab-video-tiktok">Open on TikTok</a></div>
   </div>
  </section>"""
     return out
