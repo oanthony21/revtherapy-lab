@@ -7,12 +7,14 @@ Output: <slug>/index.html for each article, index.html (landing page with
 Animated diagrams live in partials/<visual>.svg and are inlined into the page;
 assets/lab.js drives them. Share images live in img/<slug>/.
 """
-import json, glob, os, html, datetime, re
+import json, glob, os, html, datetime, re, hashlib
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = json.load(open(os.path.join(ROOT, "site.json"), encoding="utf-8"))
 CATS = SITE["categories"]
 E = lambda s: html.escape(str(s), quote=True)
+# version tag from the file's content, so visitors never see new HTML with an old cached stylesheet or script
+VER = lambda f: hashlib.md5(open(os.path.join(ROOT, "assets", f), "rb").read()).hexdigest()[:8]
 
 
 def load_articles():
@@ -58,7 +60,7 @@ def head(title, desc, url, image, extra=""):
 <meta property="og:image" content="{E(image)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0d0d'/%3E%3Ctext x='16' y='24' font-family='Arial' font-weight='900' font-style='italic' font-size='22' fill='%23E03E2D' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={VER('style.css')}">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="{E(SITE['umami_id'])}"></script>
 {extra}
 </head>
@@ -377,7 +379,7 @@ def article_page(a, arts):
  {main_html}
 </main>
 {footer()}
-<script src="/assets/lab.js" defer></script>
+<script src="/assets/lab.js?v={VER('lab.js')}" defer></script>
 </body>
 </html>
 """
