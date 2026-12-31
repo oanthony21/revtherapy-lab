@@ -1,0 +1,22 @@
+<svg class="dia fig" viewBox="0 0 900 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jump-lead connection order, simplified: 1, red clamp on the flat car's positive point; 2, red clamp on the donor's positive; 3, black clamp on the donor's negative; 4, black clamp on the flat car's designated earth point, away from the battery, where the handbook specifies it. Remove in reverse order.">
+ <defs><pattern id="gJ" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern></defs>
+ <rect width="900" height="430" fill="url(#gJ)"/>
+ <text x="210" y="44" class="lbl" text-anchor="middle">FLAT CAR</text>
+ <text x="690" y="44" class="lbl" text-anchor="middle">DONOR / BOOSTER</text>
+ <rect x="100" y="150" width="220" height="130" rx="10" fill="#1d1d1d" stroke="#777" stroke-width="3"/><text x="210" y="226" class="lbl xs" text-anchor="middle">FLAT BATTERY</text>
+ <rect x="580" y="150" width="220" height="130" rx="10" fill="#1d1d1d" stroke="#777" stroke-width="3"/><text x="690" y="226" class="lbl xs" text-anchor="middle">GOOD BATTERY</text>
+ <rect x="130" y="128" width="40" height="22" rx="3" fill="#333" stroke="#9a9a9a" stroke-width="2"/><rect x="250" y="128" width="40" height="22" rx="3" fill="#3a1410" stroke="#E03E2D" stroke-width="2"/>
+ <rect x="610" y="128" width="40" height="22" rx="3" fill="#3a1410" stroke="#E03E2D" stroke-width="2"/><rect x="730" y="128" width="40" height="22" rx="3" fill="#333" stroke="#9a9a9a" stroke-width="2"/>
+ <text x="150" y="120" class="lbl sm" text-anchor="middle">−</text><text x="270" y="120" class="lbl sm" text-anchor="middle" style="fill:#ff6a4a">+</text><text x="630" y="120" class="lbl sm" text-anchor="middle" style="fill:#ff6a4a">+</text><text x="750" y="120" class="lbl sm" text-anchor="middle">−</text>
+ <path d="M270,128 C330,60 570,60 630,128" fill="none" stroke="#E03E2D" stroke-width="8"/>
+ <path d="M750,150 C790,330 520,400 260,360" fill="none" stroke="#cfcfcf" stroke-width="8" stroke-dasharray="14 8"/>
+ <rect x="200" y="340" width="70" height="36" rx="6" fill="#2a2a2a" stroke="#9a9a9a" stroke-width="2"/><text x="190" y="404" class="lbl xs" style="fill:#cfcfcf">EARTH POINT (BARE METAL)</text>
+ <g font-family="Barlow,sans-serif">
+  <circle cx="270" cy="96" r="20" fill="#E03E2D"/><text x="270" y="104" class="lbl sm" text-anchor="middle" style="fill:#fff">1</text>
+  <circle cx="630" cy="96" r="20" fill="#E03E2D"/><text x="630" y="104" class="lbl sm" text-anchor="middle" style="fill:#fff">2</text>
+  <circle cx="790" cy="190" r="20" fill="#cfcfcf"/><text x="790" y="198" class="lbl sm" text-anchor="middle" style="fill:#0d0d0d">3</text>
+  <circle cx="300" cy="330" r="20" fill="#cfcfcf"/><text x="300" y="338" class="lbl sm" text-anchor="middle" style="fill:#0d0d0d">4</text>
+ </g>
+ <text x="450" y="40" class="lbl xs" text-anchor="middle" style="fill:#ff6a4a">RED: + TO +</text>
+ <text x="560" y="420" class="lbl xs" style="fill:#8a8a8a">REMOVE IN REVERSE ORDER: 4 · 3 · 2 · 1</text>
+</svg>

@@ -1,0 +1,625 @@
+{
+  "slug": "why-is-my-car-battery-flat",
+  "order": 7,
+  "category": "car-knowledge",
+  "title": "Why Is My Car Battery Flat?",
+  "seo_title": "Why Is My Car Battery Flat? Causes, Tests & Safe Jump-Starting",
+  "description": "Why a car battery goes flat: parasitic draw, old batteries, charging faults, short trips and cold. How to test it, read the voltage, jump-start safely and stop it happening again. With a live animated diagram.",
+  "kicker": "Charge it. Test it. Find the cause.",
+  "standfirst": "A car that won't start doesn't automatically need a new battery. Learn what drains it, how to identify the cause, and what to check before replacing parts.",
+  "card_pitch": "Parked drain, starting burst, alternator recharge, short trips and faults: watch the charge rise and fall.",
+  "reviewed": "2026-12-31",
+  "visual": "battery-live",
+  "layout": "body",
+  "quick_answer": "A flat battery is a symptom, not a diagnosis. It may be old, discharged, poorly connected, undercharged or being drained while the car is parked. Start with simple checks, test the battery properly, then verify the charging system; if it keeps going flat while parked, investigate parasitic draw. **Charge it, test it, find the cause. Don't just jump-start it and hope the problem disappears.**",
+  "chips": [
+    [
+      "battery",
+      "c-en"
+    ],
+    [
+      "loads",
+      "c-yel"
+    ],
+    [
+      "starter",
+      "c-ex"
+    ],
+    [
+      "alternator",
+      "c-grn"
+    ],
+    [
+      "fault",
+      "c-en"
+    ],
+    [
+      "chart",
+      "c-sh"
+    ],
+    [
+      "status",
+      "c-sh"
+    ]
+  ],
+  "legend": [
+    [
+      "c-yel",
+      "Parked draw"
+    ],
+    [
+      "c-ex",
+      "Starting current"
+    ],
+    [
+      "c-grn",
+      "Charging"
+    ]
+  ],
+  "animation_steps": [
+    {
+      "text": "Parked: the alarm, keyless entry and control modules sip a little power. Over days or weeks, that adds up.",
+      "parts": [
+        "loads",
+        "battery",
+        "chart"
+      ],
+      "mode": "park",
+      "reset": 0.85,
+      "ms": 3800
+    },
+    {
+      "text": "Starting takes a <b>big burst of current</b> from the battery to crank the engine…",
+      "parts": [
+        "starter",
+        "battery",
+        "status"
+      ],
+      "mode": "start",
+      "ms": 3000
+    },
+    {
+      "text": "…then the alternator recharges it while you drive.",
+      "parts": [
+        "alternator",
+        "battery",
+        "chart"
+      ],
+      "mode": "drive",
+      "ms": 3600
+    },
+    {
+      "text": "Lots of short trips: each start can take more than the short drive puts back.",
+      "parts": [
+        "starter",
+        "alternator",
+        "chart"
+      ],
+      "mode": "short",
+      "ms": 6400
+    },
+    {
+      "text": "A fault, like a module that never goes to sleep or a light left on, drains it until <b>all you get is a click.</b>",
+      "parts": [
+        "fault",
+        "battery",
+        "starter",
+        "status"
+      ],
+      "mode": "fault",
+      "ms": 6500
+    }
+  ],
+  "parts": {
+    "battery": [
+      "12-volt battery",
+      "Stores energy for starting and for the car's electronics. The gauge shows its state of charge; the chart shows how it changes over (sped-up) time."
+    ],
+    "loads": [
+      "Parked loads (parasitic draw)",
+      "Even when locked, a modern car keeps some systems awake: alarm, keyless receiver, clock, telematics and control modules. Normally small, but it adds up over weeks."
+    ],
+    "starter": [
+      "Starter motor",
+      "Draws a very large current for a few seconds to crank the engine. With too little charge, the solenoid may only click."
+    ],
+    "alternator": [
+      "Alternator",
+      "Driven by the engine. It supplies the car's electrical needs while running and recharges the battery, but short trips may not give it time to replace what starting used."
+    ],
+    "fault": [
+      "Fault or something left on",
+      "A module that won't sleep, a stuck relay, a light, a dashcam or another accessory can drain the battery while the car looks switched off."
+    ],
+    "chart": [
+      "Charge over time",
+      "Simplified and sped up, not real data. The dashed red line marks roughly where there's no longer enough charge to crank the engine."
+    ],
+    "status": [
+      "Car status",
+      "Parked, starting, driving or won't start."
+    ]
+  },
+  "toc": [
+    [
+      "first",
+      "What \"flat\" means"
+    ],
+    [
+      "symptoms",
+      "Symptoms"
+    ],
+    [
+      "causes",
+      "Common causes"
+    ],
+    [
+      "diagnose",
+      "Diagnosis"
+    ],
+    [
+      "voltage",
+      "Voltage guide"
+    ],
+    [
+      "jump",
+      "Jump-start safely"
+    ],
+    [
+      "after",
+      "After a jump-start"
+    ],
+    [
+      "replacement",
+      "Replacement"
+    ],
+    [
+      "prevention",
+      "Prevention"
+    ],
+    [
+      "hybrid",
+      "Hybrids & EVs"
+    ],
+    [
+      "myths",
+      "Myths"
+    ]
+  ],
+  "body": [
+    {
+      "id": "first",
+      "title": "What does \"flat battery\" actually mean?",
+      "content": [
+        {
+          "lead": "A flat battery is one that cannot provide enough electrical energy to operate the vehicle as expected, especially to crank the engine."
+        },
+        {
+          "p": "In most conventional cars, the 12-volt battery powers the starter motor, control units, lighting and other electrical equipment. When the engine is running, the alternator generally supplies the vehicle's electrical demand and recharges the battery."
+        },
+        {
+          "p": "A battery can be flat because it has been discharged, because it has lost capacity with age, or because the charging system or electrical system is not working correctly. These are different problems, even if they produce similar symptoms."
+        },
+        {
+          "callout": [
+            "Key point",
+            "\"Flat\" describes the condition you notice. It does not identify the cause. Replacing the battery without finding the reason it went flat can leave you with the same problem again."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "symptoms",
+      "title": "The signs your battery may be flat",
+      "content": [
+        {
+          "cards": [
+            [
+              "Sign",
+              "Slow engine cranking",
+              "The starter turns the engine more slowly than usual, often with a laboured sound."
+            ],
+            [
+              "Sign",
+              "Rapid clicking",
+              "You hear repeated clicks when trying to start. The solenoid may engage without enough voltage or current to crank."
+            ],
+            [
+              "Sign",
+              "Dim or flickering lights",
+              "Interior or exterior lights may be unusually dim, or the dashboard may flicker during a start attempt."
+            ],
+            [
+              "Sign",
+              "No electrical response",
+              "The vehicle may show little or no response when you unlock it or turn the ignition on."
+            ]
+          ]
+        },
+        {
+          "p": "These symptoms are clues, not proof. A loose or corroded battery connection, failed starter motor, faulty earth cable or another electrical fault can imitate a weak battery."
+        }
+      ]
+    },
+    {
+      "id": "causes",
+      "title": "The most common reasons a battery goes flat",
+      "content": [
+        {
+          "steps": [
+            [
+              "The car was left unused",
+              "Even when parked, a modern car uses a small amount of electricity. Alarm systems, keyless-entry receivers, clocks, telematics and control modules may remain active. This standby consumption, known as **parasitic draw**, can gradually discharge a battery if the car sits for long enough."
+            ],
+            [
+              "Something was left switched on",
+              "Interior lights, headlights, a boot light, a dashcam or an accessory plugged into a socket can consume power while the engine is off. Some vehicles switch these systems off automatically; others may not, depending on equipment or a fault."
+            ],
+            [
+              "The battery is old or worn out",
+              "Battery capacity and starting performance decline over time. Heat, deep discharges, vibration and repeated short journeys can accelerate deterioration. A battery may show a reasonable resting voltage but still fail to deliver the high current required by the starter."
+            ],
+            [
+              "The alternator is not charging properly",
+              "If the alternator, voltage regulator, drive belt or associated wiring has a problem, the battery may not be replenished while driving. The vehicle can continue running for a while using the remaining electrical energy, then fail to restart after being switched off."
+            ],
+            [
+              "Lots of short journeys",
+              "Starting the engine uses a burst of energy. Very short trips may not give the charging system enough time to replace it, particularly when lights, heating, demisting and other electrical loads are in use."
+            ],
+            [
+              "Cold weather",
+              "Low temperatures reduce a battery's ability to deliver starting current, while the engine can require more effort to crank. Cold weather often exposes an existing weakness rather than being the only cause."
+            ],
+            [
+              "A parasitic electrical fault",
+              "A control module that does not go to sleep, a stuck relay, a faulty accessory or damaged wiring can draw more current than intended after the vehicle is locked. The battery then discharges while the car appears to be off."
+            ],
+            [
+              "Loose or corroded connections",
+              "Oxidation, dirt or a loose terminal can create electrical resistance. The battery may be charged, but the vehicle cannot reliably draw the current it needs. Poor connections can also interfere with charging."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagnose",
+      "title": "How to find out what is wrong",
+      "content": [
+        {
+          "p": "Start with simple checks, then test the battery and charging system. A voltage reading on its own cannot always tell you whether a battery is healthy."
+        },
+        {
+          "steps": [
+            [
+              "Check the obvious loads",
+              "Look for lights or accessories that may have been left on. Consider how long the car has been parked and whether the problem followed a period of inactivity."
+            ],
+            [
+              "Inspect the battery connections",
+              "With the vehicle switched off, look for loose terminals, corrosion, damaged cables or signs of leakage. Do not bridge the terminals with tools or jewellery. If the battery is cracked, swollen or leaking, do not attempt a jump-start."
+            ],
+            [
+              "Measure resting voltage",
+              "Use a suitable digital multimeter across the battery terminals. For a conventional 12V lead-acid battery at rest, around 12.6–12.8V often indicates a high state of charge; around 12.2V suggests partial discharge, and around 12.0V is substantially discharged. Readings vary with battery type, temperature and recent charging or use."
+            ],
+            [
+              "Test the battery under load",
+              "A proper battery tester checks whether the battery can deliver the required starting current. A weak battery can show acceptable resting voltage but collapse when asked to crank the engine."
+            ],
+            [
+              "Check the charging system",
+              "A technician can check charging behaviour and inspect the alternator, belt, wiring and battery-management system. Modern smart charging systems vary their voltage, so one fixed voltage range is not a universal pass/fail rule."
+            ],
+            [
+              "Investigate parasitic draw",
+              "If the battery and charging system test correctly but it repeatedly goes flat while parked, a technician can measure sleep-state current and isolate the circuit responsible. Some vehicles need time after locking for modules to shut down."
+            ]
+          ]
+        },
+        {
+          "callout": [
+            "Voltage is not a complete battery health test",
+            "A battery can be fully charged but have poor capacity or high internal resistance. Use a battery conductance/load test and the manufacturer's test procedure for a reliable assessment."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voltage",
+      "title": "Understanding 12V battery voltage",
+      "content": [
+        {
+          "p": "These are approximate reference points for a rested, conventional 12V lead-acid battery at moderate temperature. They are not universal specifications and should not be applied directly to every AGM, EFB, lithium or vehicle-specific battery system."
+        },
+        {
+          "table": {
+            "cols": [
+              "Approximate interpretation",
+              "What it suggests"
+            ],
+            "rows": [
+              [
+                "12.6–12.8V",
+                "High state of charge",
+                "Often fully or nearly fully charged"
+              ],
+              [
+                "About 12.4V",
+                "Partially charged",
+                "May need charging, depending on use and type"
+              ],
+              [
+                "About 12.2V",
+                "Low state of charge",
+                "Recharge and investigate why it discharged"
+              ],
+              [
+                "About 12.0V",
+                "Very low",
+                "Significantly discharged"
+              ],
+              [
+                "Below 12.0V",
+                "Deeply discharged",
+                "Prompt correct charging and testing are needed"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "For a meaningful resting-voltage check, let the battery settle after charging or driving, and account for surface charge where necessary. Follow the tester or vehicle manufacturer's instructions."
+        }
+      ]
+    },
+    {
+      "id": "jump",
+      "title": "How to jump-start a car safely",
+      "content": [
+        {
+          "p": "A jump-start can get a car running when its 12V battery is discharged, but it does not repair the cause. Follow the vehicle handbook first: some cars have designated jump points and specific procedures, especially hybrids and vehicles with battery-monitoring systems."
+        },
+        {
+          "figure": [
+            "jump-leads",
+            "Concept only. Follow the exact connection points and sequence in the vehicle and booster instructions."
+          ]
+        },
+        {
+          "steps": [
+            [
+              "Make it safe",
+              "Park safely, apply the parking brakes and switch off ignitions and electrical loads. Keep vehicles from touching if using another vehicle as the donor."
+            ],
+            [
+              "Read both handbooks",
+              "Confirm compatibility and locate the designated positive and earth/jump points."
+            ],
+            [
+              "Red lead: positive to positive",
+              "Connect the red positive lead to the positive point on the flat vehicle, then to the donor battery or booster positive point, following the equipment instructions."
+            ],
+            [
+              "Black lead: negative, then earth",
+              "Connect the black negative lead to the donor negative point if using a donor battery. Make the final negative connection to the designated earth point on the flat vehicle (not automatically to its battery negative terminal) when the manufacturer specifies this."
+            ],
+            [
+              "Start",
+              "Start the donor vehicle or activate the booster as instructed, then attempt to start the flat vehicle. Do not crank repeatedly for long periods."
+            ],
+            [
+              "Disconnect in reverse order",
+              "Once running, disconnect the leads in reverse order, keeping clamps from touching each other or moving parts."
+            ]
+          ]
+        },
+        {
+          "callout": [
+            "Stop if anything looks unsafe",
+            "Never jump-start a frozen, swollen, cracked, leaking or visibly damaged battery. Keep sparks and flames away from batteries, which can release explosive gas. Wear eye protection and do not lean over the battery. If unsure, use roadside assistance."
+          ]
+        },
+        {
+          "p": "Some vehicles, especially hybrids and EVs, have specific 12V jump-start procedures. Do not use high-voltage components or improvise connection points. A jump-start is not a way to charge a traction battery."
+        },
+        {
+          "link": [
+            "https://www.revtherapy.co/blog/noco-boost",
+            "No second car? Our gear review",
+            "NOCO Boost Plus GB40: the jump starter that lives in the glovebox"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "title": "What should you do after a jump-start?",
+      "content": [
+        {
+          "p": "Do not assume the battery is fixed because the engine has started. The alternator may restore some charge, but the time required depends on battery condition, temperature, vehicle charging strategy and electrical load. A short drive may not fully recharge a deeply discharged battery."
+        },
+        {
+          "ul": [
+            "Have the battery and charging system tested as soon as practical.",
+            "If deeply discharged, use a compatible mains charger and the correct charging mode where appropriate.",
+            "If a warning light remains on, electrical systems behave abnormally or the engine stops again, arrange professional diagnosis.",
+            "If the battery repeatedly goes flat after being charged, investigate parasitic draw or a charging fault rather than repeatedly jump-starting it."
+          ]
+        },
+        {
+          "callout": [
+            "Don't rely on idling as a guaranteed recharge",
+            "The charging system may not restore a deeply discharged battery quickly at idle, and smart charging strategies vary. A suitable charger is often the better way to fully recharge a serviceable battery."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "replacement",
+      "title": "When does the battery need replacing?",
+      "content": [
+        {
+          "p": "Replace a battery when testing shows it can no longer meet the vehicle's required capacity or starting performance, or when it is physically damaged. Age alone is not a definitive diagnosis, although older batteries are more likely to have deteriorated."
+        },
+        {
+          "p": "Choose the correct battery technology and specification. Vehicles with start-stop systems may require EFB or AGM batteries, and some cars need the replacement battery registered or coded to the battery-management system. Fitting the wrong type or skipping a required registration can affect charging strategy and battery life."
+        },
+        {
+          "table": {
+            "cols": [
+              "Common use",
+              "Key point"
+            ],
+            "rows": [
+              [
+                "Conventional flooded lead-acid",
+                "Many standard vehicles",
+                "Match size, capacity and terminal layout"
+              ],
+              [
+                "EFB",
+                "Some start-stop vehicles",
+                "Designed for more cycling than a basic flooded battery"
+              ],
+              [
+                "AGM",
+                "Many vehicles with higher electrical demands or start-stop systems",
+                "Needs compatible charging strategy and specification"
+              ],
+              [
+                "12V lithium",
+                "Selected specialist applications",
+                "Must be approved for the vehicle and charging system"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Check the owner's manual or parts specification for dimensions, polarity, technology, capacity and cold-cranking performance. Do not select a replacement based only on physical fit."
+        }
+      ]
+    },
+    {
+      "id": "prevention",
+      "title": "How to stop it happening again",
+      "content": [
+        {
+          "cards": [
+            [
+              "Tip",
+              "Keep the battery charged",
+              "If the car is parked for extended periods, consider a compatible smart maintainer, connected only as the manufacturer allows."
+            ],
+            [
+              "Tip",
+              "Take suitable journeys",
+              "Regular driving can help, but it is not a substitute for testing or charging a battery that is already weak."
+            ],
+            [
+              "Tip",
+              "Switch off accessories",
+              "Check lights, dashcams, chargers and aftermarket equipment when leaving the vehicle."
+            ],
+            [
+              "Tip",
+              "Check battery condition",
+              "Test an ageing battery before winter or a long trip, especially if starting has become slower."
+            ]
+          ]
+        },
+        {
+          "p": "For a car that is used infrequently, the best solution depends on standby consumption, battery chemistry and storage conditions. A battery maintainer can help, but it must be compatible and connected correctly."
+        },
+        {
+          "link": [
+            "https://www.revtherapy.co/blog/car-emergency-kit",
+            "Be ready for the next time",
+            "The car emergency kit: jumper cables and the rest of what belongs in your boot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hybrid",
+      "title": "What about hybrids and electric cars?",
+      "content": [
+        {
+          "p": "Most hybrids and battery-electric vehicles still have a low-voltage electrical system, commonly 12V, although some newer models use a different low-voltage architecture. This system powers control units, locks, lighting and other electronics. If the low-voltage battery is discharged or faulty, the vehicle may not wake up or enter its ready state even when the high-voltage traction battery has charge."
+        },
+        {
+          "p": "The high-voltage traction battery and low-voltage battery are separate systems. In many vehicles, a DC-DC converter supplies the low-voltage system when the vehicle is in the appropriate operating state. That does not mean every hybrid or EV can be jump-started using the same procedure as a conventional petrol car."
+        },
+        {
+          "callout": [
+            "Never touch orange high-voltage cables or components",
+            "Use only the manufacturer's designated low-voltage jump points and procedure. If unclear, contact roadside assistance or a qualified technician."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "myths",
+      "title": "Common battery myths",
+      "content": [
+        {
+          "myths": [
+            [
+              "\"If the car starts after a jump, the battery is healthy.\"",
+              "Not necessarily. A jump-start can temporarily overcome low charge. The battery may still have poor capacity or an underlying charging problem."
+            ],
+            [
+              "\"A long drive always fixes a flat battery.\"",
+              "A drive may restore some charge, but a deeply discharged or damaged battery may need a proper charger and a health test."
+            ],
+            [
+              "\"A new battery cannot go flat.\"",
+              "A new battery can discharge if something draws current while parked, if the charging system is faulty or if the vehicle is not used enough."
+            ],
+            [
+              "\"A 12.6V reading proves the battery is good.\"",
+              "Resting voltage indicates state of charge, not the battery's full ability to deliver current. A load or conductance test is also important."
+            ],
+            [
+              "\"Cold weather kills every battery.\"",
+              "Cold reduces available performance and increases starting demands. It often reveals a battery that was already weak."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "Educational content only. Battery systems and jump-start procedures vary by vehicle. Always follow the owner's manual and battery manufacturer's instructions. If a battery is damaged or you are unsure about the procedure, use qualified assistance.",
+  "sources": [
+    [
+      "RAC: How to jump start a car in 10 steps",
+      "https://www.rac.co.uk/drive/advice/car-maintenance/how-to-jump-start-a-car/"
+    ],
+    [
+      "The AA: Using jump leads safely",
+      "https://theaa.com/breakdown-cover/advice/using-jump-leads"
+    ],
+    [
+      "Which?: How to jump-start your car safely",
+      "https://www.which.co.uk/reviews/new-and-used-cars/article/how-to-jump-start-your-car-safely"
+    ]
+  ],
+  "see_also": [
+    [
+      "https://www.revtherapy.co/blog/noco-boost",
+      "Gear review",
+      "NOCO Boost Plus GB40 jump starter: start a flat car without a second car"
+    ],
+    [
+      "https://www.revtherapy.co/blog/car-emergency-kit",
+      "Gear guide",
+      "The car emergency kit: jumper cables, tow strap and the rest"
+    ],
+    [
+      "https://www.revtherapy.co/blog/ancel-obd2-scanner",
+      "Gear review",
+      "ANCEL AD410 OBD2 scanner: read the fault codes after an electrical problem"
+    ]
+  ],
+  "see_also_title": "Gear & guides for this"
+}

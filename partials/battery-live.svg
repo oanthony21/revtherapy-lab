@@ -1,0 +1,120 @@
+<svg class="dia" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bt-t bt-d">
+ <title id="bt-t">Simplified 12-volt battery energy flow</title>
+ <desc id="bt-d">A 12-volt battery with a charge gauge and a chart of its charge over time. When parked, small loads such as the alarm slowly drain it. Starting the engine takes a big burst of current through the starter motor. While driving, the alternator recharges it. Lots of short trips take more than they put back. A fault that keeps drawing current drains it until the starter only clicks.</desc>
+ <defs><pattern id="gridBt" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern></defs>
+ <rect width="1000" height="560" fill="url(#gridBt)"/>
+
+ <!-- current lines -->
+ <path d="M220,160 H300 V250 H330" fill="none" stroke="#262626" stroke-width="10"/>
+ <path id="btLoadL" d="M330,250 H300 V160 H220" fill="none" stroke="#f0b429" stroke-width="5" stroke-dasharray="6 10" opacity="0"/>
+ <path d="M220,370 H300 V330 H330" fill="none" stroke="#262626" stroke-width="10"/>
+ <path id="btFaultL" d="M330,330 H300 V370 H220" fill="none" stroke="#E03E2D" stroke-width="5" stroke-dasharray="6 10" opacity="0"/>
+ <path d="M560,240 H640 V135 H700" fill="none" stroke="#262626" stroke-width="16"/>
+ <path id="btStartL" d="M560,240 H640 V135 H700" fill="none" stroke="#ff7a1a" stroke-width="9" stroke-dasharray="10 10" opacity="0"/>
+ <path d="M700,425 H640 V330 H560" fill="none" stroke="#262626" stroke-width="12"/>
+ <path id="btAltL" d="M700,425 H640 V330 H560" fill="none" stroke="#59d38c" stroke-width="6" stroke-dasharray="8 10" opacity="0"/>
+
+ <!-- status -->
+ <g class="part" data-part="status" tabindex="0" role="button" aria-label="Car status">
+  <rect x="330" y="40" width="230" height="110" rx="8" class="box"/>
+  <text x="350" y="76" class="lbl xs opt">CAR</text><text id="btCar" x="350" y="108" class="lbl">PARKED</text>
+  <text id="btEng" x="350" y="136" class="lbl xs">ENGINE OFF</text>
+ </g>
+
+ <!-- loads -->
+ <g class="part" data-part="loads" tabindex="0" role="button" aria-label="Parked loads">
+  <rect x="30" y="110" width="190" height="100" rx="8" class="box"/>
+  <text x="46" y="146" class="lbl sm" style="fill:#f0b429">ASLEEP, BUT ON</text>
+  <text x="46" y="174" class="lbl xs opt">Alarm · keyless</text><text x="46" y="196" class="lbl xs opt">clock · modules</text>
+ </g>
+ <g class="part" data-part="fault" tabindex="0" role="button" aria-label="Fault or light left on">
+  <rect x="30" y="320" width="190" height="100" rx="8" class="box" id="btFaultBox"/>
+  <text x="46" y="356" class="lbl sm" style="fill:#ff6a4a">FAULT / LEFT ON</text>
+  <text x="46" y="384" class="lbl xs opt">Module that won't sleep</text><text x="46" y="406" class="lbl xs opt">light, dashcam…</text>
+ </g>
+
+ <!-- battery -->
+ <g class="part" data-part="battery" tabindex="0" role="button" aria-label="12-volt battery">
+  <rect x="370" y="196" width="40" height="22" rx="3" fill="#333" stroke="#9a9a9a" stroke-width="2"/><rect x="480" y="196" width="40" height="22" rx="3" fill="#333" stroke="#E03E2D" stroke-width="2"/>
+  <text x="390" y="190" class="lbl sm" text-anchor="middle">−</text><text x="500" y="190" class="lbl sm" text-anchor="middle" style="fill:#ff6a4a">+</text>
+  <rect x="330" y="216" width="230" height="150" rx="10" fill="#1d1d1d" stroke="#777" stroke-width="3"/>
+  <text x="445" y="252" class="lbl sm" text-anchor="middle">12V BATTERY</text>
+  <rect x="352" y="272" width="186" height="34" rx="6" fill="#111" stroke="#555" stroke-width="2"/>
+  <rect id="btBar" x="355" y="275" width="150" height="28" rx="4" fill="#59d38c"/>
+  <text id="btLvl" x="445" y="344" class="lbl sm" text-anchor="middle">CHARGE: GOOD</text>
+ </g>
+
+ <!-- starter -->
+ <g class="part" data-part="starter" tabindex="0" role="button" aria-label="Starter motor">
+  <rect x="700" y="90" width="270" height="90" rx="8" class="box" id="btStartBox"/>
+  <rect x="718" y="112" width="70" height="46" rx="10" fill="#2a2a2a" stroke="#9a9a9a" stroke-width="2"/>
+  <g id="btStartGear" transform="translate(806 135)"><circle r="16" fill="#3a3a3a" stroke="#cfcfcf" stroke-width="3" stroke-dasharray="5 4"/></g>
+  <text x="836" y="128" class="lbl sm">STARTER</text><text id="btClick" x="836" y="158" class="lbl xs">MOTOR</text>
+ </g>
+
+ <!-- alternator -->
+ <g class="part" data-part="alternator" tabindex="0" role="button" aria-label="Alternator">
+  <rect x="700" y="380" width="270" height="90" rx="8" class="box"/>
+  <g id="btAltRot" transform="translate(745 425)"><circle r="28" fill="#1c1c1c" stroke="#59d38c" stroke-width="3"/><path d="M-20 0H20M0-20V20M-14-14L14 14M-14 14L14-14" stroke="#59d38c" stroke-width="3"/></g>
+  <text x="790" y="418" class="lbl sm">ALTERNATOR</text><text x="790" y="446" class="lbl xs opt">Recharges it</text>
+ </g>
+
+ <!-- chart -->
+ <g class="part" data-part="chart" tabindex="0" role="button" aria-label="Charge over time">
+  <rect x="330" y="400" width="320" height="130" rx="6" fill="#0f0f0f" stroke="#333"/>
+  <line x1="340" y1="512" x2="640" y2="512" stroke="#444" stroke-width="2"/>
+  <line x1="340" y1="470" x2="640" y2="470" stroke="#E03E2D" stroke-width="1.5" stroke-dasharray="5 6" opacity=".6"/>
+  <text x="644" y="474" class="lbl xs opt" text-anchor="end" style="fill:#E03E2D">TOO LOW TO START</text>
+  <polyline id="btHist" points="" fill="none" stroke="#59d38c" stroke-width="4" stroke-linejoin="round"/>
+  <text x="340" y="392" class="lbl xs opt">CHARGE OVER TIME</text>
+ </g>
+ <text x="985" y="548" class="tag" text-anchor="end">SIMPLIFIED · TIME SPED UP · NOT REAL DATA</text>
+ <script>
+ (function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var S = { q: 0.85, mode: 'park', t: 0, H: [], eng: false, crank: 0, alt: 0, ph: { l: 0, f: 0, s: 0, a: 0, g: 0, r: 0 }, hz: 0 };
+  var X0 = 342, X1 = 638, Yb = 512, Ht = 100, N = 120;
+  function col(q) { return q > 0.6 ? '#59d38c' : q > 0.35 ? '#f0b429' : '#E03E2D'; }
+  function lvl(q) { return q > 0.6 ? 'GOOD' : q > 0.35 ? 'LOW' : 'FLAT'; }
+  window.labHook = {
+   step: function (st) { S.mode = st.mode || S.mode; S.t = 0; if (st.reset) { S.q = st.reset; S.H = []; } },
+   tick: function (dt) {
+    S.t += dt;
+    var draw = 0, fault = 0, start = 0, chg = 0, eng = false, car = 'PARKED', click = false;
+    if (S.mode === 'park') { draw = 1; S.q -= 0.012 * dt; }
+    else if (S.mode === 'start' || S.mode === 'drive') {
+     var crankEnd = S.mode === 'start' ? 1.3 : -1;
+     if (S.t < crankEnd) { start = 1; S.q -= 0.09 * dt; car = 'STARTING'; eng = false; }
+     else { chg = 1; eng = true; car = 'DRIVING'; S.q = Math.min(0.92, S.q + 0.05 * dt); }
+    } else if (S.mode === 'short') {
+     var c = S.t % 3.2;
+     if (c < 0.9) { start = 1; S.q -= 0.1 * dt; car = 'STARTING'; }
+     else if (c < 2.1) { chg = 1; eng = true; car = 'SHORT TRIP'; S.q += 0.03 * dt; }
+     else { draw = 1; car = 'PARKED'; S.q -= 0.012 * dt; }
+    } else if (S.mode === 'fault') {
+     draw = 1; fault = 1;
+     if (S.q > 0.16) { S.q -= 0.11 * dt; car = 'PARKED'; }
+     else { car = 'WON\u2019T START'; click = true; }
+    }
+    S.q = Math.max(0.05, Math.min(0.95, S.q));
+    var p = S.ph; p.l += dt * 20 * draw; p.f += dt * 40 * fault; p.s += dt * 90 * start; p.a += dt * 50 * chg; p.g += dt * 900 * start; p.r += dt * 540 * chg;
+    $('btLoadL').setAttribute('opacity', draw ? 0.9 : 0); $('btLoadL').setAttribute('stroke-dashoffset', (-p.l % 16).toFixed(1));
+    $('btFaultL').setAttribute('opacity', fault ? 1 : 0); $('btFaultL').setAttribute('stroke-dashoffset', (-p.f % 16).toFixed(1));
+    $('btStartL').setAttribute('opacity', start ? 1 : (click && (S.t * 3 % 1) < 0.25 ? 0.6 : 0)); $('btStartL').setAttribute('stroke-dashoffset', (-p.s % 20).toFixed(1));
+    $('btAltL').setAttribute('opacity', chg ? 1 : 0); $('btAltL').setAttribute('stroke-dashoffset', (-p.a % 18).toFixed(1));
+    $('btStartGear').setAttribute('transform', 'translate(806 135) rotate(' + (p.g % 360).toFixed(1) + ')');
+    $('btAltRot').setAttribute('transform', 'translate(745 425) rotate(' + (p.r % 360).toFixed(1) + ')');
+    $('btBar').setAttribute('width', (180 * S.q).toFixed(1)); $('btBar').setAttribute('fill', col(S.q));
+    $('btLvl').textContent = 'CHARGE: ' + lvl(S.q);
+    $('btCar').textContent = car; $('btCar').style.fill = click ? '#E03E2D' : '';
+    $('btEng').textContent = eng ? 'ENGINE RUNNING' : 'ENGINE OFF';
+    $('btClick').textContent = click ? 'CLICK…' : 'MOTOR'; $('btClick').style.fill = click ? '#E03E2D' : '';
+    $('btFaultBox').setAttribute('stroke', fault ? '#E03E2D' : '#3a3a3a');
+    S.hz += dt; if (S.hz > 0.12 || !S.H.length) { S.hz = 0; S.H.push(S.q); if (S.H.length > N) S.H.shift(); }
+    $('btHist').setAttribute('points', S.H.map(function (v, i) { return (X0 + (X1 - X0) * i / (N - 1)).toFixed(1) + ',' + (Yb - v * Ht).toFixed(1); }).join(' '));
+    $('btHist').setAttribute('stroke', col(S.q));
+   }
+  };
+ })();
+ </script>
+</svg>

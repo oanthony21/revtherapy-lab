@@ -228,7 +228,7 @@ def see_also(a):
     if not a.get("see_also"):
         return ""
     cards = "".join(f'<a class="box" href="{E(u)}" style="padding:14px;display:block"><small>{E(l)}</small>{E(t)}</a>' for u, l, t in a["see_also"])
-    return f'<section class="sec" id="see-it"><h2 class="it">See it on real cars</h2><div class="next">{cards}</div></section>'
+    return f'<section class="sec" id="see-it"><h2 class="it">{E(a.get("see_also_title", "See it on real cars"))}</h2><div class="next">{cards}</div></section>'
 
 
 def next_cards(a, arts):

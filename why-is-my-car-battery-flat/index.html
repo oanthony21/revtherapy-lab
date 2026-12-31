@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Is My Car Battery Flat? Causes, Tests &amp; Safe Jump-Starting | Rev.Therapy Garage Lab</title>
+<meta name="description" content="Why a car battery goes flat: parasitic draw, old batteries, charging faults, short trips and cold. How to test it, read the voltage, jump-start safely and stop it happening again. With a live animated diagram.">
+<link rel="canonical" href="https://lab.revtherapy.co/why-is-my-car-battery-flat/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why Is My Car Battery Flat? Causes, Tests &amp; Safe Jump-Starting | Rev.Therapy Garage Lab">
+<meta property="og:description" content="Why a car battery goes flat: parasitic draw, old batteries, charging faults, short trips and cold. How to test it, read the voltage, jump-start safely and stop it happening again. With a live animated diagram.">
+<meta property="og:url" content="https://lab.revtherapy.co/why-is-my-car-battery-flat/">
+<meta property="og:image" content="https://lab.revtherapy.co/img/why-is-my-car-battery-flat/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0d0d'/%3E%3Ctext x='16' y='24' font-family='Arial' font-weight='900' font-style='italic' font-size='22' fill='%23E03E2D' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css?v=45c286f8">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="1e17a963-95de-4431-a020-7de53ec30127"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why Is My Car Battery Flat?", "description": "Why a car battery goes flat: parasitic draw, old batteries, charging faults, short trips and cold. How to test it, read the voltage, jump-start safely and stop it happening again. With a live animated diagram.", "image": "https://lab.revtherapy.co/img/why-is-my-car-battery-flat/share.png", "url": "https://lab.revtherapy.co/why-is-my-car-battery-flat/", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Rev.Therapy", "url": "https://www.revtherapy.co"}, "publisher": {"@type": "Organization", "name": "Rev.Therapy", "url": "https://www.revtherapy.co"}, "articleSection": "Car Knowledge", "timeRequired": "PT12M"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Garage Lab", "item": "https://lab.revtherapy.co/"}, {"@type": "ListItem", "position": 2, "name": "Car Knowledge", "item": "https://lab.revtherapy.co/#car-knowledge"}, {"@type": "ListItem", "position": 3, "name": "Why Is My Car Battery Flat?", "item": "https://lab.revtherapy.co/why-is-my-car-battery-flat/"}]}</script>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="https://www.revtherapy.co"><span class="r">R</span><span class="n it">REV.<b>THERAPY</b></span></a>
+ <button class="burger" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">&#9776;</button>
+ <div class="links">
+  <a href="https://cars.revtherapy.co">Car Vault</a>
+  <a class="on" href="/">Garage Lab</a>
+  <a href="https://games.revtherapy.co">Games</a>
+  <a href="https://walls.revtherapy.co">Wallpapers</a>
+  <a href="https://www.instagram.com/rev.therapy">Videos</a>
+  <a href="https://www.revtherapy.co/blog-index">Blog</a>
+  <a href="https://www.revtherapy.co/gear">Gear</a>
+ </div>
+</div></nav>
+<header class="lhero">
+ <div class="wrap">
+  <div class="crumb"><a href="/">Garage Lab</a> &nbsp;&rsaquo;&nbsp; <a href="/#car-knowledge">Car Knowledge</a></div>
+  <div class="kicker">Charge it. Test it. Find the cause.</div>
+  <h1 class="it">Why Is My Car Battery Flat?</h1>
+  <p class="stand">A car that won&#x27;t start doesn&#x27;t automatically need a new battery. Learn what drains it, how to identify the cause, and what to check before replacing parts.</p>
+  <div class="meta"><span class="pill"><span class="it">Car Knowledge</span></span><span>12 min read</span><span>Reviewed 31 Dec 2026</span></div>
+ </div>
+</header>
+
+<main>
+ <div class="wide">
+<figure class="lab-anim" aria-label="Animated diagram">
+<svg class="dia" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bt-t bt-d">
+ <title id="bt-t">Simplified 12-volt battery energy flow</title>
+ <desc id="bt-d">A 12-volt battery with a charge gauge and a chart of its charge over time. When parked, small loads such as the alarm slowly drain it. Starting the engine takes a big burst of current through the starter motor. While driving, the alternator recharges it. Lots of short trips take more than they put back. A fault that keeps drawing current drains it until the starter only clicks.</desc>
+ <defs><pattern id="gridBt" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern></defs>
+ <rect width="1000" height="560" fill="url(#gridBt)"/>
+
+ <!-- current lines -->
+ <path d="M220,160 H300 V250 H330" fill="none" stroke="#262626" stroke-width="10"/>
+ <path id="btLoadL" d="M330,250 H300 V160 H220" fill="none" stroke="#f0b429" stroke-width="5" stroke-dasharray="6 10" opacity="0"/>
+ <path d="M220,370 H300 V330 H330" fill="none" stroke="#262626" stroke-width="10"/>
+ <path id="btFaultL" d="M330,330 H300 V370 H220" fill="none" stroke="#E03E2D" stroke-width="5" stroke-dasharray="6 10" opacity="0"/>
+ <path d="M560,240 H640 V135 H700" fill="none" stroke="#262626" stroke-width="16"/>
+ <path id="btStartL" d="M560,240 H640 V135 H700" fill="none" stroke="#ff7a1a" stroke-width="9" stroke-dasharray="10 10" opacity="0"/>
+ <path d="M700,425 H640 V330 H560" fill="none" stroke="#262626" stroke-width="12"/>
+ <path id="btAltL" d="M700,425 H640 V330 H560" fill="none" stroke="#59d38c" stroke-width="6" stroke-dasharray="8 10" opacity="0"/>
+
+ <!-- status -->
+ <g class="part" data-part="status" tabindex="0" role="button" aria-label="Car status">
+  <rect x="330" y="40" width="230" height="110" rx="8" class="box"/>
+  <text x="350" y="76" class="lbl xs opt">CAR</text><text id="btCar" x="350" y="108" class="lbl">PARKED</text>
+  <text id="btEng" x="350" y="136" class="lbl xs">ENGINE OFF</text>
+ </g>
+
+ <!-- loads -->
+ <g class="part" data-part="loads" tabindex="0" role="button" aria-label="Parked loads">
+  <rect x="30" y="110" width="190" height="100" rx="8" class="box"/>
+  <text x="46" y="146" class="lbl sm" style="fill:#f0b429">ASLEEP, BUT ON</text>
+  <text x="46" y="174" class="lbl xs opt">Alarm · keyless</text><text x="46" y="196" class="lbl xs opt">clock · modules</text>
+ </g>
+ <g class="part" data-part="fault" tabindex="0" role="button" aria-label="Fault or light left on">
+  <rect x="30" y="320" width="190" height="100" rx="8" class="box" id="btFaultBox"/>
+  <text x="46" y="356" class="lbl sm" style="fill:#ff6a4a">FAULT / LEFT ON</text>
+  <text x="46" y="384" class="lbl xs opt">Module that won't sleep</text><text x="46" y="406" class="lbl xs opt">light, dashcam…</text>
+ </g>
+
+ <!-- battery -->
+ <g class="part" data-part="battery" tabindex="0" role="button" aria-label="12-volt battery">
+  <rect x="370" y="196" width="40" height="22" rx="3" fill="#333" stroke="#9a9a9a" stroke-width="2"/><rect x="480" y="196" width="40" height="22" rx="3" fill="#333" stroke="#E03E2D" stroke-width="2"/>
+  <text x="390" y="190" class="lbl sm" text-anchor="middle">−</text><text x="500" y="190" class="lbl sm" text-anchor="middle" style="fill:#ff6a4a">+</text>
+  <rect x="330" y="216" width="230" height="150" rx="10" fill="#1d1d1d" stroke="#777" stroke-width="3"/>
+  <text x="445" y="252" class="lbl sm" text-anchor="middle">12V BATTERY</text>
+  <rect x="352" y="272" width="186" height="34" rx="6" fill="#111" stroke="#555" stroke-width="2"/>
+  <rect id="btBar" x="355" y="275" width="150" height="28" rx="4" fill="#59d38c"/>
+  <text id="btLvl" x="445" y="344" class="lbl sm" text-anchor="middle">CHARGE: GOOD</text>
+ </g>
+
+ <!-- starter -->
+ <g class="part" data-part="starter" tabindex="0" role="button" aria-label="Starter motor">
+  <rect x="700" y="90" width="270" height="90" rx="8" class="box" id="btStartBox"/>
+  <rect x="718" y="112" width="70" height="46" rx="10" fill="#2a2a2a" stroke="#9a9a9a" stroke-width="2"/>
+  <g id="btStartGear" transform="translate(806 135)"><circle r="16" fill="#3a3a3a" stroke="#cfcfcf" stroke-width="3" stroke-dasharray="5 4"/></g>
+  <text x="836" y="128" class="lbl sm">STARTER</text><text id="btClick" x="836" y="158" class="lbl xs">MOTOR</text>
+ </g>
+
+ <!-- alternator -->
+ <g class="part" data-part="alternator" tabindex="0" role="button" aria-label="Alternator">
+  <rect x="700" y="380" width="270" height="90" rx="8" class="box"/>
+  <g id="btAltRot" transform="translate(745 425)"><circle r="28" fill="#1c1c1c" stroke="#59d38c" stroke-width="3"/><path d="M-20 0H20M0-20V20M-14-14L14 14M-14 14L14-14" stroke="#59d38c" stroke-width="3"/></g>
+  <text x="790" y="418" class="lbl sm">ALTERNATOR</text><text x="790" y="446" class="lbl xs opt">Recharges it</text>
+ </g>
+
+ <!-- chart -->
+ <g class="part" data-part="chart" tabindex="0" role="button" aria-label="Charge over time">
+  <rect x="330" y="400" width="320" height="130" rx="6" fill="#0f0f0f" stroke="#333"/>
+  <line x1="340" y1="512" x2="640" y2="512" stroke="#444" stroke-width="2"/>
+  <line x1="340" y1="470" x2="640" y2="470" stroke="#E03E2D" stroke-width="1.5" stroke-dasharray="5 6" opacity=".6"/>
+  <text x="644" y="474" class="lbl xs opt" text-anchor="end" style="fill:#E03E2D">TOO LOW TO START</text>
+  <polyline id="btHist" points="" fill="none" stroke="#59d38c" stroke-width="4" stroke-linejoin="round"/>
+  <text x="340" y="392" class="lbl xs opt">CHARGE OVER TIME</text>
+ </g>
+ <text x="985" y="548" class="tag" text-anchor="end">SIMPLIFIED · TIME SPED UP · NOT REAL DATA</text>
+ <script>
+ (function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var S = { q: 0.85, mode: 'park', t: 0, H: [], eng: false, crank: 0, alt: 0, ph: { l: 0, f: 0, s: 0, a: 0, g: 0, r: 0 }, hz: 0 };
+  var X0 = 342, X1 = 638, Yb = 512, Ht = 100, N = 120;
+  function col(q) { return q > 0.6 ? '#59d38c' : q > 0.35 ? '#f0b429' : '#E03E2D'; }
+  function lvl(q) { return q > 0.6 ? 'GOOD' : q > 0.35 ? 'LOW' : 'FLAT'; }
+  window.labHook = {
+   step: function (st) { S.mode = st.mode || S.mode; S.t = 0; if (st.reset) { S.q = st.reset; S.H = []; } },
+   tick: function (dt) {
+    S.t += dt;
+    var draw = 0, fault = 0, start = 0, chg = 0, eng = false, car = 'PARKED', click = false;
+    if (S.mode === 'park') { draw = 1; S.q -= 0.012 * dt; }
+    else if (S.mode === 'start' || S.mode === 'drive') {
+     var crankEnd = S.mode === 'start' ? 1.3 : -1;
+     if (S.t < crankEnd) { start = 1; S.q -= 0.09 * dt; car = 'STARTING'; eng = false; }
+     else { chg = 1; eng = true; car = 'DRIVING'; S.q = Math.min(0.92, S.q + 0.05 * dt); }
+    } else if (S.mode === 'short') {
+     var c = S.t % 3.2;
+     if (c < 0.9) { start = 1; S.q -= 0.1 * dt; car = 'STARTING'; }
+     else if (c < 2.1) { chg = 1; eng = true; car = 'SHORT TRIP'; S.q += 0.03 * dt; }
+     else { draw = 1; car = 'PARKED'; S.q -= 0.012 * dt; }
+    } else if (S.mode === 'fault') {
+     draw = 1; fault = 1;
+     if (S.q > 0.16) { S.q -= 0.11 * dt; car = 'PARKED'; }
+     else { car = 'WON\u2019T START'; click = true; }
+    }
+    S.q = Math.max(0.05, Math.min(0.95, S.q));
+    var p = S.ph; p.l += dt * 20 * draw; p.f += dt * 40 * fault; p.s += dt * 90 * start; p.a += dt * 50 * chg; p.g += dt * 900 * start; p.r += dt * 540 * chg;
+    $('btLoadL').setAttribute('opacity', draw ? 0.9 : 0); $('btLoadL').setAttribute('stroke-dashoffset', (-p.l % 16).toFixed(1));
+    $('btFaultL').setAttribute('opacity', fault ? 1 : 0); $('btFaultL').setAttribute('stroke-dashoffset', (-p.f % 16).toFixed(1));
+    $('btStartL').setAttribute('opacity', start ? 1 : (click && (S.t * 3 % 1) < 0.25 ? 0.6 : 0)); $('btStartL').setAttribute('stroke-dashoffset', (-p.s % 20).toFixed(1));
+    $('btAltL').setAttribute('opacity', chg ? 1 : 0); $('btAltL').setAttribute('stroke-dashoffset', (-p.a % 18).toFixed(1));
+    $('btStartGear').setAttribute('transform', 'translate(806 135) rotate(' + (p.g % 360).toFixed(1) + ')');
+    $('btAltRot').setAttribute('transform', 'translate(745 425) rotate(' + (p.r % 360).toFixed(1) + ')');
+    $('btBar').setAttribute('width', (180 * S.q).toFixed(1)); $('btBar').setAttribute('fill', col(S.q));
+    $('btLvl').textContent = 'CHARGE: ' + lvl(S.q);
+    $('btCar').textContent = car; $('btCar').style.fill = click ? '#E03E2D' : '';
+    $('btEng').textContent = eng ? 'ENGINE RUNNING' : 'ENGINE OFF';
+    $('btClick').textContent = click ? 'CLICK…' : 'MOTOR'; $('btClick').style.fill = click ? '#E03E2D' : '';
+    $('btFaultBox').setAttribute('stroke', fault ? '#E03E2D' : '#3a3a3a');
+    S.hz += dt; if (S.hz > 0.12 || !S.H.length) { S.hz = 0; S.H.push(S.q); if (S.H.length > N) S.H.shift(); }
+    $('btHist').setAttribute('points', S.H.map(function (v, i) { return (X0 + (X1 - X0) * i / (N - 1)).toFixed(1) + ',' + (Yb - v * Ht).toFixed(1); }).join(' '));
+    $('btHist').setAttribute('stroke', col(S.q));
+   }
+  };
+ })();
+ </script>
+</svg>
+
+<script type="application/json">{"steps": [{"text": "Parked: the alarm, keyless entry and control modules sip a little power. Over days or weeks, that adds up.", "parts": ["loads", "battery", "chart"], "mode": "park", "reset": 0.85, "ms": 3800}, {"text": "Starting takes a <b>big burst of current</b> from the battery to crank the engine\u2026", "parts": ["starter", "battery", "status"], "mode": "start", "ms": 3000}, {"text": "\u2026then the alternator recharges it while you drive.", "parts": ["alternator", "battery", "chart"], "mode": "drive", "ms": 3600}, {"text": "Lots of short trips: each start can take more than the short drive puts back.", "parts": ["starter", "alternator", "chart"], "mode": "short", "ms": 6400}, {"text": "A fault, like a module that never goes to sleep or a light left on, drains it until <b>all you get is a click.</b>", "parts": ["fault", "battery", "starter", "status"], "mode": "fault", "ms": 6500}], "parts": {"battery": ["12-volt battery", "Stores energy for starting and for the car's electronics. The gauge shows its state of charge; the chart shows how it changes over (sped-up) time."], "loads": ["Parked loads (parasitic draw)", "Even when locked, a modern car keeps some systems awake: alarm, keyless receiver, clock, telematics and control modules. Normally small, but it adds up over weeks."], "starter": ["Starter motor", "Draws a very large current for a few seconds to crank the engine. With too little charge, the solenoid may only click."], "alternator": ["Alternator", "Driven by the engine. It supplies the car's electrical needs while running and recharges the battery, but short trips may not give it time to replace what starting used."], "fault": ["Fault or something left on", "A module that won't sleep, a stuck relay, a light, a dashcam or another accessory can drain the battery while the car looks switched off."], "chart": ["Charge over time", "Simplified and sped up, not real data. The dashed red line marks roughly where there's no longer enough charge to crank the engine."], "status": ["Car status", "Parked, starting, driving or won't start."]}}</script>
+<div class="ctrl">
+ <button class="play" aria-label="Pause animation"></button>
+ <div class="cap" aria-live="polite"><span class="cap-num"></span><span class="cap-text"></span></div>
+ 
+ <div class="dots" role="group" aria-label="Animation steps"><button class="dot" aria-label="Step 1">1</button><button class="dot" aria-label="Step 2">2</button><button class="dot" aria-label="Step 3">3</button><button class="dot" aria-label="Step 4">4</button><button class="dot" aria-label="Step 5">5</button></div>
+</div>
+<div class="legend"><span><i class="c-yel"></i>Parked draw</span><span><i class="c-ex"></i>Starting current</span><span><i class="c-grn"></i>Charging</span><span class="lg-note">Simplified schematic &middot; layouts vary</span></div>
+<div class="chips"><span>Tap a part</span><button class="chip" data-part="battery" aria-pressed="false"><i class="c-en"></i>12-volt battery</button><button class="chip" data-part="loads" aria-pressed="false"><i class="c-yel"></i>Parked loads (parasitic draw)</button><button class="chip" data-part="starter" aria-pressed="false"><i class="c-ex"></i>Starter motor</button><button class="chip" data-part="alternator" aria-pressed="false"><i class="c-grn"></i>Alternator</button><button class="chip" data-part="fault" aria-pressed="false"><i class="c-en"></i>Fault or something left on</button><button class="chip" data-part="chart" aria-pressed="false"><i class="c-sh"></i>Charge over time</button><button class="chip" data-part="status" aria-pressed="false"><i class="c-sh"></i>Car status</button></div>
+<div class="part-info" hidden><b></b><p></p></div>
+</figure>
+ </div>
+ 
+ <div class="art">
+  <div class="qa"><h2 class="it">Quick answer</h2><p>A flat battery is a symptom, not a diagnosis. It may be old, discharged, poorly connected, undercharged or being drained while the car is parked. Start with simple checks, test the battery properly, then verify the charging system; if it keeps going flat while parked, investigate parasitic draw. <b>Charge it, test it, find the cause. Don&#x27;t just jump-start it and hope the problem disappears.</b></p></div>
+  <nav class="toc" aria-label="In this article"><span>In this article</span><a href="#first">What &quot;flat&quot; means</a><a href="#symptoms">Symptoms</a><a href="#causes">Common causes</a><a href="#diagnose">Diagnosis</a><a href="#voltage">Voltage guide</a><a href="#jump">Jump-start safely</a><a href="#after">After a jump-start</a><a href="#replacement">Replacement</a><a href="#prevention">Prevention</a><a href="#hybrid">Hybrids &amp; EVs</a><a href="#myths">Myths</a></nav>
+  <section class="sec" id="first"><h2 class="it">What does &quot;flat battery&quot; actually mean?</h2><p class="lede">A flat battery is one that cannot provide enough electrical energy to operate the vehicle as expected, especially to crank the engine.</p><p>In most conventional cars, the 12-volt battery powers the starter motor, control units, lighting and other electrical equipment. When the engine is running, the alternator generally supplies the vehicle&#x27;s electrical demand and recharges the battery.</p><p>A battery can be flat because it has been discharged, because it has lost capacity with age, or because the charging system or electrical system is not working correctly. These are different problems, even if they produce similar symptoms.</p><p class="note"><b>Key point:</b> &quot;Flat&quot; describes the condition you notice. It does not identify the cause. Replacing the battery without finding the reason it went flat can leave you with the same problem again.</p></section><section class="sec" id="symptoms"><h2 class="it">The signs your battery may be flat</h2><div class="comps"><div class="box comp in"><small class="ctag">Sign</small><h3>Slow engine cranking</h3><p>The starter turns the engine more slowly than usual, often with a laboured sound.</p></div><div class="box comp in"><small class="ctag">Sign</small><h3>Rapid clicking</h3><p>You hear repeated clicks when trying to start. The solenoid may engage without enough voltage or current to crank.</p></div><div class="box comp in"><small class="ctag">Sign</small><h3>Dim or flickering lights</h3><p>Interior or exterior lights may be unusually dim, or the dashboard may flicker during a start attempt.</p></div><div class="box comp in"><small class="ctag">Sign</small><h3>No electrical response</h3><p>The vehicle may show little or no response when you unlock it or turn the ignition on.</p></div></div><p>These symptoms are clues, not proof. A loose or corroded battery connection, failed starter motor, faulty earth cable or another electrical fault can imitate a weak battery.</p></section><section class="sec" id="causes"><h2 class="it">The most common reasons a battery goes flat</h2><ol class="steps"><li><b>The car was left unused</b>Even when parked, a modern car uses a small amount of electricity. Alarm systems, keyless-entry receivers, clocks, telematics and control modules may remain active. This standby consumption, known as <b>parasitic draw</b>, can gradually discharge a battery if the car sits for long enough.</li><li><b>Something was left switched on</b>Interior lights, headlights, a boot light, a dashcam or an accessory plugged into a socket can consume power while the engine is off. Some vehicles switch these systems off automatically; others may not, depending on equipment or a fault.</li><li><b>The battery is old or worn out</b>Battery capacity and starting performance decline over time. Heat, deep discharges, vibration and repeated short journeys can accelerate deterioration. A battery may show a reasonable resting voltage but still fail to deliver the high current required by the starter.</li><li><b>The alternator is not charging properly</b>If the alternator, voltage regulator, drive belt or associated wiring has a problem, the battery may not be replenished while driving. The vehicle can continue running for a while using the remaining electrical energy, then fail to restart after being switched off.</li><li><b>Lots of short journeys</b>Starting the engine uses a burst of energy. Very short trips may not give the charging system enough time to replace it, particularly when lights, heating, demisting and other electrical loads are in use.</li><li><b>Cold weather</b>Low temperatures reduce a battery&#x27;s ability to deliver starting current, while the engine can require more effort to crank. Cold weather often exposes an existing weakness rather than being the only cause.</li><li><b>A parasitic electrical fault</b>A control module that does not go to sleep, a stuck relay, a faulty accessory or damaged wiring can draw more current than intended after the vehicle is locked. The battery then discharges while the car appears to be off.</li><li><b>Loose or corroded connections</b>Oxidation, dirt or a loose terminal can create electrical resistance. The battery may be charged, but the vehicle cannot reliably draw the current it needs. Poor connections can also interfere with charging.</li></ol></section><section class="sec" id="diagnose"><h2 class="it">How to find out what is wrong</h2><p>Start with simple checks, then test the battery and charging system. A voltage reading on its own cannot always tell you whether a battery is healthy.</p><ol class="steps"><li><b>Check the obvious loads</b>Look for lights or accessories that may have been left on. Consider how long the car has been parked and whether the problem followed a period of inactivity.</li><li><b>Inspect the battery connections</b>With the vehicle switched off, look for loose terminals, corrosion, damaged cables or signs of leakage. Do not bridge the terminals with tools or jewellery. If the battery is cracked, swollen or leaking, do not attempt a jump-start.</li><li><b>Measure resting voltage</b>Use a suitable digital multimeter across the battery terminals. For a conventional 12V lead-acid battery at rest, around 12.6–12.8V often indicates a high state of charge; around 12.2V suggests partial discharge, and around 12.0V is substantially discharged. Readings vary with battery type, temperature and recent charging or use.</li><li><b>Test the battery under load</b>A proper battery tester checks whether the battery can deliver the required starting current. A weak battery can show acceptable resting voltage but collapse when asked to crank the engine.</li><li><b>Check the charging system</b>A technician can check charging behaviour and inspect the alternator, belt, wiring and battery-management system. Modern smart charging systems vary their voltage, so one fixed voltage range is not a universal pass/fail rule.</li><li><b>Investigate parasitic draw</b>If the battery and charging system test correctly but it repeatedly goes flat while parked, a technician can measure sleep-state current and isolate the circuit responsible. Some vehicles need time after locking for modules to shut down.</li></ol><p class="note"><b>Voltage is not a complete battery health test:</b> A battery can be fully charged but have poor capacity or high internal resistance. Use a battery conductance/load test and the manufacturer&#x27;s test procedure for a reliable assessment.</p></section><section class="sec" id="voltage"><h2 class="it">Understanding 12V battery voltage</h2><p>These are approximate reference points for a rested, conventional 12V lead-acid battery at moderate temperature. They are not universal specifications and should not be applied directly to every AGM, EFB, lithium or vehicle-specific battery system.</p><div class="tblw"><table class="tbl cmp"><thead><tr><th></th><th scope="col" class="th-ex">Approximate interpretation</th><th scope="col" class="th-in">What it suggests</th></tr></thead><tbody><tr><th scope="row">12.6–12.8V</th><td data-l="Approximate interpretation">High state of charge</td><td data-l="What it suggests">Often fully or nearly fully charged</td></tr><tr><th scope="row">About 12.4V</th><td data-l="Approximate interpretation">Partially charged</td><td data-l="What it suggests">May need charging, depending on use and type</td></tr><tr><th scope="row">About 12.2V</th><td data-l="Approximate interpretation">Low state of charge</td><td data-l="What it suggests">Recharge and investigate why it discharged</td></tr><tr><th scope="row">About 12.0V</th><td data-l="Approximate interpretation">Very low</td><td data-l="What it suggests">Significantly discharged</td></tr><tr><th scope="row">Below 12.0V</th><td data-l="Approximate interpretation">Deeply discharged</td><td data-l="What it suggests">Prompt correct charging and testing are needed</td></tr></tbody></table></div><p>For a meaningful resting-voltage check, let the battery settle after charging or driving, and account for surface charge where necessary. Follow the tester or vehicle manufacturer&#x27;s instructions.</p></section><section class="sec" id="jump"><h2 class="it">How to jump-start a car safely</h2><p>A jump-start can get a car running when its 12V battery is discharged, but it does not repair the cause. Follow the vehicle handbook first: some cars have designated jump points and specific procedures, especially hybrids and vehicles with battery-monitoring systems.</p><figure class="sfig"><svg class="dia fig" viewBox="0 0 900 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jump-lead connection order, simplified: 1, red clamp on the flat car's positive point; 2, red clamp on the donor's positive; 3, black clamp on the donor's negative; 4, black clamp on the flat car's designated earth point, away from the battery, where the handbook specifies it. Remove in reverse order.">
+ <defs><pattern id="gJ" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1b1b"/></pattern></defs>
+ <rect width="900" height="430" fill="url(#gJ)"/>
+ <text x="210" y="44" class="lbl" text-anchor="middle">FLAT CAR</text>
+ <text x="690" y="44" class="lbl" text-anchor="middle">DONOR / BOOSTER</text>
+ <rect x="100" y="150" width="220" height="130" rx="10" fill="#1d1d1d" stroke="#777" stroke-width="3"/><text x="210" y="226" class="lbl xs" text-anchor="middle">FLAT BATTERY</text>
+ <rect x="580" y="150" width="220" height="130" rx="10" fill="#1d1d1d" stroke="#777" stroke-width="3"/><text x="690" y="226" class="lbl xs" text-anchor="middle">GOOD BATTERY</text>
+ <rect x="130" y="128" width="40" height="22" rx="3" fill="#333" stroke="#9a9a9a" stroke-width="2"/><rect x="250" y="128" width="40" height="22" rx="3" fill="#3a1410" stroke="#E03E2D" stroke-width="2"/>
+ <rect x="610" y="128" width="40" height="22" rx="3" fill="#3a1410" stroke="#E03E2D" stroke-width="2"/><rect x="730" y="128" width="40" height="22" rx="3" fill="#333" stroke="#9a9a9a" stroke-width="2"/>
+ <text x="150" y="120" class="lbl sm" text-anchor="middle">−</text><text x="270" y="120" class="lbl sm" text-anchor="middle" style="fill:#ff6a4a">+</text><text x="630" y="120" class="lbl sm" text-anchor="middle" style="fill:#ff6a4a">+</text><text x="750" y="120" class="lbl sm" text-anchor="middle">−</text>
+ <path d="M270,128 C330,60 570,60 630,128" fill="none" stroke="#E03E2D" stroke-width="8"/>
+ <path d="M750,150 C790,330 520,400 260,360" fill="none" stroke="#cfcfcf" stroke-width="8" stroke-dasharray="14 8"/>
+ <rect x="200" y="340" width="70" height="36" rx="6" fill="#2a2a2a" stroke="#9a9a9a" stroke-width="2"/><text x="190" y="404" class="lbl xs" style="fill:#cfcfcf">EARTH POINT (BARE METAL)</text>
+ <g font-family="Barlow,sans-serif">
+  <circle cx="270" cy="96" r="20" fill="#E03E2D"/><text x="270" y="104" class="lbl sm" text-anchor="middle" style="fill:#fff">1</text>
+  <circle cx="630" cy="96" r="20" fill="#E03E2D"/><text x="630" y="104" class="lbl sm" text-anchor="middle" style="fill:#fff">2</text>
+  <circle cx="790" cy="190" r="20" fill="#cfcfcf"/><text x="790" y="198" class="lbl sm" text-anchor="middle" style="fill:#0d0d0d">3</text>
+  <circle cx="300" cy="330" r="20" fill="#cfcfcf"/><text x="300" y="338" class="lbl sm" text-anchor="middle" style="fill:#0d0d0d">4</text>
+ </g>
+ <text x="450" y="40" class="lbl xs" text-anchor="middle" style="fill:#ff6a4a">RED: + TO +</text>
+ <text x="560" y="420" class="lbl xs" style="fill:#8a8a8a">REMOVE IN REVERSE ORDER: 4 · 3 · 2 · 1</text>
+</svg>
+<figcaption>Concept only. Follow the exact connection points and sequence in the vehicle and booster instructions.</figcaption></figure><ol class="steps"><li><b>Make it safe</b>Park safely, apply the parking brakes and switch off ignitions and electrical loads. Keep vehicles from touching if using another vehicle as the donor.</li><li><b>Read both handbooks</b>Confirm compatibility and locate the designated positive and earth/jump points.</li><li><b>Red lead: positive to positive</b>Connect the red positive lead to the positive point on the flat vehicle, then to the donor battery or booster positive point, following the equipment instructions.</li><li><b>Black lead: negative, then earth</b>Connect the black negative lead to the donor negative point if using a donor battery. Make the final negative connection to the designated earth point on the flat vehicle (not automatically to its battery negative terminal) when the manufacturer specifies this.</li><li><b>Start</b>Start the donor vehicle or activate the booster as instructed, then attempt to start the flat vehicle. Do not crank repeatedly for long periods.</li><li><b>Disconnect in reverse order</b>Once running, disconnect the leads in reverse order, keeping clamps from touching each other or moving parts.</li></ol><p class="note"><b>Stop if anything looks unsafe:</b> Never jump-start a frozen, swollen, cracked, leaking or visibly damaged battery. Keep sparks and flames away from batteries, which can release explosive gas. Wear eye protection and do not lean over the battery. If unsure, use roadside assistance.</p><p>Some vehicles, especially hybrids and EVs, have specific 12V jump-start procedures. Do not use high-voltage components or improvise connection points. A jump-start is not a way to charge a traction battery.</p><a class="xlink box" href="https://www.revtherapy.co/blog/noco-boost"><small>No second car? Our gear review</small><span class="it">NOCO Boost Plus GB40: the jump starter that lives in the glovebox</span><em>&rarr;</em></a></section><section class="sec" id="after"><h2 class="it">What should you do after a jump-start?</h2><p>Do not assume the battery is fixed because the engine has started. The alternator may restore some charge, but the time required depends on battery condition, temperature, vehicle charging strategy and electrical load. A short drive may not fully recharge a deeply discharged battery.</p><ul class="ul"><li>Have the battery and charging system tested as soon as practical.</li><li>If deeply discharged, use a compatible mains charger and the correct charging mode where appropriate.</li><li>If a warning light remains on, electrical systems behave abnormally or the engine stops again, arrange professional diagnosis.</li><li>If the battery repeatedly goes flat after being charged, investigate parasitic draw or a charging fault rather than repeatedly jump-starting it.</li></ul><p class="note"><b>Don&#x27;t rely on idling as a guaranteed recharge:</b> The charging system may not restore a deeply discharged battery quickly at idle, and smart charging strategies vary. A suitable charger is often the better way to fully recharge a serviceable battery.</p></section><section class="sec" id="replacement"><h2 class="it">When does the battery need replacing?</h2><p>Replace a battery when testing shows it can no longer meet the vehicle&#x27;s required capacity or starting performance, or when it is physically damaged. Age alone is not a definitive diagnosis, although older batteries are more likely to have deteriorated.</p><p>Choose the correct battery technology and specification. Vehicles with start-stop systems may require EFB or AGM batteries, and some cars need the replacement battery registered or coded to the battery-management system. Fitting the wrong type or skipping a required registration can affect charging strategy and battery life.</p><div class="tblw"><table class="tbl cmp"><thead><tr><th></th><th scope="col" class="th-ex">Common use</th><th scope="col" class="th-in">Key point</th></tr></thead><tbody><tr><th scope="row">Conventional flooded lead-acid</th><td data-l="Common use">Many standard vehicles</td><td data-l="Key point">Match size, capacity and terminal layout</td></tr><tr><th scope="row">EFB</th><td data-l="Common use">Some start-stop vehicles</td><td data-l="Key point">Designed for more cycling than a basic flooded battery</td></tr><tr><th scope="row">AGM</th><td data-l="Common use">Many vehicles with higher electrical demands or start-stop systems</td><td data-l="Key point">Needs compatible charging strategy and specification</td></tr><tr><th scope="row">12V lithium</th><td data-l="Common use">Selected specialist applications</td><td data-l="Key point">Must be approved for the vehicle and charging system</td></tr></tbody></table></div><p>Check the owner&#x27;s manual or parts specification for dimensions, polarity, technology, capacity and cold-cranking performance. Do not select a replacement based only on physical fit.</p></section><section class="sec" id="prevention"><h2 class="it">How to stop it happening again</h2><div class="comps"><div class="box comp in"><small class="ctag">Tip</small><h3>Keep the battery charged</h3><p>If the car is parked for extended periods, consider a compatible smart maintainer, connected only as the manufacturer allows.</p></div><div class="box comp in"><small class="ctag">Tip</small><h3>Take suitable journeys</h3><p>Regular driving can help, but it is not a substitute for testing or charging a battery that is already weak.</p></div><div class="box comp in"><small class="ctag">Tip</small><h3>Switch off accessories</h3><p>Check lights, dashcams, chargers and aftermarket equipment when leaving the vehicle.</p></div><div class="box comp in"><small class="ctag">Tip</small><h3>Check battery condition</h3><p>Test an ageing battery before winter or a long trip, especially if starting has become slower.</p></div></div><p>For a car that is used infrequently, the best solution depends on standby consumption, battery chemistry and storage conditions. A battery maintainer can help, but it must be compatible and connected correctly.</p><a class="xlink box" href="https://www.revtherapy.co/blog/car-emergency-kit"><small>Be ready for the next time</small><span class="it">The car emergency kit: jumper cables and the rest of what belongs in your boot</span><em>&rarr;</em></a></section><section class="sec" id="hybrid"><h2 class="it">What about hybrids and electric cars?</h2><p>Most hybrids and battery-electric vehicles still have a low-voltage electrical system, commonly 12V, although some newer models use a different low-voltage architecture. This system powers control units, locks, lighting and other electronics. If the low-voltage battery is discharged or faulty, the vehicle may not wake up or enter its ready state even when the high-voltage traction battery has charge.</p><p>The high-voltage traction battery and low-voltage battery are separate systems. In many vehicles, a DC-DC converter supplies the low-voltage system when the vehicle is in the appropriate operating state. That does not mean every hybrid or EV can be jump-started using the same procedure as a conventional petrol car.</p><p class="note"><b>Never touch orange high-voltage cables or components:</b> Use only the manufacturer&#x27;s designated low-voltage jump points and procedure. If unclear, contact roadside assistance or a qualified technician.</p></section><section class="sec" id="myths"><h2 class="it">Common battery myths</h2><div class="myths"><div class="box myth"><small>Myth 01</small><b>&quot;If the car starts after a jump, the battery is healthy.&quot;</b><p>Not necessarily. A jump-start can temporarily overcome low charge. The battery may still have poor capacity or an underlying charging problem.</p></div><div class="box myth"><small>Myth 02</small><b>&quot;A long drive always fixes a flat battery.&quot;</b><p>A drive may restore some charge, but a deeply discharged or damaged battery may need a proper charger and a health test.</p></div><div class="box myth"><small>Myth 03</small><b>&quot;A new battery cannot go flat.&quot;</b><p>A new battery can discharge if something draws current while parked, if the charging system is faulty or if the vehicle is not used enough.</p></div><div class="box myth"><small>Myth 04</small><b>&quot;A 12.6V reading proves the battery is good.&quot;</b><p>Resting voltage indicates state of charge, not the battery&#x27;s full ability to deliver current. A load or conductance test is also important.</p></div><div class="box myth"><small>Myth 05</small><b>&quot;Cold weather kills every battery.&quot;</b><p>Cold reduces available performance and increases starting demands. It often reveals a battery that was already weak.</p></div></div></section>
+  <section class="sec">
+   <p class="vnote">Educational content only. Battery systems and jump-start procedures vary by vehicle. Always follow the owner&#x27;s manual and battery manufacturer&#x27;s instructions. If a battery is damaged or you are unsure about the procedure, use qualified assistance.</p>
+   <div class="srcs"><h3 class="it">Sources &amp; further reading</h3><ul><li><a href="https://www.rac.co.uk/drive/advice/car-maintenance/how-to-jump-start-a-car/" target="_blank" rel="noopener">RAC: How to jump start a car in 10 steps</a></li><li><a href="https://theaa.com/breakdown-cover/advice/using-jump-leads" target="_blank" rel="noopener">The AA: Using jump leads safely</a></li><li><a href="https://www.which.co.uk/reviews/new-and-used-cars/article/how-to-jump-start-your-car-safely" target="_blank" rel="noopener">Which?: How to jump-start your car safely</a></li></ul></div>
+   <p class="byline">Written by Rev.Therapy &middot; Reviewed 31 Dec 2026. A general explanation: details vary by make, model, engine and year.</p>
+  </section>
+  <section class="sec" id="see-it"><h2 class="it">Gear &amp; guides for this</h2><div class="next"><a class="box" href="https://www.revtherapy.co/blog/noco-boost" style="padding:14px;display:block"><small>Gear review</small>NOCO Boost Plus GB40 jump starter: start a flat car without a second car</a><a class="box" href="https://www.revtherapy.co/blog/car-emergency-kit" style="padding:14px;display:block"><small>Gear guide</small>The car emergency kit: jumper cables, tow strap and the rest</a><a class="box" href="https://www.revtherapy.co/blog/ancel-obd2-scanner" style="padding:14px;display:block"><small>Gear review</small>ANCEL AD410 OBD2 scanner: read the fault codes after an electrical problem</a></div></section>
+  <section class="sec">
+   <h2 class="it">Next in the Garage Lab</h2>
+   <div class="next"><a class="box" href="/how-does-a-turbocharger-work/" style="padding:14px;display:block"><small style="color:var(--red);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">How It Works</small><br>How Does a Turbocharger Actually Work?</a><a class="box" href="/turbo-vs-supercharger/" style="padding:14px;display:block"><small style="color:var(--red);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">How It Works</small><br>Turbo vs Supercharger: What&#x27;s the Difference?</a><a class="box" href="/what-does-an-intercooler-do/" style="padding:14px;display:block"><small style="color:var(--red);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">How It Works</small><br>What Does an Intercooler Do?</a></div>
+  </section>
+ </div>
+</main>
+<div class="wrap"><div class="sub">
+ <div><h3 class="it">Join the garage</h3><p>New Garage Lab explainers and car stories, straight to your inbox.</p></div>
+ <a class="btn2" href="https://www.revtherapy.co/subscribe" data-umami-event="subscribe-open">Subscribe</a>
+</div></div>
+<footer><div class="wrap">
+ <span>&copy; 2026 Rev.Therapy &middot; Every car has a soul</span>
+ <span>General explanations only. Always check your vehicle's own service information.</span>
+</div></footer>
+<script src="/assets/lab.js?v=5f6bcc45" defer></script>
+</body>
+</html>
